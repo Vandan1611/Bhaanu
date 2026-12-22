@@ -1,11 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="132" height="48" viewBox="0 0 132 48">
-  <!-- Toran: one repeat of the embroidered door hanging (3 flags with mirrors) -->
-  <rect width="132" height="7" fill="#A8421F"/>
-  <path d="M0 3.5H132" stroke="#E0A32E" stroke-width="1.6" stroke-dasharray="4 4"/>
-  <g stroke-linejoin="round">
-    <path d="M2 7H42V26L22 41L2 26Z" fill="#27346B"/><path d="M46 7H86V26L66 41L46 26Z" fill="#E0A32E"/><path d="M90 7H130V26L110 41L90 26Z" fill="#A8421F"/>
-    <g fill="none" stroke-width="1.2" stroke-dasharray="3 2.4"><path d="M6 10V24L22 36L38 24V10" stroke="#E0A32E"/><path d="M50 10V24L66 36L82 24V10" stroke="#A8421F"/><path d="M94 10V24L110 36L126 24V10" stroke="#F4F5F0"/></g>
-  </g>
-  <g fill="#E9EEF2" stroke-width="2"><circle cx="22" cy="19" r="5" stroke="#A8421F"/><circle cx="66" cy="19" r="5" stroke="#27346B"/><circle cx="110" cy="19" r="5" stroke="#E0A32E"/></g>
-  <g stroke-width="1.6" stroke-linecap="round"><path d="M22 41V47M20 42L19 46M24 42L25 46" stroke="#E0A32E"/><path d="M66 41V47M64 42L63 46M68 42L69 46" stroke="#A8421F"/><path d="M110 41V47M108 42L107 46M112 42L113 46" stroke="#27346B"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="52" viewBox="0 0 200 52">
+  <!-- Toran: one repeat of five flags, redrawn from the Labh Shubh artwork (docs/artwork) -->
+  <path d="M3.5 6L3.0 32Q3.0 34 5 35.500L20.0 46.500L35.5 35.500Q37.0 34 37.0 32L36.5 6Z" fill="#fff"/>
+  <path d="M6.0 6H34.0L34.4 28.500H5.6Z" fill="#207000"/><path d="M6 32.500H34L20.0 43.500Z" fill="#F010A8"/>
+  <path d="M5 30.500q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0" fill="none" stroke="#fff" stroke-width="2.200"/><path d="M20.0 45.500L23.0 48.500L21.5 51.500H18.5L17.0 48.500Z" fill="#D80A10"/>
+  <path d="M44.2 6L43.7 32Q43.7 34 45 35.500L60.7 46.500L75.5 35.500Q76.3 34 76.3 32L76.5 6Z" fill="#fff"/>
+  <path d="M46.7 6H73.3L73.7 28.500H46.3Z" fill="#F010A8"/><path d="M46 32.500H74L60.7 43.500Z" fill="#F8D810"/>
+  <path d="M45 30.500q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0" fill="none" stroke="#fff" stroke-width="2.200"/><path d="M60.7 45.500L63.7 48.500L62.2 51.500H59.2L57.7 48.500Z" fill="#D80A10"/>
+  <path d="M83.0 6L82.5 32Q82.5 34 85 35.500L99.5 46.500L115.5 35.500Q117.5 34 117.5 32L116.5 6Z" fill="#fff"/>
+  <path d="M85.5 6H114.5L114.9 28.500H85.1Z" fill="#F8D810"/><path d="M86 32.500H114L99.5 43.500Z" fill="#140C98"/>
+  <path d="M85 30.500q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0" fill="none" stroke="#fff" stroke-width="2.200"/><path d="M99.5 45.500L102.5 48.500L101.0 51.500H98.0L96.5 48.500Z" fill="#D80A10"/>
+  <path d="M123.9 6L123.4 32Q123.4 34 125 35.500L140.4 46.500L155.5 35.500Q156.6 34 156.6 32L156.5 6Z" fill="#fff"/>
+  <path d="M126.4 6H153.6L154.0 28.500H126.0Z" fill="#140C98"/><path d="M126 32.500H154L140.4 43.500Z" fill="#D80A10"/>
+  <path d="M125 30.500q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0" fill="none" stroke="#fff" stroke-width="2.200"/><path d="M140.4 45.500L143.4 48.500L141.9 51.500H138.9L137.4 48.500Z" fill="#D80A10"/>
+  <path d="M162.9 6L162.4 32Q162.4 34 165 35.500L179.4 46.500L195.5 35.500Q197.6 34 197.6 32L196.5 6Z" fill="#fff"/>
+  <path d="M165.4 6H194.6L195.0 28.500H165.0Z" fill="#D80A10"/><path d="M166 32.500H194L179.4 43.500Z" fill="#207000"/>
+  <path d="M165 30.500q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0q2.500 -2.6 5 0q2.500 2.6 5 0" fill="none" stroke="#fff" stroke-width="2.200"/><path d="M179.4 45.500L182.4 48.500L180.9 51.500H177.9L176.4 48.500Z" fill="#D80A10"/>
+  <rect width="200" height="7.500" fill="#F8D810"/><rect width="200" height="2.500" fill="#D80A10"/>
 </svg>

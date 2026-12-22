@@ -99,7 +99,7 @@
   function makePhoto(photo) {
     if (isPlaceholder(photo.src)) {
       var empty = make('div', { class: 'photo photo--empty' });
-      empty.innerHTML = '<svg class="rangoli" aria-hidden="true"><use href="#rangoli"/></svg>';
+      empty.innerHTML = '<svg class="vine" aria-hidden="true"><use href="#vine"/></svg>';
       empty.append(make('span', {}, photo.src || 'Photo'));
       return empty;
     }
@@ -118,6 +118,13 @@
     });
     config.faq.forEach(function (item) {
       byId('faq-list').append(make('details', {}, [make('summary', {}, item.question), make('p', {}, item.answer)]));
+    });
+  }
+
+  function fillArtwork() {
+    document.querySelectorAll('.js-artwork').forEach(function (image, index) {
+      image.src = config.artwork.src;
+      image.alt = index === 0 ? config.artwork.alt : '';   // described once, decorative after that
     });
   }
 
@@ -568,6 +575,7 @@
   fillText();
   fillLists();
   fillContact();
+  fillArtwork();
   fillFeaturePhotos();
   fillHeroPhotos();
   fillHeroDates();

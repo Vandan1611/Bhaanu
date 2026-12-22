@@ -34,6 +34,8 @@ window.SITE_CONFIG = {
   town: "[TOWN], NJ",
   welcomeLine: "ભલે પધાર્યા",
   welcomeEnglish: "You're always welcome.",
+  // The hand-drawn door hanging (first section after the hero, and the footer)
+  artwork: { src: "images/labh-shubh.webp", alt: "Hand-drawn Kathiawadi door hanging that reads Labh Shubh" },
   addressNote: "exact address shared after booking",
 
 

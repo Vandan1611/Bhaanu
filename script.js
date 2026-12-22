@@ -136,7 +136,7 @@
       if (!isPlaceholder(step.photo)) { byId('step-' + (index + 1) + '-picture').replaceChildren(makeImage({ src: step.photo }, 600, 600)); }
     });
     if (!isPlaceholder(config.chulo.photo)) {
-      byId('chulo-picture').replaceChildren(makeImage({ src: config.chulo.photo, alt: config.chulo.photoAlt }, 1400, 1050));
+      byId('chulo-picture').replaceChildren(makeImage({ src: config.chulo.photo, alt: config.chulo.photoAlt }, 736, 981));
     }
   }
 

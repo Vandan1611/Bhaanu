@@ -38,7 +38,9 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 The hand-drawn Labh Shubh hanging sets the look. `images/labh-shubh.webp` is a web copy with its small transparent gaps filled with white; the original is in `docs/artwork/`. The toran, sawtooth border, vine divider and accent colors are all taken from it. To swap it, change `artwork` in section 1 of `config.js`.
 
-Two more drawings are used the same way: `images/bulls.webp` (above Our Story, set by `bulls` in `config.js`) and `images/bandhani.webp` (the cloth pattern behind the chulo section and on the Vaalu menu, set in `styles.css`). Originals are in `docs/artwork/`.
+The page colors are earthy (mud plaster, terracotta, wood, brass) so the bright drawings stand out. `images/abhrai.svg` is the shelf of brass and kansa above the chulo section: one tile that repeats sideways.
+
+Two more drawings are used the same way: `images/bulls.webp` (above Our Story, set by `bulls` in `config.js`) and `images/bandhani.webp` (on the Vaalu menu, set in `styles.css`). Originals are in `docs/artwork/`.
 
 ### Rename the seatings
 
@@ -81,7 +83,7 @@ The site does not track live bookings. Every request needs a reply from you.
 | Where | Shape | Size |
 |---|---|---|
 | Four evening steps | Square (shown as a circle) | 600 × 600 px |
-| The chulo | 4:3 landscape | 1400 × 1050 px |
+| The chulo | 3:4 upright | 1200 × 1600 px |
 | Story and gallery | 4:5 portrait | 1000 × 1250 px |
 
 JPG or WebP, under 200 KB each. A drawing or placeholder shows until a photo is set.

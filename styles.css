@@ -24,23 +24,25 @@
 /* ---------------- 1. DESIGN TOKENS ---------------- */
 :root {
   /* Colors */
-  /* The bright ones are sampled from the Labh Shubh artwork */
-  --lime: #F8F8F5;            /* lime-wash white: page background */
-  --lime-bright: #FFFFFF;     /* fields, seats */
-  --red: #D80A10;
-  --red-deep: #A3060C;        /* button hover, chulo section */
-  --blue: #140C98;
-  --blue-deep: #120A52;       /* text, dinner, footer */
-  --yellow: #F8D810;
-  --yellow-pale: #FFF3BD;     /* brunch menu background */
-  --yellow-soft: #FBE04A;     /* Gujarati words on dark */
-  --pink: #F010A8;
-  --pink-deep: #C4087F;       /* pink that is readable as text */
-  --green: #207000;
-  --turquoise: #18C8CC;
+  /* Earthy: mud plaster, terracotta, wood and brass. The names are older than
+     the colors: "blue" is now dark wood brown, "pink" is burnt clay.
+     The bright colors live in the drawings only. */
+  --lime: #F1E4CB;            /* mud plaster: page background */
+  --lime-bright: #FBF4E4;     /* fields, seats */
+  --red: #A8321C;
+  --red-deep: #6B2414;        /* button hover, chulo section */
+  --blue: #5B3216;
+  --blue-deep: #2A170B;       /* text, dinner, footer */
+  --yellow: #D9A23A;
+  --yellow-pale: #E6CD9C;     /* brunch menu background */
+  --yellow-soft: #EBC06A;     /* Gujarati words on dark */
+  --pink: #B5562F;
+  --pink-deep: #8A3517;       /* pink that is readable as text */
+  --green: #5E6230;
+  --turquoise: #A87B3C;
   --wood: #7C4A26;
-  --muted: #4E4C74;           /* secondary text */
-  --line: #D3D2DA;
+  --muted: #654830;           /* secondary text */
+  --line: #D0B98F;
   --error: #A3060C;
 
   /* Fonts */
@@ -227,7 +229,7 @@ button, input, textarea { font: inherit; color: inherit; }
 [data-service="dinner"] .day-only { opacity: 0; }
 
 /* Blue and red sawtooth border (images/border-sawtooth.svg) */
-.saw-border { position: absolute; left: 0; right: 0; height: 26px; background: url("images/border-sawtooth.svg") repeat-x center / 108px 26px; }
+.saw-border { position: absolute; left: 0; right: 0; height: 26px; background: url("images/border-sawtooth.svg") repeat-x center / 108px 26px; filter: sepia(.45) brightness(.85); }
 .saw-border--top { top: 0; }
 .saw-border--bottom { bottom: 0; transform: scaleY(-1); }
 
@@ -326,8 +328,8 @@ button, input, textarea { font: inherit; color: inherit; }
   --floor: 17%;          /* how much of the picture is floor */
 }
 .stage__sky, .stage__light { position: absolute; inset: 0; }
-.stage__sky--day { background: linear-gradient(#E9EFEE 0, #F4F2E6 38%, #F8DFA8 73%); }
-.stage__sky--night { background: linear-gradient(#141A3E 0, #2A2D62 36%, #74405F 58%, #CF6D3C 74%); }
+.stage__sky--day { background: linear-gradient(#EBDDBF 0, #F0DDB0 38%, #EDC27C 73%); }
+.stage__sky--night { background: linear-gradient(#1C0F07 0, #3A2010 36%, #74401C 58%, #C5702F 74%); }
 .stage__sun {
   position: absolute;
   bottom: 40%;
@@ -339,11 +341,11 @@ button, input, textarea { font: inherit; color: inherit; }
   background: radial-gradient(circle, #FFF6D8 0 11%, rgba(255, 214, 120, .75) 12%, rgba(255, 214, 120, 0) 66%);
 }
 .stage__floor { position: absolute; inset: auto 0 0; height: calc(var(--floor) + 1px); background: linear-gradient(#DDC297, #C49F6B); }
-.stage__court { position: absolute; left: 0; bottom: var(--floor); width: 100%; max-width: none; height: max(28%, 25vw); }
+.stage__court { position: absolute; left: 0; bottom: var(--floor); width: 100%; max-width: none; height: max(28%, 25vw); filter: sepia(.35); }
 .stage__light { pointer-events: none; }
-.stage__shade { position: absolute; inset: 0; background: linear-gradient(rgba(34, 36, 88, 0) 22%, rgba(40, 38, 90, .58) 50%, rgba(40, 32, 74, .5)); }
+.stage__shade { position: absolute; inset: 0; background: linear-gradient(rgba(42, 23, 11, 0) 22%, rgba(42, 23, 11, .58) 50%, rgba(42, 23, 11, .5)); }
 .stage__light--day { background: linear-gradient(112deg, rgba(255, 225, 150, .5) 0, rgba(255, 225, 150, .12) 26%, transparent 27% 34%, rgba(255, 230, 165, .32) 35% 46%, transparent 47%); }
-.stage__light--night { background: radial-gradient(ellipse 75% 42% at 50% 72%, rgba(255, 178, 74, .2) 0, rgba(60, 34, 60, .16) 62%, rgba(20, 26, 62, .5) 100%); }
+.stage__light--night { background: radial-gradient(ellipse 75% 42% at 50% 72%, rgba(255, 178, 74, .2) 0, rgba(60, 34, 20, .16) 62%, rgba(28, 15, 7, .5) 100%); }
 
 /* Phones: only the low wall, so the opening text sits on open sky */
 .wide-only { display: none; }
@@ -489,13 +491,16 @@ button, input, textarea { font: inherit; color: inherit; }
 .moment:nth-child(4) .moment__picture { box-shadow: 0 0 0 3px var(--turquoise); }
 
 /* The chulo */
-.chulo { background: var(--red-deep); color: var(--lime); isolation: isolate; }
-/* Bandhani cloth: the drawing repeated, kept faint so the text stays clear */
-.chulo::before { content: ""; position: absolute; z-index: -1; inset: 26px 0; background: url("images/bandhani.webp") center / 11rem auto; opacity: .3; }
+.chulo { --shelf: 6.8rem; padding-top: calc(var(--shelf) + 4.5rem); background: radial-gradient(ellipse 70% 60% at 30% 62%, #5A3415, transparent), #22130A; color: var(--lime); isolation: isolate; }
+/* Abhrai: the family brass lined up on a shelf (images/abhrai.svg, one tile repeated) */
+.abhrai { position: absolute; top: 1.5rem; left: 0; right: 0; height: var(--shelf); background: url("images/abhrai.svg") repeat-x center top / auto 100%; }
+.abhrai .glint { top: 40%; left: calc(50% - var(--shelf) * .55); }
+.abhrai .glint:nth-of-type(2) { left: calc(50% + var(--shelf) * .43); }
+.abhrai .glint:nth-of-type(3) { left: calc(50% + var(--shelf) * 1.4); }
 .chulo .gu { color: var(--yellow-soft); }
 .chulo__inner { display: grid; gap: 1.75rem; }
-.chulo__picture { overflow: hidden; border-radius: var(--radius); box-shadow: 0 0 0 5px var(--red-deep), 0 0 0 6.5px var(--yellow); }
-.chulo__picture svg, .chulo__picture img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.chulo__picture { overflow: hidden; border-radius: var(--radius); box-shadow: 0 0 0 1.5px var(--yellow), 0 1.5rem 3rem rgba(0, 0, 0, .45); }
+.chulo__picture svg, .chulo__picture img { width: 100%; height: auto; }
 .chulo__text > p:last-child { max-width: 34rem; margin-top: 1rem; font-size: 1.2rem; text-wrap: pretty; }
 
 /* Two seasons */
@@ -579,7 +584,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Seat map: four khatlas seen from above */
 .seat-map { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; padding: 1.5rem 1rem 1.1rem; background: #E3CDA6; border-radius: var(--radius); transition: background-color .5s; }
-.seat-map[data-service="dinner"] { background: #343A6C; color: var(--lime); }
+.seat-map[data-service="dinner"] { background: #4A2D18; color: var(--lime); }
 .khatlo { min-width: 0; }
 .khatlo__bed {
   position: relative;
@@ -621,7 +626,7 @@ button, input, textarea { font: inherit; color: inherit; }
   touch-action: manipulation;
 }
 .seat::before { content: "+"; }
-.seat:hover { background: #E3E7F5; }
+.seat:hover { background: var(--yellow-pale); }
 .seat[aria-pressed="true"] { background: var(--red); border-color: #fff; color: #fff; }
 .seat[aria-pressed="true"]::before { content: "✓"; font-size: 1.3rem; font-weight: 600; }
 
@@ -630,7 +635,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .field > label { display: block; margin-bottom: .25rem; font-weight: 600; }
 .field > label span { color: var(--muted); font-weight: 400; }
 .field__label { margin-bottom: .25rem; font-weight: 600; }
-.field > input, .field textarea, .field select { display: block; width: 100%; min-height: 3rem; padding: .6rem .8rem; background: var(--lime-bright); border: 1px solid #8C93AB; border-radius: var(--radius); font-size: 1.0625rem; }
+.field > input, .field textarea, .field select { display: block; width: 100%; min-height: 3rem; padding: .6rem .8rem; background: var(--lime-bright); border: 1px solid #9A7B55; border-radius: var(--radius); font-size: 1.0625rem; }
 .field textarea { resize: vertical; }
 .field ::placeholder { color: #666C80; opacity: 1; }
 .field > input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 0; }
@@ -666,7 +671,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .story__photos .photo:nth-child(2) { margin-top: 2.5rem; }
 
 /* Any photo is cropped to 4:5 */
-.photo { aspect-ratio: 4 / 5; overflow: hidden; background: #E2E4DE; border-radius: 3px; }
+.photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--yellow-pale); border-radius: 3px; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 /* Drawn placeholder until a real photo is set */
 .photo--empty { display: grid; place-content: center; justify-items: center; gap: .5rem; padding: .75rem; color: var(--blue); box-shadow: inset 0 0 0 6px var(--lime), inset 0 0 0 7px var(--blue); font-size: .9rem; line-height: 1.3; text-align: center; overflow-wrap: anywhere; }
@@ -775,7 +780,8 @@ button, input, textarea { font: inherit; color: inherit; }
   .moment h3 { font-size: 1.9rem; }
   .site-footer__artwork { width: 100%; }
 
-  .chulo__inner { grid-template-columns: 7fr 5fr; gap: 4.5rem; align-items: center; }
+  .chulo { --shelf: 9.5rem; }
+  .chulo__inner { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
   .chulo .section__title { font-size: 5rem; }
   .menu__groups { grid-template-columns: 1fr 1fr; gap: 2.25rem 3rem; }
   .menu__group--live { grid-column: 1 / -1; }

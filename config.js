@@ -115,8 +115,8 @@ window.SITE_CONFIG = {
   chulo: {
     heading: "{host}'s Chulo",
     text: "Every bhakri and every rotlo is patted by hand and cooked on the spot. No reheating, no shortcuts. Made the way it's made at home in Kathiawad.",
-    photo: "[CHULO_PHOTO]",             // landscape 4:3, about 1400 x 1050 px
-    photoAlt: "[CHULO_PHOTO_ALT]",
+    photo: "images/chulo.jpg",          // upright 3:4, about 1200 x 1600 px
+    photoAlt: "Clay chulo in a mud-walled kitchen, lined with brass thalis and pots",
   },
 
 

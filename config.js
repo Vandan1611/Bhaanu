@@ -1,39 +1,49 @@
 /* ==================================================================
-   CONFIG — the ONE file to edit. Everything changeable lives here.
+   CONFIG — the ONE file to edit. All text, times, prices, menus and
+   photos live here.
 
    HOW TO EDIT
-   - Anything in [SQUARE_BRACKETS] is a placeholder. Replace the whole
-     thing, brackets included:   name: "[NAME]"   ->   name: "Delo"
+   - [SQUARE_BRACKETS] = a placeholder. Replace the whole thing,
+     brackets included:   email: "[EMAIL]"  ->  email: "hello@site.com"
+   - [EDIT] or [DRAFT – edit] = wording to check. The mark is for you:
+     when text follows it, visitors see only the text. Delete the mark
+     once you are happy. On menu lines it is a note after the //.
+     Search this file for [ to find everything that is left.
+   - Shortcuts inside any text: {name} {host} {town} become the values
+     from section 1. Change the host or town once, it changes everywhere.
    - Keep the quotes "" and the comma at the end of each line.
-   - To use a quote mark inside text, write \"  like this: \"hello\"
-   - Save, then reload the page. Page shows a red bar? There is a typo
-     here, usually a missing quote or comma.
+     To use a quote mark inside text, write \"  like this: \"hello\"
+   - Save, then reload. Page shows a red bar? There is a typo here,
+     usually a missing quote or comma.
 
-   CONTENTS
-    1. Basics            6. Menus
-    2. Contact           7. Our Story
-    3. Names and dates   8. Photos
-    4. Booking           9. FAQ
-    5. The Experience   10. Small wording (already filled in)
+   CONTENTS (in page order, after the basics)
+    1. Brand                      8. Menus
+    2. Contact                    9. Booking
+    3. Seatings, dates, times    10. Our Story
+    4. Hero                      11. Gallery
+    5. How the evening goes      12. FAQ
+    6. The chulo                 13. Hero photo cut-outs (optional)
+    7. Two seasons               14. Small Gujarati words
    ================================================================== */
 window.SITE_CONFIG = {
 
-  /* ---------------- 1. BASICS ---------------- */
-  name: "[NAME]",
-  tagline: "[TAGLINE]",
-  welcomeLine: "ભલે પધાર્યા",          // [WELCOME_LINE] Gujarati greeting: hero, end of the hero scroll, footer
-  town: "[TOWN]",
-  state: "NJ",
+  /* ---------------- 1. BRAND ---------------- */
+  name: "Khatlo",
+  tagline: "Pull up a khatlo. {host}'s on the chulo.",
+  host: "Ba",
+  town: "[TOWN], NJ",
+  welcomeLine: "ભલે પધાર્યા",
+  welcomeEnglish: "You're always welcome.",
   addressNote: "exact address shared after booking",
 
 
   /* ---------------- 2. CONTACT ---------------- */
-  whatsappNumber: "15512637722",        // TEMPORARY TEST NUMBER. Digits only, country code first
-  instagramHandle: "[@HANDLE]",         // for example "@delo.nj"
+  whatsappNumber: "15512637722",        // [EDIT] TEMPORARY TEST NUMBER. Digits only, country code first
+  instagramHandle: "[@HANDLE]",         // for example "@khatlo.nj"
   email: "[EMAIL]",
 
 
-  /* ---------------- 3. SEATING NAMES, DATES AND TIMES ----------------
+  /* ---------------- 3. SEATINGS, DATES AND TIMES ----------------
      The names of the two seatings. Change them here and they change
      everywhere: switch, menu, booking, email and WhatsApp message.
      (The words "brunch" and "dinner" to the LEFT of the colons are
@@ -42,10 +52,10 @@ window.SITE_CONFIG = {
     brunch: { gu: "શિરામણ", name: "Shiraman", english: "Brunch" },
     dinner: { gu: "વાળુ",    name: "Vaalu",    english: "Dinner" },
   },
-
-  /* Dates are automatic: the LAST Saturday and LAST Sunday of each month. */
   brunchTime: "[BRUNCH_TIME]",          // for example "11:00 AM"
   dinnerTime: "[DINNER_TIME]",          // for example "6:30 PM"
+
+  /* Dates are automatic: the LAST Saturday and LAST Sunday of each month. */
   weekendsToShow: 3,                    // how many event weekends to list
   closeBookingDaysBefore: 1,            // 1 = no same-day requests. 0 = allow same-day
   timeZone: "America/New_York",
@@ -61,82 +71,186 @@ window.SITE_CONFIG = {
   ],
 
 
-  /* ---------------- 4. BOOKING ---------------- */
-  web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
-  brunchPrice: "[BRUNCH_PRICE]",        // for example "$45"
-  dinnerPrice: "[DINNER_PRICE]",
-  depositText: "[DEPOSIT_TEXT]",
-  confirmText: "This is a request, not a live booking. We'll confirm your seats.",
-  thankYouTitle: "Thank you, your request is in.",
-  thankYouText: "We'll confirm your seats and share the address soon.",
+  /* ---------------- 4. HERO ---------------- */
+  hero: {
+    text: "A Kathiawadi meal at our home in {town}, served on traditional khatlas, with bhakri and rotla made fresh in front of you.",
+    note: "8 seats · Last Saturday & Sunday of every month",
+  },
+  startWith: "brunch",                  // which side the switch starts on: "brunch" (Shiraman) or "dinner" (Vaalu)
 
-
-  /* ---------------- 5. THE EXPERIENCE ---------------- */
-  experience: {
-    intro: "An evening in a Kathiawadi courtyard. You sit on a traditional khatlo, lean back on a takiya, and eat from a wooden board set across the middle.",
-    seating: "Two guests share each khatlo, one on each side of the board.",
-    duration: "[DURATION]",             // for example "About 2 hours"
-    expect: "The board is set, then the thali, then the food arrives one item at a time.",
-    chairOption: "[CHAIR_OPTION_TEXT]", // for guests who would rather not sit on a khatlo
+  // Words shown while the board and thalis arrive. Dish names come from the menus.
+  sceneCaptions: {
+    board: { name: "The wooden board", gu: "પાટિયું" },
+    thali: { name: "A thali for each guest", gu: "થાળી" },
   },
 
 
-  /* ---------------- 6. MENUS ----------------
+  /* ---------------- 5. HOW THE EVENING GOES ----------------
+     Four steps, in order. A drawing shows until you set a photo:
+     square, about 600 x 600 px, for example "images/otlo.jpg".       */
+  evening: {
+    heading: "How the Evening Goes",
+    steps: [
+      { title: "Welcome on the Otlo",
+        text: "Your evening starts on our front porch under the toran, with a glass of chaas, or cha if it's Shiraman.",
+        photo: "[STEP_1_PHOTO]" },
+      { title: "Take your khatlo",
+        text: "Four khatlas, two guests each, facing each other across a wooden board, just like evenings in Kathiawad.",
+        photo: "[STEP_2_PHOTO]" },
+      { title: "Live from {host}'s Chulo",
+        text: "{host} makes bhakri or bajri no rotlo right beside you and serves it hot, straight onto your thali.",
+        photo: "[STEP_3_PHOTO]" },
+      { title: "Stay a while",
+        text: "After the meal there's room to linger, with mukhwas, another cup of cha and good conversation.",
+        photo: "[STEP_4_PHOTO]" },
+    ],
+  },
+
+
+  /* ---------------- 6. THE CHULO ---------------- */
+  chulo: {
+    heading: "{host}'s Chulo",
+    text: "Every bhakri and every rotlo is patted by hand and cooked on the spot. No reheating, no shortcuts. Made the way it's made at home in Kathiawad.",
+    photo: "[CHULO_PHOTO]",             // landscape 4:3, about 1400 x 1050 px
+    photoAlt: "[CHULO_PHOTO_ALT]",
+  },
+
+
+  /* ---------------- 7. TWO SEASONS ---------------- */
+  seasons: {
+    heading: "Two Seasons",
+    cards: [
+      { name: "Khatlo Season", months: "[APRIL–OCTOBER]",
+        text: "Outdoors in our backyard, on khatlas, with the chulo going beside you." },
+      { name: "Ghar Season", months: "[NOVEMBER–MARCH]",
+        text: "Indoors around our family dining table. Cozy, warm, and rotla straight from the stove." },
+    ],
+  },
+
+
+  /* ---------------- 8. MENUS ----------------
      name = English, gu = Gujarati (can be ""), line = one short line.
+     Add a dish: copy a whole { ... }, line. Remove one: delete its line.
      spot = where the dish appears on the thali in the hero drawing:
-            "bread", "bowl" or "drink". Use each spot once per menu.
-     Add a dish: copy a whole { ... }, line. Remove one: delete its line.  */
-  dietaryText: "[DIETARY_TEXT]",
+            "bread", "bowl" or "drink". Use each spot once per menu.  */
+  menuHeading: "Menu",
+  menuNote: "Menus change with the season. Tell us about allergies or dietary needs when you book.",
 
   // Shiraman (brunch)
-  brunchMenu: [
-    { spot: "bread", name: "Bhakri",          gu: "ભાખરી", line: "Thick, crisp wheat flatbread." },
-    { spot: "bowl",  name: "[BRUNCH_ITEM_2]", gu: "",      line: "[BRUNCH_ITEM_2_LINE]" },
-    { spot: "drink", name: "Cha",             gu: "ચા",    line: "Hot, milky and spiced." },
-    {                name: "[BRUNCH_ITEM_4]", gu: "",      line: "[BRUNCH_ITEM_4_LINE]" },
-    {                name: "[BRUNCH_ITEM_5]", gu: "",      line: "[BRUNCH_ITEM_5_LINE]" },
-  ],
+  brunchMenu: {
+    price: "[PRICE]",                   // for example "$45". Shown as "$45 per person"
+    intro: "The Kathiawadi morning meal: slow, hearty, and best with a second cup of cha.",
+    groups: [
+      { title: "Live from the Chulo", dishes: [
+        { spot: "bread", name: "Bhakri", gu: "ભાખરી", line: "Hand-patted and crisp, served hot with makhan." },                  // [EDIT]
+      ] },
+      { title: "Sides", dishes: [
+        { name: "Handvo", gu: "હાંડવો", line: "Savory baked lentil and rice cake, golden at the edges." },                       // [EDIT]
+        { name: "Methi Thepla", gu: "મેથી થેપલા", line: "Soft, spiced fenugreek flatbread." },                                   // [EDIT]
+        { spot: "bowl", name: "Chundo", gu: "છૂંદો", line: "Sweet and tangy grated mango pickle." },                              // [EDIT]
+      ] },
+      { title: "Something Sweet", dishes: [
+        { name: "Sukhdi", gu: "સુખડી", line: "The classic Kathiawadi sweet of wheat, ghee and gol." },                           // [EDIT]
+      ] },
+      { title: "To Drink", dishes: [
+        { spot: "drink", name: "Cha", gu: "ચા", line: "Masala cha, poured from the kitli." },                                    // [EDIT]
+      ] },
+    ],
+  },
 
   // Vaalu (dinner)
-  dinnerMenu: [
-    { spot: "bread", name: "Bajri no rotlo",  gu: "બાજરીનો રોટલો", line: "Hand-patted pearl millet flatbread." },
-    { spot: "bowl",  name: "Bharthu",         gu: "ભરથું",          line: "Smoky roasted eggplant, mashed and spiced." },
-    { spot: "drink", name: "Chaas",           gu: "છાશ",           line: "Cool, salted buttermilk." },
-    {                name: "[DINNER_ITEM_4]", gu: "",              line: "[DINNER_ITEM_4_LINE]" },
-    {                name: "[DINNER_ITEM_5]", gu: "",              line: "[DINNER_ITEM_5_LINE]" },
-  ],
+  dinnerMenu: {
+    price: "[PRICE]",
+    intro: "The village evening meal: bajri no rotlo, a spoon of white makhan and a pinch of gol.",
+    groups: [
+      { title: "Live from the Chulo", dishes: [
+        { spot: "bread", name: "Bajri no Rotlo", gu: "બાજરીનો રોટલો", line: "Pearl millet flatbread, patted by hand and cooked on the chulo." }, // [EDIT]
+      ] },
+      { title: "Sides", dishes: [
+        { spot: "bowl", name: "Ringan no Olo", gu: "રીંગણનો ઓળો", line: "Smoky roasted eggplant bharthu." },                     // [EDIT]
+        { name: "Sev Tameta nu Shaak", gu: "સેવ ટામેટાનું શાક", line: "Tangy tomato curry topped with crunchy sev." },            // [EDIT]
+        { name: "Khichdi & Kadhi", gu: "ખીચડી અને કઢી", line: "Comforting and simple, the way it's served at home." },           // [EDIT]
+        { name: "Lasan Chutney & Dungli", gu: "લસણની ચટણી અને ડુંગળી", line: "Fiery garlic chutney and fresh onion." },          // [EDIT]
+      ] },
+      { title: "Something Sweet", dishes: [
+        { name: "Shiro", gu: "શીરો", line: "Warm semolina halwa with ghee." },                                                   // [EDIT]
+      ] },
+      { title: "To Drink", dishes: [
+        { spot: "drink", name: "Chaas", gu: "છાશ", line: "Spiced buttermilk, cool and fresh." },                                 // [EDIT]
+      ] },
+    ],
+  },
 
 
-  /* ---------------- 7. OUR STORY ----------------
-     One line per paragraph. Add as many as you like. */
+  /* ---------------- 9. BOOKING ---------------- */
+  booking: {
+    heading: "Book a Khatlo",
+    text: "Only 8 seats per seating, on the last Saturday and Sunday of every month. Pick your date and seating, and we'll confirm your khatlo.",
+    note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
+    seatHint: "Each khatlo seats two, one on each side of the board.",
+    confirmText: "This is a request, not a live booking. We'll confirm your seats.",
+    depositText: "[DEPOSIT_TEXT]",
+    thankYouTitle: "Thank you, your request is in.",
+    thankYouText: "We'll confirm your seats and share the address soon.",
+  },
+  web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
+
+
+  /* ---------------- 10. OUR STORY ----------------
+     One line per paragraph. Add as many as you like.
+     Photos: 4:5 portrait, about 1000 x 1250 px, under 200 KB.
+     src = path, for example "images/family.jpg". alt = a few words
+     describing the photo. A drawn placeholder shows until src is set. */
+  storyHeading: "Our Story",
   story: [
-    "[STORY_TEXT]",
+    "[DRAFT – edit] {name} started around our own family table. In Kathiawad, the day ends on a khatlo, with fresh rotla, a little gossip and family close by. We wanted to share that feeling with anyone who misses home, and with anyone who's never had it.",
   ],
-
-
-  /* ---------------- 8. PHOTOS ----------------
-     Put files in the images/ folder, then write the path as src,
-     for example "images/courtyard.jpg". alt = describe the photo in a few words.
-     Story and gallery: 4:5 portrait, about 1000 x 1250 px, under 200 KB.
-     A drawn placeholder shows until a real path is set.               */
   storyPhotos: [
     { src: "[STORY_PHOTO_1]", alt: "[STORY_PHOTO_1_ALT]" },
     { src: "[STORY_PHOTO_2]", alt: "[STORY_PHOTO_2_ALT]" },
   ],
 
+
+  /* ---------------- 11. GALLERY ----------------
+     Same photo size as Our Story. caption = the small line under it,
+     for example "Navratri · Vaalu".                                   */
+  galleryHeading: "From Our Khatlas",
+  galleryLink: "See more on Instagram",
   galleryPhotos: [
-    { src: "[GALLERY_PHOTO_1]", alt: "[GALLERY_PHOTO_1_ALT]" },
-    { src: "[GALLERY_PHOTO_2]", alt: "[GALLERY_PHOTO_2_ALT]" },
-    { src: "[GALLERY_PHOTO_3]", alt: "[GALLERY_PHOTO_3_ALT]" },
-    { src: "[GALLERY_PHOTO_4]", alt: "[GALLERY_PHOTO_4_ALT]" },
-    { src: "[GALLERY_PHOTO_5]", alt: "[GALLERY_PHOTO_5_ALT]" },
-    { src: "[GALLERY_PHOTO_6]", alt: "[GALLERY_PHOTO_6_ALT]" },
+    { src: "[GALLERY_PHOTO_1]", alt: "[GALLERY_PHOTO_1_ALT]", caption: "[Occasion] · [Shiraman/Vaalu]" },
+    { src: "[GALLERY_PHOTO_2]", alt: "[GALLERY_PHOTO_2_ALT]", caption: "[Occasion] · [Shiraman/Vaalu]" },
+    { src: "[GALLERY_PHOTO_3]", alt: "[GALLERY_PHOTO_3_ALT]", caption: "[Occasion] · [Shiraman/Vaalu]" },
+    { src: "[GALLERY_PHOTO_4]", alt: "[GALLERY_PHOTO_4_ALT]", caption: "[Occasion] · [Shiraman/Vaalu]" },
+    { src: "[GALLERY_PHOTO_5]", alt: "[GALLERY_PHOTO_5_ALT]", caption: "[Occasion] · [Shiraman/Vaalu]" },
+    { src: "[GALLERY_PHOTO_6]", alt: "[GALLERY_PHOTO_6_ALT]", caption: "[Occasion] · [Shiraman/Vaalu]" },
   ],
 
-  /* HERO CUT-OUTS (optional). Each one replaces a drawing in the hero.
-     Use PNG or WebP with a transparent background, all shot from the same
-     angle (about 45 degrees above, straight on). Swap them all together
-     so that photos and drawings do not mix. Sizes are in README.md.    */
+
+  /* ---------------- 12. FAQ ---------------- */
+  faqHeading: "Questions",
+  faq: [
+    { question: "Do I have to sit on the khatlo?",
+      answer: "Not at all. Let us know when you book and we'll have a comfortable chair ready for you." },
+    { question: "Can you accommodate dietary needs?",
+      answer: "[EDIT] Everything is vegetarian. Tell us about allergies or needs like Jain or no onion and garlic when you book, and we'll do our best." },
+    { question: "What if the weather isn't good?",
+      answer: "Rain or shine, your meal is on. If the weather doesn't cooperate, we move indoors to our family dining table, with the same menu, fresh bhakri and rotla straight from the stove, and the same warm welcome. We'll let you know a day before." },
+    { question: "What should I wear?",
+      answer: "Something comfortable for sitting cross-legged. Traditional wear is always welcome, never required." },
+    { question: "Where are you located?",
+      answer: "In {town}. We share the exact address once your booking is confirmed." },
+    { question: "Anything to know about visiting?",
+      answer: "It's our home, so we kindly ask guests to take their shoes off inside." },
+    { question: "What's your cancellation policy?",
+      answer: "[EDIT]" },
+  ],
+
+
+  /* ---------------- 13. HERO PHOTO CUT-OUTS (optional) ----------------
+     Each one replaces a drawing in the hero. Use PNG or WebP with a
+     transparent background, all shot from the same angle (about 45
+     degrees above, straight on). Swap them all together so photos and
+     drawings do not mix. Sizes are in README.md.                      */
   heroPhotos: {
     khatlo:     "[HERO_KHATLO_PHOTO]",
     board:      "[HERO_BOARD_PHOTO]",
@@ -150,32 +264,15 @@ window.SITE_CONFIG = {
   },
 
 
-  /* ---------------- 9. FAQ ---------------- */
-  faq: [
-    { question: "How does sitting on a khatlo work?",  answer: "[FAQ_SITTING]" },
-    { question: "Can you cater to dietary needs?",     answer: "[FAQ_DIETARY]" },
-    { question: "What should I wear?",                 answer: "[FAQ_WHAT_TO_WEAR]" },
-    { question: "Where is it?",                        answer: "[FAQ_LOCATION]" },
-    { question: "What if I need to cancel?",           answer: "[FAQ_CANCELLATION]" },
-  ],
-
-
-  /* ---------------- 10. SMALL WORDING (already filled in) ---------------- */
-  startWith: "brunch",                  // which side the switch starts on: "brunch" (Shiraman) or "dinner" (Vaalu)
-
-  // Small Gujarati words above the section headings
+  /* ---------------- 14. SMALL GUJARATI WORDS (above the headings) ---------------- */
   gujarati: {
-    experience: "અનુભવ",               // experience
-    menu:       "ભાણું",                // a served meal
-    book:       "તમારો ખાટલો",          // your khatlo
-    story:      "અમારી વાત",            // our story
-    gallery:    "આંગણું",               // courtyard
-    faq:        "પૂછપરછ",               // questions
-  },
-
-  // Words shown in the hero while the board and thalis arrive
-  sceneCaptions: {
-    board: { name: "The wooden board", gu: "પાટિયું" },
-    thali: { name: "A thali for each guest", gu: "થાળી" },
+    evening: "આવો, બેસો",               // come, sit
+    chulo:   "ચૂલો",                    // the clay stove
+    seasons: "ઋતુ",                     // season
+    menu:    "ભાણું",                    // a served meal
+    book:    "તમારો ખાટલો",              // your khatlo
+    story:   "અમારી વાત",                // our story
+    gallery: "આંગણું",                   // courtyard
+    faq:     "પૂછપરછ",                   // questions
   },
 };

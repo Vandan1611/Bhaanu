@@ -33,6 +33,14 @@
     return path.split('.').reduce(function (value, key) { return value == null ? value : value[key]; }, config);
   }
 
+  // Text ready to show: fills in {name} {host} {town}, and hides an [EDIT] or
+  // [DRAFT – edit] mark when real text follows it
+  function display(value) {
+    return String(value == null ? '' : value)
+      .replace(/^\s*\[(EDIT|DRAFT)[^\]]*\]\s+(?=\S)/i, '')
+      .replace(/\{(name|host|town)\}/g, function (whole, key) { return config[key]; });
+  }
+
   // True while a value is still a [PLACEHOLDER] or empty
   function isPlaceholder(value) { return !value || /^\s*\[.*\]\s*$/.test(value); }
 
@@ -41,7 +49,7 @@
     var element = document.createElement(tag);
     Object.keys(attributes || {}).forEach(function (key) { element.setAttribute(key, attributes[key]); });
     if (Array.isArray(content)) { content.forEach(function (child) { if (child) { element.append(child); } }); }
-    else if (content != null) { element.textContent = content; }
+    else if (content != null) { element.textContent = display(content); }
     return element;
   }
 
@@ -53,31 +61,40 @@
   function fillText() {
     document.querySelectorAll('[data-text]').forEach(function (element) {
       var value = lookup(element.getAttribute('data-text'));
-      if (value != null) { element.textContent = value; }
+      if (value != null) { element.textContent = display(value); }
     });
-    document.title = isPlaceholder(config.tagline) ? config.name : config.name + ' — ' + config.tagline;
+    document.title = config.name + ' — ' + display(config.tagline);
   }
 
-  function fillMenu(listId, dishes) {
-    dishes.forEach(function (dish) {
-      byId(listId).append(make('li', {}, [
-        make('h4', {}, [dish.name, dish.gu ? make('span', { lang: 'gu' }, dish.gu) : null]),
-        make('p', {}, dish.line)
+  function fillMenu(listId, menu) {
+    menu.groups.forEach(function (group, index) {
+      byId(listId).append(make('section', { class: 'menu__group' + (index === 0 ? ' menu__group--live' : '') }, [
+        make('h4', { class: 'menu__group-title' }, group.title),
+        make('ul', { class: 'dishes' }, group.dishes.map(function (dish) {
+          return make('li', {}, [
+            make('h5', {}, [display(dish.name), dish.gu ? make('span', { lang: 'gu' }, dish.gu) : null]),
+            make('p', {}, dish.line)
+          ]);
+        }))
       ]));
+    });
+  }
+
+  function makeImage(photo, width, height) {
+    return make('img', {
+      src: photo.src, alt: isPlaceholder(photo.alt) ? '' : photo.alt,
+      width: width, height: height, loading: 'lazy', decoding: 'async'
     });
   }
 
   function makePhoto(photo) {
     if (isPlaceholder(photo.src)) {
-      var empty = make('figure', { class: 'photo photo--empty' });
+      var empty = make('div', { class: 'photo photo--empty' });
       empty.innerHTML = '<svg class="rangoli" aria-hidden="true"><use href="#rangoli"/></svg>';
       empty.append(make('span', {}, photo.src || 'Photo'));
       return empty;
     }
-    return make('figure', { class: 'photo' }, [make('img', {
-      src: photo.src, alt: isPlaceholder(photo.alt) ? '' : photo.alt,
-      width: 800, height: 1000, loading: 'lazy', decoding: 'async'
-    })]);
+    return make('div', { class: 'photo' }, [makeImage(photo, 800, 1000)]);
   }
 
   function fillLists() {
@@ -85,10 +102,24 @@
     fillMenu('menu-dinner-list', config.dinnerMenu);
     config.story.forEach(function (text) { byId('story-paragraphs').append(make('p', {}, text)); });
     config.storyPhotos.forEach(function (photo) { byId('story-photos').append(makePhoto(photo)); });
-    config.galleryPhotos.forEach(function (photo) { byId('gallery-slider').append(makePhoto(photo)); });
+    config.galleryPhotos.forEach(function (photo) {
+      byId('gallery-slider').append(make('figure', { class: 'gallery__item' }, [
+        makePhoto(photo), photo.caption ? make('figcaption', {}, photo.caption) : null
+      ]));
+    });
     config.faq.forEach(function (item) {
       byId('faq-list').append(make('details', {}, [make('summary', {}, item.question), make('p', {}, item.answer)]));
     });
+  }
+
+  // Photos for the four steps and the chulo replace their drawings
+  function fillFeaturePhotos() {
+    config.evening.steps.forEach(function (step, index) {
+      if (!isPlaceholder(step.photo)) { byId('step-' + (index + 1) + '-picture').replaceChildren(makeImage({ src: step.photo }, 600, 600)); }
+    });
+    if (!isPlaceholder(config.chulo.photo)) {
+      byId('chulo-picture').replaceChildren(makeImage({ src: config.chulo.photo, alt: config.chulo.photoAlt }, 1400, 1050));
+    }
   }
 
   var whatsappDigits = String(config.whatsappNumber).replace(/\D/g, '');
@@ -100,7 +131,9 @@
     }
     var us = whatsappDigits.match(/^1(\d{3})(\d{3})(\d{4})$/);
     set('footer-whatsapp', us ? '(' + us[1] + ') ' + us[2] + '-' + us[3] : '+' + whatsappDigits, 'https://wa.me/' + whatsappDigits);
-    set('footer-instagram', config.instagramHandle, isPlaceholder(config.instagramHandle) ? '' : 'https://instagram.com/' + config.instagramHandle.replace(/^@/, ''));
+    var instagram = isPlaceholder(config.instagramHandle) ? '' : 'https://instagram.com/' + config.instagramHandle.replace(/^@/, '');
+    set('footer-instagram', config.instagramHandle, instagram);
+    set('gallery-instagram', display(config.galleryLink), instagram);
     set('footer-email', config.email, isPlaceholder(config.email) ? '' : 'mailto:' + config.email);
   }
 
@@ -175,7 +208,9 @@
 
   function fillHeroDates() {
     weekends.forEach(function (days) {
-      byId('hero-dates').append(make('li', {}, days.map(function (day) { return day.short; }).join(' · ')));
+      byId('hero-dates').append(make('li', {}, days.map(function (day, index) {
+        return make('span', {}, [index ? make('i', {}, ' · ') : null, day.short]);
+      })));
     });
   }
 
@@ -221,9 +256,9 @@
     else if (served === 2 || served === 3) { entry = config.sceneCaptions.thali; }
     else if (served >= 4) {
       var spot = ['bread', 'bowl', 'drink'][served - 4];
-      entry = config[currentService() + 'Menu'].filter(function (dish) { return dish.spot === spot; })[0];
+      entry = [].concat.apply([], config[currentService() + 'Menu'].groups.map(function (group) { return group.dishes; })).filter(function (dish) { return dish.spot === spot; })[0];
     }
-    if (finished) { entry = { gu: config.welcomeLine, name: '' }; }
+    if (finished) { entry = { gu: config.welcomeLine, name: config.welcomeEnglish }; }
     byId('caption-gu').textContent = entry ? entry.gu || entry.name : '';
     byId('caption-name').textContent = entry && entry.gu ? entry.name : '';
     byId('scene-caption').classList.toggle('has-text', !!entry);
@@ -503,6 +538,7 @@
   fillText();
   fillLists();
   fillContact();
+  fillFeaturePhotos();
   fillHeroPhotos();
   fillHeroDates();
   initSwitch();

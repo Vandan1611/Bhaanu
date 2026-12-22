@@ -1,6 +1,6 @@
-# Kathiawadi supper club site
+# Khatlo
 
-A one-page, mobile-first site. Plain HTML, CSS and JavaScript: no framework, no build step.
+The website for Khatlo, a Kathiawadi supper club. One page, mobile-first. Plain HTML, CSS and JavaScript: no framework, no build step.
 
 | Phone | Desktop |
 |---|---|
@@ -20,7 +20,10 @@ Then open <http://127.0.0.1:8137>.
 
 **Everything you change regularly is in `config.js`.** Replace each `[PLACEHOLDER]`, brackets included, then save and reload. If the page shows a red bar, there is a typo in `config.js`, usually a missing quote or comma.
 
-One exception: the `<title>` and `<meta name="description">` at the top of `index.html`. Google and WhatsApp link previews read those directly, so type your name there too.
+- `[EDIT]` and `[DRAFT – edit]` mark wording to check. When text follows the mark, visitors see only the text. Delete the mark when you are happy with it.
+- `{name}`, `{host}` and `{town}` inside any text are filled in from the top of the file, so the host or town changes everywhere at once.
+
+One exception: the `<title>` and `<meta name="description">` at the top of `index.html`. Google and WhatsApp link previews read those directly, so change them there too if the name, tagline or town changes.
 
 | File | What it is |
 |---|---|
@@ -59,7 +62,13 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ### Photos
 
-Story and gallery: 4:5 portrait, about 1000 × 1250 px, under 200 KB each, JPG or WebP.
+| Where | Shape | Size |
+|---|---|---|
+| Four evening steps | Square (shown as a circle) | 600 × 600 px |
+| The chulo | 4:3 landscape | 1400 × 1050 px |
+| Story and gallery | 4:5 portrait | 1000 × 1250 px |
+
+JPG or WebP, under 200 KB each. A drawing or placeholder shows until a photo is set.
 
 Hero cut-outs are optional and replace the drawings. Use transparent PNG or WebP, all shot straight on from about 45° above, and swap them as a full set.
 
@@ -81,9 +90,9 @@ Hero cut-outs are optional and replace the drawings. Use transparent PNG or WebP
 
 ## Before launch
 
-- [ ] No `[` placeholders left in `config.js`
+- [ ] No `[` placeholders or `[EDIT]` marks left in `config.js`
 - [ ] Real WhatsApp number (the current one is for testing)
 - [ ] Web3Forms key added, and one test request received
-- [ ] `<title>` in `index.html` updated
+- [ ] Town added to `config.js`
 - [ ] Gujarati words checked by a reader
 - [ ] Tried on a real iPhone and Android phone

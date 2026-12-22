@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="648" viewBox="20 105 960 432"><!-- Placeholder. Add khatlo.png to this folder to replace it. --><defs><linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A87042"/><stop offset="1" stop-color="#7C4A26"/></linearGradient><linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C0670"/><stop offset=".4" stop-color="#2D22C4"/><stop offset="1" stop-color="#0E0780"/></linearGradient><linearGradient id="g-terra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A00408"/><stop offset=".55" stop-color="#EA2A30"/><stop offset="1" stop-color="#A8060C"/></linearGradient><pattern id="p-weave" width="36" height="20" patternUnits="userSpaceOnUse">
+        <rect width="36" height="20" fill="#EBE1C8"/>
+        <path d="M0 10L18 0L36 10M0 20L18 10L36 20M0 15L18 5L36 15M0 5L9 0M27 0L36 5" fill="none" stroke="#C2AE84" stroke-width="1.700"/>
+      </pattern><pattern id="p-dots" width="16" height="16" patternUnits="userSpaceOnUse"><g fill="#F4F5F0"><circle cx="4" cy="4" r="1.500"/><circle cx="12" cy="12" r="1.500"/></g></pattern></defs><ellipse cx="500" cy="510" rx="470" ry="22" fill="#2A170B" opacity=".35"/><g id="art-khatlo">
+        <!-- back leg tops -->
+        <g fill="url(#g-wood)"><rect x="84" y="122" width="22" height="40" rx="6"/><rect x="894" y="122" width="22" height="40" rx="6"/></g>
+        <!-- woven bed -->
+        <path d="M88 150H912L956 402H44Z" fill="url(#p-weave)"/>
+        <g fill="none" stroke-width="5" stroke-linejoin="round">
+          <path d="M66 276L280 158M66 276L250 396M934 276L720 158M934 276L750 396" stroke="#140C98"/>
+          <path d="M104 276L320 158M104 276L290 396M896 276L680 158M896 276L710 396" stroke="#D80A10"/>
+          <path d="M150 276L360 158M150 276L330 396M850 276L640 158M850 276L670 396" stroke="#F010A8"/>
+          <path d="M500 168L700 276L500 390L300 276Z" stroke="#140C98"/><path d="M500 206L630 276L500 350L370 276Z" stroke="#D80A10"/>
+        </g>
+        <path d="M88 150H912L914 166H85Z" fill="#3A2412" opacity=".18"/>
+        <!-- frame -->
+        <path d="M84 138H916L918 154H82Z" fill="#A87042"/>
+        <path d="M82 146L102 150L62 404L34 404ZM918 146L898 150L938 404L966 404Z" fill="#93592F"/>
+        <rect x="34" y="394" width="932" height="26" rx="10" fill="url(#g-wood)"/>
+        <path d="M44 400H956" stroke="#C99564" stroke-width="2.500" opacity=".7"/>
+        <!-- front legs, lacquered bands -->
+        <g id="kh-leg">
+          <path d="M34 384Q34 366 50 366T66 384V424Q62 436 66 446Q72 462 62 474L58 516H42L38 474Q28 462 34 446Q38 436 34 424Z" fill="url(#g-terra)"/>
+          <path d="M34 388H66V396H34ZM35 424H65V432H35Z" fill="#F8D810"/><path d="M32 450H68V458H32ZM40 486H60V493H40Z" fill="#140C98"/><path d="M34 436H66M36 468H64" stroke="#F4F5F0" stroke-width="2.500"/>
+        </g>
+        <use href="#kh-leg" x="900"/>
+        <!-- takiya, left -->
+        <g>
+          <path d="M116 350C140 356 196 350 214 332L226 180C224 150 160 146 150 174Z" fill="#3A2412" opacity=".22"/>
+          <path d="M92 318L112 160C116 128 192 128 194 162L190 322Z" fill="url(#g-indigo)"/>
+          <path d="M92 318L112 160C116 128 192 128 194 162L190 322Z" fill="url(#p-dots)" opacity=".75"/>
+          <path d="M108 188Q150 176 194 188L193 202Q150 190 106 202ZM96 288Q142 276 191 288L190 302Q142 290 94 302Z" fill="#F8D810"/>
+          <circle cx="141" cy="320" r="49" fill="#D80A10"/><circle cx="141" cy="320" r="41" fill="none" stroke="#F8D810" stroke-width="2.500" stroke-dasharray="5 4"/>
+          <path d="M141 320V286M141 320V354M141 320H107M141 320H175M141 320L117 296M141 320L165 344M141 320L165 296M141 320L117 344" stroke="#8C0408" stroke-width="2.500" stroke-linecap="round"/>
+          <circle cx="141" cy="320" r="8" fill="#E9EEF2" stroke="#F8D810" stroke-width="3"/>
+        </g>
+        <!-- takiya, right -->
+        <g>
+          <path d="M884 350C860 356 804 350 786 332L774 180C776 150 840 146 850 174Z" fill="#3A2412" opacity=".22"/>
+          <path d="M908 318L888 160C884 128 808 128 806 162L810 322Z" fill="url(#g-terra)"/>
+          <path d="M908 318L888 160C884 128 808 128 806 162L810 322Z" fill="url(#p-dots)" opacity=".75"/>
+          <path d="M892 188Q850 176 806 188L807 202Q850 190 894 202ZM904 288Q858 276 809 288L810 302Q858 290 906 302Z" fill="#F8D810"/>
+          <circle cx="859" cy="320" r="49" fill="#140C98"/><circle cx="859" cy="320" r="41" fill="none" stroke="#F8D810" stroke-width="2.500" stroke-dasharray="5 4"/>
+          <path d="M859 320V286M859 320V354M859 320H825M859 320H893M859 320L835 296M859 320L883 344M859 320L883 296M859 320L835 344" stroke="#0A055C" stroke-width="2.500" stroke-linecap="round"/>
+          <circle cx="859" cy="320" r="8" fill="#E9EEF2" stroke="#F8D810" stroke-width="3"/>
+        </g>
+      </g></svg>

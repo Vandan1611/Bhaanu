@@ -6,8 +6,8 @@
     1. Helpers
     2. Fill the page from config.js
     3. Schedule (last Saturday and last Sunday of each month)
-    4. Shiraman | Vaalu switch
-    5. Hero: setting the khatlo on scroll
+    4. Brunch | Dinner switch
+    5. Hero: the delo opens
     6. Booking: dates, seating, seat map (not shown in waitlist mode)
     7. Waitlist and booking: checks and sending
     8. Header, fade-in, footer year
@@ -50,6 +50,11 @@
       .replace(/\{(name|host|town)\}/g, function (whole, key) { return config[key]; });
   }
 
+  // { gujarati: "ઓટલો", english: "Front Porch" } -> the two words with a dot between
+  function labelParts(label) {
+    return [make('span', { lang: 'gu' }, label.gujarati), ' ', make('span', {}, [make('i', { class: 'dot' }, '·'), ' ' + display(label.english)])];
+  }
+
   // True while a value is still a [PLACEHOLDER] or empty
   function isPlaceholder(value) { return !value || /^\s*\[.*\]\s*$/.test(value); }
 
@@ -72,6 +77,10 @@
       var value = lookup(element.getAttribute('data-text'));
       if (value != null) { element.textContent = display(value); }
     });
+    // data-label: a { gujarati, english } pair, shown as "ઓટલો · Front Porch"
+    document.querySelectorAll('[data-label]').forEach(function (element) {
+      element.replaceChildren.apply(element, labelParts(lookup(element.getAttribute('data-label'))));
+    });
     document.title = config.name + ' — ' + display(config.tagline);
   }
 
@@ -81,8 +90,9 @@
         make('h4', { class: 'menu__group-title' }, group.title),
         make('ul', { class: 'dishes' }, group.dishes.map(function (dish) {
           return make('li', {}, [
-            make('h5', {}, [display(dish.name), dish.gu ? make('span', { lang: 'gu' }, dish.gu) : null]),
-            make('p', {}, dish.line)
+            make('h5', {}, labelParts(dish)),
+            make('p', {}, dish.line),
+            dish.options ? make('p', { class: 'dish__options' }, dish.options.join(' · ')) : null
           ]);
         }))
       ]));
@@ -155,25 +165,6 @@
     set('footer-email', config.email, isPlaceholder(config.email) ? '' : 'mailto:' + config.email);
   }
 
-  // Hero photo cut-outs replace the drawings. Box = x, y, width, height in the drawing.
-  var HERO_BOXES = {
-    khatlo: [28, 110, 944, 410], board: [280, 128, 440, 300], thali: [-96, -64, 192, 136],
-    bhakri: [-50, -32, 100, 70], rotlo: [-54, -36, 108, 76],
-    brunchBowl: [-31, -24, 62, 52], bharthu: [-31, -24, 62, 52],
-    cha: [-30, -28, 62, 56], chaas: [-20, -42, 42, 66]
-  };
-  function fillHeroPhotos() {
-    Object.keys(HERO_BOXES).forEach(function (piece) {
-      var src = (config.heroPhotos || {})[piece];
-      if (isPlaceholder(src)) { return; }
-      var box = HERO_BOXES[piece];
-      var image = document.createElementNS('http://www.w3.org/2000/svg', 'image');
-      ['x', 'y', 'width', 'height'].forEach(function (name, i) { image.setAttribute(name, box[i]); });
-      image.setAttribute('href', src);
-      byId('art-' + piece).replaceChildren(image);
-    });
-  }
-
 
   /* ---------------- 3. SCHEDULE ----------------
      Dates are handled as plain calendar days ("2027-01-30") so a visitor
@@ -222,94 +213,52 @@
   var soldOut = config.soldOut.map(function (entry) { return entry.trim().toLowerCase().replace(/\s+/g, ' '); });
   function isSoldOut(dayId, seating) { return soldOut.indexOf(dayId + ' ' + seating) !== -1; }
 
-  var weekends = upcomingWeekends();
-
-  function fillHeroDates() {
-    weekends.forEach(function (days) {
-      byId('hero-dates').append(make('li', {}, days.map(function (day, index) {
-        return make('span', {}, [index ? make('i', {}, ' · ') : null, day.short]);
-      })));
-    });
-  }
+  var weekends = WAITLIST ? [] : upcomingWeekends();   // the waitlist shows no dates
 
 
-  /* ---------------- 4. SHIRAMAN | VAALU SWITCH ----------------
-     Sets data-service ("brunch" = Shiraman, "dinner" = Vaalu) on <html>; styles.css does the rest. */
+  /* ---------------- 4. BRUNCH | DINNER SWITCH ----------------
+     Sets data-service ("brunch" or "dinner") on <html>; styles.css does the rest. */
   function setService(service) {
     document.documentElement.setAttribute('data-service', service);
     document.querySelectorAll('.js-service').forEach(function (input) { input.checked = input.value === service; });
-    updateCaption();
   }
-  function currentService() { return document.documentElement.getAttribute('data-service'); }
 
   function initSwitch() {
     document.querySelectorAll('.js-service').forEach(function (input) {
       input.addEventListener('change', function () { setService(input.value); });
     });
-    setService(config.startWith === 'dinner' ? 'dinner' : 'brunch');
+    setService(config.startWith === 'brunch' ? 'brunch' : 'dinner');
   }
 
 
-  /* ---------------- 5. HERO: SETTING THE KHATLO ON SCROLL ----------------
-     Steps: 1 board, 2 thali, 3 thali, 4 bread, 5 bowl, 6 drink.
-     One-way: "served" only ever goes up. A reload starts again. */
-  var STEPS = 6;
-  var SERVE_GAP = 260;       // shortest pause between two items (ms), so a fast swipe still serves one by one
-  var served = 0;
-  var wanted = 0;
-  var serveTimer = null;
-
-  function serveNext() {
-    serveTimer = null;
-    if (served >= wanted) { return; }
-    served++;
-    document.querySelectorAll('.piece[data-step="' + served + '"]').forEach(function (piece) { piece.classList.add('is-served'); });
-    updateCaption();
-    serveTimer = setTimeout(serveNext, SERVE_GAP);
-  }
-
-  function updateCaption() {
-    var entry = null;
-    if (served === 1) { entry = config.sceneCaptions.board; }
-    else if (served === 2 || served === 3) { entry = config.sceneCaptions.thali; }
-    else if (served >= 4) {
-      var spot = ['bread', 'bowl', 'drink'][served - 4];
-      entry = [].concat.apply([], config[currentService() + 'Menu'].groups.map(function (group) { return group.dishes; })).filter(function (dish) { return dish.spot === spot; })[0];
-    }
-    if (finished) { entry = { gu: config.welcomeLine, name: config.welcomeEnglish }; }
-    byId('caption-gu').textContent = entry ? entry.gu || entry.name : '';
-    byId('caption-name').textContent = entry && entry.gu ? entry.name : '';
-    byId('scene-caption').classList.toggle('has-text', !!entry);
-  }
-
-  var finished = false;      // scrolled past the last item: show the welcome line
-
+  /* ---------------- 5. HERO ----------------
+     The doors are opened by the small script right after the hero in index.html. */
   function initHero() {
-    var track = byId('hero-track');
-    var stage = byId('hero-stage');
+    var hero = byId('hero');
     var header = byId('site-header');
     var ticking = false;
 
+    // The strokes only spell one greeting. Different words in config.js show as normal text.
+    if (config.welcome.gujarati !== byId('hero-pen').getAttribute('data-words')) {
+      byId('hero-pen').remove();
+      byId('hero-welcome-text').classList.remove('visually-hidden');
+      byId('hero-welcome-text').parentNode.classList.add('is-plain');
+    }
+
+    // Section borders use the same toran as the hero, also after a toran.png is added
+    var toran = document.querySelector('.hero__toran img');
+    function shareToran() { document.documentElement.style.setProperty('--toran', 'url("' + toran.currentSrc + '")'); }
+    if (toran.complete && toran.naturalWidth) { shareToran(); }
+    toran.addEventListener('load', shareToran);
+
     function read() {
       ticking = false;
-      var box = track.getBoundingClientRect();
-      var pinTop = parseFloat(getComputedStyle(stage).top) || 0;
-      var past = window.scrollY > 0 ? pinTop - box.top : 0;      // px scrolled inside the hero
-      header.classList.toggle('nav-tucked', box.bottom < window.innerHeight * 0.6);
-      if (reduceMotion.matches) { return; }
-
-      var step = (track.offsetHeight - stage.offsetHeight) / (STEPS + 1);
-      stage.classList.toggle('is-serving', past > step * 0.25);
-      wanted = Math.max(wanted, Math.min(STEPS, Math.floor(past / step + 0.5)));
-      var nowFinished = finished || past > step * (STEPS + 0.35);
-      if (nowFinished !== finished) { finished = nowFinished; updateCaption(); }
-      if (!serveTimer) { serveNext(); }
+      header.classList.toggle('nav-tucked', hero.getBoundingClientRect().bottom < window.innerHeight * 0.6);
     }
     function request() { if (!ticking) { ticking = true; requestAnimationFrame(read); } }
-
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
-    read();
+    request();   // next frame, so the page is not measured while it is still being filled
   }
 
 
@@ -321,8 +270,8 @@
 
   function pickedSeats() { return Array.from(document.querySelectorAll('.seat[aria-pressed="true"]')); }
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
-  // "Shiraman (Brunch)": used in the summary, email and WhatsApp message
-  function fullName(seating) { return config.seatings[seating].name + ' (' + config.seatings[seating].english + ')'; }
+  // "Brunch (શિરામણ)": used in the summary, email and WhatsApp message
+  function fullName(seating) { return config.seatings[seating].english + ' (' + config.seatings[seating].gujarati + ')'; }
 
   function buildDates() {
     weekends.forEach(function (days) {
@@ -448,7 +397,7 @@
     }
     if (!WAITLIST) {
       check('date', booking.day ? '' : 'Please pick a date.', form.querySelector('input[name="date"]:not(:disabled)'));
-      check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.name + ' or ' + config.seatings.dinner.name + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
+      check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.english + ' or ' + config.seatings.dinner.english + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
       check('seats', pickedSeats().length ? '' : 'Please tap at least one seat.', form.querySelector('.seat'));
     }
     Object.keys(FIELD_CHECKS).forEach(function (name) { check(name, FIELD_CHECKS[name](valueOf(name)), byId('field-' + name)); });
@@ -461,7 +410,7 @@
     return !problems.length;
   }
 
-  // Waitlist: "Shiraman (Brunch)", "Vaalu (Dinner)" or "Either"
+  // Waitlist: "Brunch (શિરામણ)", "Dinner (વાળુ)" or "Either"
   function preferredSeating() {
     var value = form.querySelector('input[name="preferred"]:checked').value;
     return value === 'either' ? config.waitlist.eitherSeating : fullName(value);
@@ -569,7 +518,7 @@
         }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.fade-in, .divider').forEach(function (item) { observer.observe(item); });
+    document.querySelectorAll('.fade-in').forEach(function (item) { observer.observe(item); });
   }
 
 
@@ -579,8 +528,6 @@
   fillContact();
   fillArtwork();
   fillFeaturePhotos();
-  fillHeroPhotos();
-  fillHeroDates();
   initSwitch();
   initHero();
   initBooking();

@@ -4,7 +4,7 @@ The website for Khatlo, a Kathiawadi supper club. One page, mobile-first. Plain 
 
 | Phone | Desktop |
 |---|---|
-| <img src="docs/screenshots/mobile.png" alt="Hero on a phone, brunch" width="200"> | <img src="docs/screenshots/desktop.png" alt="Hero on a desktop, dinner" width="560"> |
+| <img src="docs/screenshots/mobile.png" alt="Hero on a phone, dinner" width="200"> | <img src="docs/screenshots/desktop.png" alt="Hero on a desktop, dinner" width="560"> |
 
 ## See it
 
@@ -30,7 +30,7 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | `config.js` | All names, times, prices, menus, photos, FAQ, sold-out seatings |
 | `index.html` | Page structure and the drawings |
 | `styles.css` | Look. Colors, fonts and spacing are at the top, in block 1 |
-| `script.js` | Dates, switch, hero motion, booking |
+| `script.js` | Dates, switch, hero doors, booking |
 | `images/` | Labh Shubh artwork, toran, sawtooth border, and your photos |
 | `docs/artwork/` | The untouched original drawings |
 
@@ -38,13 +38,13 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 The hand-drawn Labh Shubh hanging sets the look. `images/labh-shubh.webp` is a web copy with its small transparent gaps filled with white; the original is in `docs/artwork/`. The toran, sawtooth border, vine divider and accent colors are all taken from it. To swap it, change `artwork` in section 1 of `config.js`.
 
-The page colors are earthy (mud plaster, terracotta, wood, brass) so the bright drawings stand out. `images/abhrai.svg` is the shelf of brass and kansa above the chulo section: one tile that repeats sideways.
+The page colors are earthy (mud plaster, terracotta, wood, brass) so the bright drawings stand out. `images/abhrai.svg` is the shelf of brass and kansa above the Live Kitchen section: one tile that repeats sideways.
 
-Two more drawings are used the same way: `images/bulls.webp` (above Our Story, set by `bulls` in `config.js`) and `images/bandhani.webp` (on the Vaalu menu, set in `styles.css`). Originals are in `docs/artwork/`.
+Two more drawings are used the same way: `images/bulls.webp` (above Our Story, set by `bulls` in `config.js`) and `images/bandhani.webp` (on the dinner menu, set in `styles.css`). Originals are in `docs/artwork/`.
 
 ### Rename the seatings
 
-The two seatings are Shiraman (brunch) and Vaalu (dinner). Their Gujarati and English names are in `seatings` in `config.js`; a change there reaches the switch, menu, booking, email and WhatsApp message. The site still calls them `brunch` and `dinner` internally, so use those two words in `soldOut` and leave names such as `brunchTime` alone.
+Every bilingual label in `config.js` is a pair: `gujarati` and `english`. The site shows "વાળુ · Dinner"; email and WhatsApp use "Dinner (વાળુ)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
 
 ### Waitlist or booking
 
@@ -83,26 +83,29 @@ The site does not track live bookings. Every request needs a reply from you.
 | Where | Shape | Size |
 |---|---|---|
 | Four evening steps | Square (shown as a circle) | 600 × 600 px |
-| The chulo | 3:4 upright | 1200 × 1600 px |
+| Live Kitchen | 3:4 upright | 1200 × 1600 px |
 | Story and gallery | 4:5 portrait | 1000 × 1250 px |
 
 JPG or WebP, under 200 KB each. A drawing or placeholder shows until a photo is set.
 
-Hero cut-outs are optional and replace the drawings. Use transparent PNG or WebP, all shot straight on from about 45° above, and swap them as a full set.
+### Hero layers ("The Delo opens")
 
-| Piece | Shape (w : h) | Export width |
+Put a PNG with one of these names in `images/hero/` and it replaces the `.svg` placeholder. Nothing else to change. Transparent background, except the courtyards. Aim for under 300 KB each.
+
+| File | What | Size |
 |---|---|---|
-| `khatlo` (empty, with takiya) | 944 : 410 | 1900 px |
-| `board` | 440 : 300 | 900 px |
-| `thali` (empty) | 192 : 136 | 400 px |
-| `bhakri`, `rotlo` | about 10 : 7 | 220 px |
-| `brunchBowl`, `bharthu` | 62 : 52 | 160 px |
-| `cha` | 62 : 56 | 160 px |
-| `chaas` | 42 : 66 | 120 px |
+| `courtyard-dusk.png`, `courtyard-morning.png` | Background for dinner and brunch. Phones show only the middle half, so keep the sides unimportant | 2000 × 1500 px |
+| `khatlo.png` | Khatlo with takiya, cropped close | 1500 px wide |
+| `lantern.png` | Hanging lantern with its chain | 360 × 800 px |
+| `door-left.png`, `door-right.png` | One door each, filling the whole picture. Phones crop the hinge side, laptops crop top and bottom | 1000 × 2000 px |
+| `toran.png` | Long strip, about 9 : 1. Both ends should match, because it repeats as the border of each section | 3200 × 350 px |
+
+The doors open once per browser session. To watch it again, open the page in a new tab.
 
 ## Good to know
 
-- **Hero motion is one-way.** Served items stay until the page is reloaded. Change `--serve-step` in `styles.css` to make it slower or faster.
+- **Hero timing** is in block 5 of `styles.css` (`.delo-play` rules).
+- **The greeting is drawn stroke by stroke.** The strokes spell only "ભલે પધાર્યા". Different words in `welcome` show as normal text that fades in.
 - **Reduced motion.** Visitors with that setting see the finished table, with no pinning or animation.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 

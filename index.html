@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-service="brunch">
+<html lang="en" data-service="dinner">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,9 +12,19 @@
        or town in config.js, change them here too.
        ============================================================ -->
   <title>Khatlo — Pull up a khatlo. Ba's on the chulo.</title>
-  <meta name="description" content="A Kathiawadi meal at our home in New Jersey, served on traditional khatlas, with bhakri and rotla made fresh in front of you. 8 seats, the last Saturday and Sunday of every month.">
+  <meta name="description" content="New Jersey's first Kathiawadi Gujarati supper club. A meal at our home, served on traditional woven cots, with flatbread made fresh in front of you. 8 seats, the last Saturday and Sunday of every month.">
   <meta name="theme-color" content="#F1E4CB">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23D80A10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E9EEF2' stroke='%23F8D810' stroke-width='3'/%3E%3C/svg%3E">
+
+  <!-- Hero doors start closed, once per session. Never closed with reduced motion.
+       Kept above the stylesheets so it runs at once. -->
+  <script>
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('delo-opened')) {
+        document.documentElement.classList.add('delo-closed');
+      }
+    } catch (error) { /* storage blocked: the doors are simply open */ }
+  </script>
 
   <!-- FONTS: both families cover English AND Gujarati, so the two scripts match.
        Rasa = headings, Mukta Vaani = body. Fallbacks are in styles.css. -->
@@ -33,7 +43,7 @@
 
   <!-- ============================================================
        SHARED DRAWINGS (hidden). Reused below with <use href="#...">.
-       art-* pieces can be replaced by photos: see heroPhotos in config.js
+       The hero has its own files, in images/hero/
        ============================================================ -->
   <svg id="shared-drawings" class="visually-hidden" aria-hidden="true" focusable="false">
     <defs>
@@ -61,18 +71,7 @@
         </g>
       </symbol>
 
-      <!-- Lantern -->
-      <symbol id="lantern" viewBox="0 0 60 150">
-        <path d="M30 0V62" stroke="#5B3518" stroke-width="2"/>
-        <circle cx="30" cy="62" r="6" fill="none" stroke="#5B3518" stroke-width="2.500"/>
-        <path d="M14 82L22 68H38L46 82Z" fill="#7C4A26"/>
-        <path d="M15 82H45L49 124H11Z" fill="#F7E3B0"/>
-        <path d="M30 118C22 110 27 104 30 94C33 104 38 110 30 118Z" fill="#E58A22"/>
-        <path d="M15 82H45L49 124H11ZM30 82V124M13 103H47" fill="none" stroke="#7C4A26" stroke-width="2.500"/>
-        <path d="M8 124H52L47 134H13Z" fill="#7C4A26"/>
-      </symbol>
-
-      <!-- Hero pieces. Food is drawn around 0,0 = the spot where it lands -->
+      <!-- Khatlo and food, used in the step and season drawings -->
       <g id="art-khatlo">
         <!-- back leg tops -->
         <g fill="url(#g-wood)"><rect x="84" y="122" width="22" height="40" rx="6"/><rect x="894" y="122" width="22" height="40" rx="6"/></g>
@@ -221,118 +220,66 @@
   <main id="main">
 
     <!-- ============================================================
-         2. HERO — the khatlo is set while you scroll
-         #hero-track is tall; #hero-stage stays on screen inside it.
-         script.js (block 5) adds .is-served to each .piece in turn.
+         2. HERO — "The Delo opens"
+         Each layer is its own file in images/hero/. The .png is used when
+         it is there; otherwise the .svg placeholder with the same name.
+         Doors, toran and text are timed in styles.css (block 5).
          ============================================================ -->
     <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div id="hero-track" class="hero__track">
-        <div id="hero-stage" class="stage">
-
-          <!-- Courtyard, back to front -->
-          <div class="stage__sky stage__sky--day" aria-hidden="true"></div>
-          <div class="stage__sky stage__sky--night night-only" aria-hidden="true"></div>
-          <div class="stage__sun day-only" aria-hidden="true"></div>
-          <div class="stage__floor" aria-hidden="true"></div>
-
-          <svg id="courtyard" class="stage__court" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-            <!-- neem tree behind the wall -->
-            <g class="wide-only" fill="#6F8258" transform="translate(84 0)"><path d="M1086 220C1090 160 1080 130 1094 80L1106 80C1102 130 1112 160 1112 220Z" fill="#7C5A3A"/><circle cx="1060" cy="96" r="44"/><circle cx="1104" cy="66" r="52"/><circle cx="1148" cy="100" r="42"/><circle cx="1096" cy="112" r="40" fill="#7F9366"/></g>
-            <!-- wall -->
-            <rect y="176" width="1600" height="224" fill="#E0C394"/>
-            <rect y="164" width="1600" height="18" fill="url(#p-tiles)"/>
-            <path d="M0 372H1600" stroke="#D80A10" stroke-width="10"/><path d="M0 360H1600" stroke="#140C98" stroke-width="2.500" stroke-dasharray="3 9" stroke-linecap="round"/>
-            <!-- niches with diyas -->
-            <g id="niche"><path d="M486 316V262Q486 226 514 220Q542 226 542 262V316Z" fill="#C9CBBF" stroke="#D80A10" stroke-width="4"/><path d="M498 304H530Q526 316 514 316T498 304Z" fill="#D80A10"/><path d="M514 303C507 296 511 291 514 282C517 291 521 296 514 303Z" fill="#E58A22"/></g>
-            <use href="#niche" x="572"/>
-            <!-- lippan: clay relief with mirrors -->
-            <g fill="none" stroke="#C7C8BB" stroke-width="4"><circle cx="640" cy="262" r="34"/><circle cx="800" cy="262" r="34"/><circle cx="960" cy="262" r="34"/><path d="M684 262L720 232L756 262L720 292ZM844 262L880 232L916 262L880 292Z"/></g>
-            <g fill="#DCE5EA" stroke="#B9BBAE" stroke-width="2"><circle cx="640" cy="262" r="12"/><circle cx="800" cy="262" r="12"/><circle cx="960" cy="262" r="12"/><circle cx="720" cy="262" r="9"/><circle cx="880" cy="262" r="9"/></g>
-            <!-- left house with carved door (houses and tree show on wider screens only) -->
-            <g class="wide-only">
-            <rect x="60" y="120" width="340" height="280" fill="#EBD3A8"/>
-            <path d="M24 134L80 28H380L436 134Z" fill="url(#p-tiles)"/><path d="M80 28H380" stroke="#8E3F20" stroke-width="8" stroke-linecap="round"/><path d="M24 136H436" stroke="#6E4020" stroke-width="8"/>
-            <path d="M168 400V222H292V400Z" fill="#140C98"/><path d="M180 400V234H280V400Z" fill="#7C4A26"/><path d="M230 234V400" stroke="#4E2D14" stroke-width="4"/>
-            <g fill="none" stroke="#A87042" stroke-width="3"><path d="M190 246H220V296H190ZM240 246H270V296H240ZM190 308H220V358H190ZM240 308H270V358H240Z"/></g>
-            <g fill="#F8D810"><circle cx="205" cy="271" r="4"/><circle cx="255" cy="271" r="4"/><circle cx="205" cy="333" r="4"/><circle cx="255" cy="333" r="4"/></g>
-            <path d="M160 214H300" stroke="#D80A10" stroke-width="8"/><g fill="#F8D810"><path d="M172 218H192L182 232ZM196 218H216L206 232ZM220 218H240L230 232ZM244 218H264L254 232ZM268 218H288L278 232Z"/></g>
-            <g fill="#7C4A26"><rect x="84" y="136" width="14" height="264"/><rect x="362" y="136" width="14" height="264"/><path d="M76 150H106L98 164H84ZM354 150H384L376 164H362Z"/></g>
-            <!-- right house with window -->
-            <rect x="1200" y="120" width="340" height="280" fill="#EBD3A8"/>
-            <path d="M1164 134L1220 28H1520L1576 134Z" fill="url(#p-tiles)"/><path d="M1220 28H1520" stroke="#8E3F20" stroke-width="8" stroke-linecap="round"/><path d="M1164 136H1576" stroke="#6E4020" stroke-width="8"/>
-            <path d="M1312 210H1428V326H1312Z" fill="#140C98"/><rect x="1322" y="220" width="96" height="96" fill="#4E2D14"/><rect x="1322" y="220" width="96" height="96" fill="#FFC765" class="night-only"/>
-            <path d="M1322 252H1418M1322 284H1418M1346 220V316M1370 220V316M1394 220V316" stroke="#A87042" stroke-width="5"/><path d="M1302 332H1438" stroke="#D80A10" stroke-width="9"/>
-            <g fill="#7C4A26"><rect x="1224" y="136" width="14" height="264"/><rect x="1502" y="136" width="14" height="264"/><path d="M1216 150H1246L1238 164H1224ZM1494 150H1524L1516 164H1502Z"/></g>
-            <!-- clay water pots -->
-            <g><path d="M1440 400C1416 384 1420 352 1444 348V340H1476V348C1500 352 1504 384 1480 400Z" fill="#B0502B"/><path d="M1424 372H1496" stroke="#F1E4CB" stroke-width="2.500" stroke-dasharray="4 5"/></g>
-            </g>
-          </svg>
-
-          <!-- Morning beams and evening shade fall on the courtyard, behind the khatlo -->
-          <div class="stage__light stage__light--day day-only" aria-hidden="true"></div>
-          <div class="stage__shade night-only" aria-hidden="true"></div>
-          <svg class="stage__court" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-            <g class="night-only"><circle cx="514" cy="286" r="90" fill="url(#g-glow)"/><circle cx="1086" cy="286" r="90" fill="url(#g-glow)"/><circle cx="1370" cy="268" r="130" fill="url(#g-glow)" opacity=".8"/></g>
-          </svg>
-
-          <!-- THE KHATLO. Item order: board, thali, thali, bread, bowl, drink -->
-          <div id="khatlo-scene" class="stage__khatlo">
-            <svg id="khatlo-drawing" viewBox="0 110 1000 430" role="img" aria-label="A woven khatlo with two takiya cushions. A wooden board across the middle holds a thali for each guest." focusable="false">
-              <ellipse cx="500" cy="506" rx="490" ry="26" fill="#3A2412" opacity=".22"/>
-              <use href="#art-khatlo"/>
-              <g id="piece-board" class="piece piece--board" data-step="1"><use href="#art-board"/></g>
-
-              <!-- left guest -->
-              <g id="setting-left" transform="translate(396 274)">
-                <g class="piece" data-step="2"><use href="#art-thali"/></g>
-                <g transform="translate(-26 4)"><g class="piece" data-step="4"><use class="brunch-food" href="#art-bhakri"/><use class="dinner-food" href="#art-rotlo"/></g></g>
-                <g transform="translate(40 -22)"><g class="piece" data-step="5"><use class="brunch-food" href="#art-brunchBowl"/><use class="dinner-food" href="#art-bharthu"/></g></g>
-                <g transform="translate(42 22)"><g class="piece" data-step="6"><use class="brunch-food" href="#art-cha"/><use class="dinner-food" href="#art-chaas"/></g></g>
-              </g>
-              <!-- right guest (mirrored) -->
-              <g id="setting-right" transform="translate(604 274) scale(-1 1)">
-                <g class="piece" data-step="3"><use href="#art-thali"/></g>
-                <g transform="translate(-26 4)"><g class="piece piece--second" data-step="4"><use class="brunch-food" href="#art-bhakri"/><use class="dinner-food" href="#art-rotlo"/></g></g>
-                <g transform="translate(40 -22)"><g class="piece piece--second" data-step="5"><use class="brunch-food" href="#art-brunchBowl"/><use class="dinner-food" href="#art-bharthu"/></g></g>
-                <g transform="translate(42 22)"><g class="piece piece--second" data-step="6"><use class="brunch-food" href="#art-cha"/><use class="dinner-food" href="#art-chaas"/></g></g>
-              </g>
-            </svg>
-          </div>
-
-          <!-- Lantern light over everything -->
-          <div class="stage__light stage__light--night night-only" aria-hidden="true"></div>
-
-          <!-- Toran and lanterns -->
-          <div class="lantern lantern--1" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
-          <div class="lantern lantern--2" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
-          <div class="lantern lantern--3" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
-          <div class="lantern lantern--4" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
-          <div class="toran" aria-hidden="true"><i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
-
-          <!-- Shiraman | Vaalu switch (stays visible while the table is set) -->
-          <fieldset id="hero-switch" class="switch hero__switch">
-            <legend class="visually-hidden">Choose a seating to look at</legend>
-            <input id="hero-switch-brunch" type="radio" name="hero-service" value="brunch" class="js-service" checked><label for="hero-switch-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gu">શિરામણ</span><span class="seating-en"><span data-text="seatings.brunch.name">Shiraman</span> · <span data-text="seatings.brunch.english">Brunch</span></span></label>
-            <input id="hero-switch-dinner" type="radio" name="hero-service" value="dinner" class="js-service"><label for="hero-switch-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gu">વાળુ</span><span class="seating-en"><span data-text="seatings.dinner.name">Vaalu</span> · <span data-text="seatings.dinner.english">Dinner</span></span></label>
-          </fieldset>
-
-          <!-- Opening text (steps aside while the table is set) -->
-          <div id="hero-copy" class="hero__copy">
-            <h1 id="hero-title" class="hero__title" data-text="name">Khatlo</h1>
-            <p id="hero-tagline" class="hero__tagline" data-text="tagline"></p>
-            <p id="hero-text" class="hero__text" data-text="hero.text"></p>
-            <p id="hero-note" class="hero__note" data-text="hero.note"></p>
-            <h2 class="visually-hidden">Next dates</h2>
-            <ul id="hero-dates" class="hero__dates"><!-- filled by script.js --></ul>
-            <p id="hero-times" class="hero__times"><span><span data-text="seatings.brunch.name">Shiraman</span> <span data-text="brunchTime">[BRUNCH_TIME]</span></span> · <span><span data-text="seatings.dinner.name">Vaalu</span> <span data-text="dinnerTime">[DINNER_TIME]</span></span></p>
-            <a id="hero-book-button" class="button" href="#book" data-text="active.button">Save Me a Khatlo</a>
-          </div>
-
-          <!-- Name of the item that just landed -->
-          <p id="scene-caption" class="caption" aria-hidden="true"><span id="caption-gu" class="caption__gu" lang="gu"></span><span id="caption-name" class="caption__name"></span></p>
-        </div>
+      <div class="hero__scene" aria-hidden="true">
+        <img class="hero__court" src="images/hero/courtyard-morning.png" onerror="this.onerror=null;this.src='images/hero/courtyard-morning.svg'" width="1600" height="1200" alt="" fetchpriority="high" draggable="false">
+        <img class="hero__court night-only" src="images/hero/courtyard-dusk.png" onerror="this.onerror=null;this.src='images/hero/courtyard-dusk.svg'" width="1600" height="1200" alt="" fetchpriority="high" draggable="false">
+        <img class="hero__khatlo" src="images/hero/khatlo.png" onerror="this.onerror=null;this.src='images/hero/khatlo.svg'" width="1440" height="648" alt="" fetchpriority="high" draggable="false">
+        <div class="hero__dusk night-only"></div>
+        <div class="hero__lantern"><span class="hero__glow"></span><img class="" src="images/hero/lantern.png" onerror="this.onerror=null;this.src='images/hero/lantern.svg'" width="180" height="400" alt="" fetchpriority="high" draggable="false"></div>
       </div>
+
+      <div class="hero__copy">
+        <h1 id="hero-title" class="hero__title" data-text="name">Khatlo</h1>
+        <p class="hero__welcome" lang="gu">
+          <span id="hero-welcome-text" class="visually-hidden" data-text="welcome.gujarati">ભલે પધાર્યા</span>
+          <!-- "ભલે પધાર્યા" as pen strokes, in writing order -->
+          <svg id="hero-pen" class="hero__pen" viewBox="51 81 899 202" data-words="ભલે પધાર્યા" aria-hidden="true" focusable="false"><path pathLength="1" style="--at:0.000;--for:0.104" d="M95,270Q86,262 82 257Q78,253 75 249Q72,244 71 240Q69,235 67 231Q66,226 65 222Q64,217 64 213Q63,208 63 204Q63,199 64 195Q64,190 66 186Q67,181 69 177Q71,172 74 168Q78,163 83 160Q87,157 92 155Q96,154 101 154Q105,154 110 154Q114,155 118 158Q123,160 126 165Q129,169 130 174Q131,178 132 183Q132,187 132 192Q132,196 132 201Q132,205 132 210Q131,214 130 219Q128,223 128 224L128,224"/><path pathLength="1" style="--at:0.104;--for:0.028" d="M133,215Q142,214 147 214Q151,214 156 214Q160,214 165 214Q169,214 174 214Q178,214 182 214Q187,214 188 213L190,213"/><path pathLength="1" style="--at:0.132;--for:0.027" d="M190,157Q190,166 190 171Q190,175 190 180Q190,184 190 189Q190,193 190 198Q190,202 190 207Q190,211 190 212L190,213"/><path pathLength="1" style="--at:0.159;--for:0.034" d="M190,215Q190,224 190 229Q190,233 190 238Q190,242 190 247Q190,251 191 256Q191,260 194 264Q196,268 201 269Q205,271 209 270L212,270"/><path pathLength="1" style="--at:0.193;--for:0.085" d="M307,155Q298,156 294 156Q289,156 285 157Q280,157 276 158Q271,160 267 162Q262,165 258 169Q253,173 251 178Q248,182 247 187Q245,191 244 196Q243,200 243 205Q243,209 244 214Q244,218 245 223Q246,227 248 232Q250,236 253 240Q256,245 261 248Q265,252 270 254Q274,256 279 257Q283,259 288 259Q292,259 297 259Q301,259 305 258L308,257"/><path pathLength="1" style="--at:0.278;--for:0.098" d="M292,98Q301,97 306 98Q310,99 315 103Q319,106 323 111Q326,115 329 120Q332,124 335 129Q337,133 340 138Q342,142 343 147Q345,151 345 156Q346,160 346 165Q346,169 346 174Q346,178 346 183Q346,187 346 192Q346,196 346 201Q346,205 346 210Q346,214 346 219Q346,223 346 228Q346,232 346 237Q346,241 346 246Q346,250 347 255Q347,259 349 263Q351,267 356 269Q360,271 364 270L368,270"/><path pathLength="1" style="--at:0.376;--for:0.026" d="M291,208Q300,206 305 205Q309,204 314 203Q318,201 323 200Q327,199 332 198Q336,198 341 197Q345,197 345 197L345,197"/><path pathLength="1" style="--at:0.402;--for:0.066" d="M435,155Q444,156 448 158Q451,161 453 166Q454,170 455 175Q455,179 455 184Q455,188 455 193Q455,197 456 202Q456,206 458 211Q459,215 462 219Q466,224 471 226Q475,228 480 229Q484,230 489 229Q493,229 498 228Q502,227 507 226Q511,225 515 224Q520,223 520 222L521,222"/><path pathLength="1" style="--at:0.468;--for:0.032" d="M521,156Q521,165 521 170Q521,174 521 179Q521,183 521 188Q521,192 521 197Q521,201 521 206Q521,210 521 215Q521,219 521 221L521,222"/><path pathLength="1" style="--at:0.500;--for:0.029" d="M521,224Q521,233 521 238Q521,242 521 247Q521,251 522 256Q523,260 525 264Q528,268 533 269Q537,271 541 270L544,270"/><path pathLength="1" style="--at:0.529;--for:0.114" d="M609,141Q600,145 596 148Q591,150 587 154Q583,158 581 163Q579,167 579 172Q579,176 581 180Q583,185 586 189Q589,193 588 197Q586,202 583 206Q580,210 579 215Q578,219 578 224Q579,228 581 232Q584,237 589 240Q593,243 598 244Q602,245 607 246Q611,246 616 246Q620,246 625 245Q629,244 634 242Q638,241 643 238Q647,236 652 234Q656,233 659 234Q662,235 662 240Q662,244 662 249Q662,253 663 258Q664,262 667 266Q670,269 675 270Q679,271 682 270L684,270"/><path pathLength="1" style="--at:0.644;--for:0.013" d="M592,195Q601,195 606 195Q610,195 614 195L618,195"/><path pathLength="1" style="--at:0.657;--for:0.035" d="M662,157Q662,166 662 171Q662,175 662 180Q662,184 662 189Q662,193 662 198Q662,202 662 207Q662,211 662 216Q662,220 662 225Q661,229 661 230L661,230"/><path pathLength="1" style="--at:0.692;--for:0.061" d="M720,157Q720,166 720 171Q720,175 720 180Q720,184 720 189Q720,193 720 198Q720,202 720 207Q720,211 720 216Q720,220 720 225Q720,229 720 234Q720,238 720 243Q720,247 720 252Q721,256 722 260Q724,265 728 268Q732,270 737 271Q741,271 742 271L742,271"/><path pathLength="1" style="--at:0.753;--for:0.114" d="M775,154Q784,154 789 155Q793,156 797 160Q801,163 803 168Q805,172 806 177Q806,181 805 186Q804,190 800 194Q797,198 793 201Q788,203 784 204Q779,205 777 209Q775,212 776 217Q777,221 780 225Q783,230 788 233Q792,237 797 238Q801,240 806 241Q810,242 815 242Q819,241 824 241Q828,240 833 238Q837,237 842 235Q846,233 850 232Q855,231 856 233Q858,236 858 241Q858,245 858 250Q858,254 859 259Q860,263 864 266Q867,270 872 270Q876,271 878 270L880,270"/><path pathLength="1" style="--at:0.866;--for:0.034" d="M858,157Q858,166 858 171Q858,175 858 180Q858,184 858 189Q858,193 858 198Q858,202 858 207Q858,211 858 216Q858,220 858 224L857,228"/><path pathLength="1" style="--at:0.901;--for:0.099" d="M932,93Q923,93 919 95Q914,97 910 100Q906,104 904 109Q903,113 902 118Q902,122 903 127Q904,131 906 136Q909,140 911 145Q913,149 915 154Q916,158 916 163Q916,167 916 172Q916,176 916 181Q916,185 916 190Q916,194 916 199Q916,203 916 208Q916,212 916 217Q916,221 916 226Q916,230 916 235Q916,239 916 244Q916,248 916 253Q917,257 918 261Q920,266 924 268Q928,270 933 270Q937,271 938 270L938,270"/></svg>
+        </p>
+        <p id="hero-tagline" class="hero__tagline" data-text="tagline">Pull up a khatlo. Ba's on the chulo.</p>
+        <a id="hero-book-button" class="button hero__button" href="#book" data-text="active.button">Save Me a Khatlo</a>
+      </div>
+
+      <!-- Sun | lantern: changes the light here and the menu below. Icons only. -->
+      <fieldset id="hero-switch" class="light">
+        <legend class="visually-hidden">Choose a seating</legend>
+        <input id="hero-switch-brunch" type="radio" name="hero-service" value="brunch" class="js-service"><label for="hero-switch-brunch"><span class="visually-hidden" data-text="seatings.brunch.english">Brunch</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.500V5M12 19V22.500M1.500 12H5M19 12H22.500M4.600 4.600L7 7M17 17L19.400 19.400M4.600 19.400L7 17M17 7L19.400 4.600" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+        <input id="hero-switch-dinner" type="radio" name="hero-service" value="dinner" class="js-service" checked><label for="hero-switch-dinner"><span class="visually-hidden" data-text="seatings.dinner.english">Dinner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L10.500 3H13.500L15 6ZM7.500 19H16.500L17.500 22H6.500Z" fill="currentColor"/><path d="M8.500 7H15.500L17 18H7Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M12 16.500C9.500 14.500 11 12.500 12 10C13 12.500 14.500 14.500 12 16.500Z" fill="currentColor"/></svg></label>
+      </fieldset>
+
+      <a id="hero-scroll" class="hero__scroll" href="#experience"><span class="visually-hidden">Scroll down</span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3L12 11L21 3" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+      <div class="hero__doors" aria-hidden="true">
+        <div class="door door--left"><img class="" src="images/hero/door-left.png" onerror="this.onerror=null;this.src='images/hero/door-left.svg'" width="600" height="1200" alt="" fetchpriority="high" draggable="false"></div>
+        <div class="door door--right"><img class="" src="images/hero/door-right.png" onerror="this.onerror=null;this.src='images/hero/door-right.svg'" width="600" height="1200" alt="" fetchpriority="high" draggable="false"></div>
+      </div>
+      <div class="hero__toran" aria-hidden="true"><img class="" src="images/hero/toran.png" onerror="this.onerror=null;this.src='images/hero/toran.svg'" width="1600" height="176" alt="" fetchpriority="high" draggable="false"></div>
     </section>
+    <!-- Opens the doors once the hero pictures are ready, or after 3 seconds.
+         Kept here, not in script.js, so nothing else on the page can hold them shut. -->
+    <script>
+      (function (page) {
+        if (!page.classList.contains('delo-closed')) { return; }
+        function open() {
+          if (!page.classList.contains('delo-closed')) { return; }
+          page.classList.remove('delo-closed');
+          page.classList.add('delo-play');
+          try { sessionStorage.setItem('delo-opened', 'yes'); } catch (error) { /* plays again next time */ }
+        }
+        var pictures = Array.from(document.querySelectorAll('#hero img')).map(function (image) {
+          return new Promise(function (ready) {
+            if (image.complete && image.naturalWidth) { ready(); } else { image.addEventListener('load', ready); }
+          }).then(function () { return image.decode ? image.decode().catch(function () {}) : null; });
+        });
+        Promise.all(pictures).then(open);
+        setTimeout(open, 3000);
+      })(document.documentElement);
+    </script>
 
 
     <!-- ============================================================
@@ -340,13 +287,14 @@
          A drawing shows until a photo is set in config.js
          ============================================================ -->
     <section id="experience" class="section evening" aria-labelledby="evening-title">
+      <p id="claim" class="claim fade-in" data-text="claim"></p>
       <div class="section__inner evening__inner">
         <!-- The Labh Shubh hanging greets guests here (artwork in config.js) -->
         <img id="evening-artwork" class="artwork evening__artwork js-artwork fade-in" width="800" height="1284" loading="lazy" decoding="async" alt="">
         <div class="evening__body">
         <div class="evening__head fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.evening"></p>
-          <h2 id="evening-title" class="section__title" data-text="evening.heading"></h2>
+          <p class="gu" lang="gu" data-text="evening.heading.gujarati"></p>
+          <h2 id="evening-title" class="section__title" data-text="evening.heading.english"></h2>
         </div>
         <ol id="evening-steps" class="moments">
           <li id="step-1" class="moment">
@@ -358,7 +306,7 @@
               <path d="M0 152H200V178H0Z" fill="#DDC297"/><path d="M0 176H200V200H0Z" fill="#C49F6B"/><path d="M0 153H200" stroke="#D80A10" stroke-width="5"/>
               <g transform="translate(128 148) scale(1.15)"><use href="#art-chaas"/></g>
             </svg></div>
-            <div class="moment__text"><h3 data-text="evening.steps.0.title"></h3><p data-text="evening.steps.0.text"></p></div>
+            <div class="moment__text"><h3 data-label="evening.steps.0.label"></h3><p data-text="evening.steps.0.text"></p></div>
           </li>
 
           <li id="step-2" class="moment">
@@ -366,7 +314,7 @@
               <rect width="200" height="200" fill="#F4E3BE"/><rect y="112" width="200" height="88" fill="#D3B283"/>
               <g transform="translate(6 42) scale(.188 .24)"><ellipse cx="500" cy="508" rx="480" ry="26" fill="#3A2412" opacity=".25"/><use href="#art-khatlo"/><use href="#art-board"/><g transform="translate(396 274)"><use href="#art-thali"/></g><g transform="translate(604 274)"><use href="#art-thali"/></g></g>
             </svg></div>
-            <div class="moment__text"><h3 data-text="evening.steps.1.title"></h3><p data-text="evening.steps.1.text"></p></div>
+            <div class="moment__text"><h3 data-label="evening.steps.1.label"></h3><p data-text="evening.steps.1.text"></p></div>
           </li>
 
           <li id="step-3" class="moment">
@@ -375,7 +323,7 @@
               <g transform="translate(100 112) scale(.94)"><use href="#art-thali"/><g transform="translate(-20 2) scale(1.12)"><use href="#art-bhakri"/></g><g transform="translate(50 -14) scale(.9)"><use href="#art-bharthu"/></g></g>
               <path d="M62 66C52 54 72 46 62 32M82 62C72 50 92 42 82 28M102 66C92 54 112 46 102 32" fill="none" stroke="#F4F5F0" stroke-width="4" stroke-linecap="round" opacity=".85"/>
             </svg></div>
-            <div class="moment__text"><h3 data-text="evening.steps.2.title"></h3><p data-text="evening.steps.2.text"></p></div>
+            <div class="moment__text"><h3 data-label="evening.steps.2.label"></h3><p data-text="evening.steps.2.text"></p></div>
           </li>
 
           <li id="step-4" class="moment">
@@ -386,7 +334,7 @@
               <g transform="translate(140 146) scale(1.35)"><use href="#art-cha"/></g>
               <g transform="translate(66 160) scale(1.05)"><use href="#art-katori"/><ellipse cy="-4" rx="24" ry="12" fill="#5F8A3A"/><g fill="#F4F5F0"><circle cx="-12" cy="-6" r="2.500"/><circle cx="4" cy="-10" r="2.500"/><circle cx="12" cy="-2" r="2.500"/><circle cx="-4" cy="1" r="2.500"/></g><g fill="#D8513A"><circle cx="-5" cy="-7" r="2.500"/><circle cx="6" cy="1" r="2.500"/><circle cx="15" cy="-7" r="2.500"/><circle cx="-15" cy="0" r="2.500"/></g></g>
             </svg></div>
-            <div class="moment__text"><h3 data-text="evening.steps.3.title"></h3><p data-text="evening.steps.3.text"></p></div>
+            <div class="moment__text"><h3 data-label="evening.steps.3.label"></h3><p data-text="evening.steps.3.text"></p></div>
           </li>
         </ol>
         </div>
@@ -402,7 +350,7 @@
       <div class="abhrai" aria-hidden="true"><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
       <div class="section__inner chulo__inner">
         <div id="chulo-picture" class="chulo__picture fade-in">
-          <svg viewBox="0 0 640 480" role="img" aria-label="Drawing of a clay chulo with a rotlo cooking on it" focusable="false">
+          <svg viewBox="0 0 640 480" role="img" aria-label="Drawing of a clay stove with flatbread cooking on it" focusable="false">
             <rect width="640" height="480" fill="#EFD9AC"/><rect y="350" width="640" height="130" fill="#C99A63"/><path d="M0 350H640" stroke="#D80A10" stroke-width="8"/>
             <g fill="none" stroke="#D3B57C" stroke-width="5"><circle cx="96" cy="120" r="44"/><circle cx="544" cy="120" r="44"/><path d="M160 120L200 84L240 120L200 156ZM400 120L440 84L480 120L440 156Z"/></g><g fill="#E9EEF2" stroke="#D3B57C" stroke-width="3"><circle cx="96" cy="120" r="16"/><circle cx="544" cy="120" r="16"/><circle cx="200" cy="120" r="11"/><circle cx="440" cy="120" r="11"/></g>
             <circle cx="320" cy="340" r="230" fill="url(#g-glow)" opacity=".7"/>
@@ -415,12 +363,11 @@
           </svg>
         </div>
         <div class="chulo__text fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.chulo"></p>
-          <h2 id="chulo-title" class="section__title" data-text="chulo.heading"></h2>
+          <p class="gu" lang="gu" data-text="chulo.heading.gujarati"></p>
+          <h2 id="chulo-title" class="section__title" data-text="chulo.heading.english"></h2>
           <p id="chulo-text" data-text="chulo.text"></p>
         </div>
       </div>
-      <div class="saw-border saw-border--bottom" aria-hidden="true"></div>
     </section>
 
 
@@ -430,8 +377,8 @@
     <section id="seasons" class="section seasons" aria-labelledby="seasons-title">
       <div class="section__inner">
         <div class="fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.seasons"></p>
-          <h2 id="seasons-title" class="section__title" data-text="seasons.heading"></h2>
+          <p class="gu" lang="gu" data-text="seasons.heading.gujarati"></p>
+          <h2 id="seasons-title" class="section__title" data-text="seasons.heading.english"></h2>
         </div>
         <div class="seasons__cards">
           <article id="season-khatlo" class="season fade-in">
@@ -443,7 +390,7 @@
               <g transform="translate(20 82) scale(.29)"><ellipse cx="500" cy="508" rx="490" ry="26" fill="#3A2412" opacity=".25"/><use href="#art-khatlo"/><use href="#art-board"/><g transform="translate(396 274)"><use href="#art-thali"/><g transform="translate(-20 2)"><use href="#art-rotlo"/></g></g><g transform="translate(604 274)"><use href="#art-thali"/><g transform="translate(20 2)"><use href="#art-rotlo"/></g></g></g>
               <circle cx="396" cy="208" r="70" fill="url(#g-glow)" opacity=".7"/><g transform="translate(396 232) scale(.36)"><use href="#art-chulo"/></g>
             </svg>
-            <div class="season__text"><h3 data-text="seasons.cards.0.name"></h3><p class="season__months" data-text="seasons.cards.0.months"></p><p data-text="seasons.cards.0.text"></p></div>
+            <div class="season__text"><h3 data-label="seasons.cards.0.label"></h3><p class="season__months" data-text="seasons.cards.0.months"></p><p data-text="seasons.cards.0.text"></p></div>
           </article>
           <article id="season-ghar" class="season fade-in">
             <svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -457,7 +404,7 @@
               <g transform="translate(170 174) scale(.42 .2)"><use href="#art-thali"/></g><g transform="translate(310 174) scale(.42 .2)"><use href="#art-thali"/></g><g transform="translate(168 170) scale(.5 .26)"><use href="#art-rotlo"/></g><g transform="translate(312 170) scale(.5 .26)"><use href="#art-rotlo"/></g>
               <g transform="translate(240 166) scale(.62)"><use href="#art-cha"/></g>
             </svg>
-            <div class="season__text"><h3 data-text="seasons.cards.1.name"></h3><p class="season__months" data-text="seasons.cards.1.months"></p><p data-text="seasons.cards.1.text"></p></div>
+            <div class="season__text"><h3 data-label="seasons.cards.1.label"></h3><p class="season__months" data-text="seasons.cards.1.months"></p><p data-text="seasons.cards.1.text"></p></div>
           </article>
         </div>
       </div>
@@ -465,32 +412,31 @@
 
 
     <!-- ============================================================
-         6. MENU — follows the Shiraman | Vaalu switch
+         6. MENU — follows the Brunch | Dinner switch
          ============================================================ -->
     <section id="menu" class="section menu" aria-labelledby="menu-title">
       <div class="menu__night night-only" aria-hidden="true"></div>
-      <div class="saw-border saw-border--top" aria-hidden="true"></div>
       <div class="section__inner menu__inner">
         <div class="menu__head fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.menu"></p>
-          <h2 id="menu-title" class="section__title" data-text="menuHeading"></h2>
+          <p class="gu" lang="gu" data-text="menuHeading.gujarati"></p>
+          <h2 id="menu-title" class="section__title" data-text="menuHeading.english"></h2>
           <fieldset id="menu-switch" class="switch">
             <legend class="visually-hidden">Choose a menu</legend>
-            <input id="menu-switch-brunch" type="radio" name="menu-service" value="brunch" class="js-service" checked><label for="menu-switch-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gu">શિરામણ</span><span class="seating-en"><span data-text="seatings.brunch.name">Shiraman</span> · <span data-text="seatings.brunch.english">Brunch</span></span></label>
-            <input id="menu-switch-dinner" type="radio" name="menu-service" value="dinner" class="js-service"><label for="menu-switch-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gu">વાળુ</span><span class="seating-en"><span data-text="seatings.dinner.name">Vaalu</span> · <span data-text="seatings.dinner.english">Dinner</span></span></label>
+            <input id="menu-switch-brunch" type="radio" name="menu-service" value="brunch" class="js-service" checked><label for="menu-switch-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</span><span class="seating-en" data-text="seatings.brunch.english">Brunch</span></label>
+            <input id="menu-switch-dinner" type="radio" name="menu-service" value="dinner" class="js-service"><label for="menu-switch-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</span><span class="seating-en" data-text="seatings.dinner.english">Dinner</span></label>
           </fieldset>
         </div>
         <div class="menu__panels">
           <div id="menu-brunch" class="menu__panel menu__panel--brunch" role="group" aria-labelledby="menu-brunch-title">
-            <p class="gu menu__gu" lang="gu" data-text="seatings.brunch.gu">શિરામણ</p>
-            <h3 id="menu-brunch-title" class="menu__name"><span data-text="seatings.brunch.name">Shiraman</span> — <span data-text="seatings.brunch.english">Brunch</span></h3>
+            <p class="gu menu__gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</p>
+            <h3 id="menu-brunch-title" class="menu__name"><span data-text="seatings.brunch.english">Brunch</span></h3>
             <p class="menu__price"><strong data-text="brunchMenu.price">[PRICE]</strong> per person <span class="menu__time" data-text="brunchTime">[BRUNCH_TIME]</span></p>
             <p class="menu__intro" data-text="brunchMenu.intro"></p>
             <div id="menu-brunch-list" class="menu__groups"><!-- from config.js --></div>
           </div>
           <div id="menu-dinner" class="menu__panel menu__panel--dinner" role="group" aria-labelledby="menu-dinner-title">
-            <p class="gu menu__gu" lang="gu" data-text="seatings.dinner.gu">વાળુ</p>
-            <h3 id="menu-dinner-title" class="menu__name"><span data-text="seatings.dinner.name">Vaalu</span> — <span data-text="seatings.dinner.english">Dinner</span></h3>
+            <p class="gu menu__gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</p>
+            <h3 id="menu-dinner-title" class="menu__name"><span data-text="seatings.dinner.english">Dinner</span></h3>
             <p class="menu__price"><strong data-text="dinnerMenu.price">[PRICE]</strong> per person <span class="menu__time" data-text="dinnerTime">[DINNER_TIME]</span></p>
             <p class="menu__intro" data-text="dinnerMenu.intro"></p>
             <div id="menu-dinner-list" class="menu__groups"><!-- from config.js --></div>
@@ -498,7 +444,6 @@
         </div>
         <p id="menu-note" class="menu__note" data-text="menuNote"></p>
       </div>
-      <div class="saw-border saw-border--bottom" aria-hidden="true"></div>
     </section>
 
 
@@ -510,8 +455,8 @@
     <section id="book" class="section book" aria-labelledby="book-title">
       <div class="section__inner">
         <div class="section__head fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.book"></p>
-          <h2 id="book-title" class="section__title" data-text="active.heading"></h2>
+          <p class="gu" lang="gu" data-text="active.heading.gujarati"></p>
+          <h2 id="book-title" class="section__title" data-text="active.heading.english"></h2>
           <p id="book-text" class="lead" data-text="active.text"></p>
           <p id="book-note" class="book__note" data-text="active.note"></p>
         </div>
@@ -530,8 +475,8 @@
             <fieldset id="step-seating" class="step" aria-describedby="error-seating">
               <legend class="step__title"><span class="step__number">2</span>Pick a seating</legend>
               <div id="seating-options" class="seating-options">
-                <div class="choice"><input id="seating-brunch" type="radio" name="seating" value="brunch"><label for="seating-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gu">શિરામણ</span><span class="seating-en"><span data-text="seatings.brunch.name">Shiraman</span> · <span data-text="seatings.brunch.english">Brunch</span></span><span class="choice__time" data-text="brunchTime">[BRUNCH_TIME]</span><em class="choice__sold">Sold out</em></label></div>
-                <div class="choice"><input id="seating-dinner" type="radio" name="seating" value="dinner"><label for="seating-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gu">વાળુ</span><span class="seating-en"><span data-text="seatings.dinner.name">Vaalu</span> · <span data-text="seatings.dinner.english">Dinner</span></span><span class="choice__time" data-text="dinnerTime">[DINNER_TIME]</span><em class="choice__sold">Sold out</em></label></div>
+                <div class="choice"><input id="seating-brunch" type="radio" name="seating" value="brunch"><label for="seating-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</span><span class="seating-en" data-text="seatings.brunch.english">Brunch</span><span class="choice__time" data-text="brunchTime">[BRUNCH_TIME]</span><em class="choice__sold">Sold out</em></label></div>
+                <div class="choice"><input id="seating-dinner" type="radio" name="seating" value="dinner"><label for="seating-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</span><span class="seating-en" data-text="seatings.dinner.english">Dinner</span><span class="choice__time" data-text="dinnerTime">[DINNER_TIME]</span><em class="choice__sold">Sold out</em></label></div>
               </div>
               <p id="error-seating" class="error" hidden></p>
             </fieldset>
@@ -558,8 +503,8 @@
             <div id="preferred-seating" class="field" data-mode="waitlist" role="radiogroup" aria-labelledby="preferred-label">
               <p id="preferred-label" class="field__label">Preferred seating</p>
               <div class="preferred-options">
-                <div class="choice"><input id="prefer-brunch" type="radio" name="preferred" value="brunch"><label for="prefer-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gu">શિરામણ</span><span class="seating-en"><span data-text="seatings.brunch.name">Shiraman</span> · <span data-text="seatings.brunch.english">Brunch</span></span></label></div>
-                <div class="choice"><input id="prefer-dinner" type="radio" name="preferred" value="dinner"><label for="prefer-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gu">વાળુ</span><span class="seating-en"><span data-text="seatings.dinner.name">Vaalu</span> · <span data-text="seatings.dinner.english">Dinner</span></span></label></div>
+                <div class="choice"><input id="prefer-brunch" type="radio" name="preferred" value="brunch"><label for="prefer-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</span><span class="seating-en" data-text="seatings.brunch.english">Brunch</span></label></div>
+                <div class="choice"><input id="prefer-dinner" type="radio" name="preferred" value="dinner"><label for="prefer-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</span><span class="seating-en" data-text="seatings.dinner.english">Dinner</span></label></div>
                 <div class="choice"><input id="prefer-either" type="radio" name="preferred" value="either" checked><label for="prefer-either"><strong data-text="waitlist.eitherSeating">Either</strong></label></div>
               </div>
             </div>
@@ -594,25 +539,22 @@
       </div>
     </section>
 
-    <!-- The pair of bulls leads into Our Story (artwork in config.js) -->
-    <img id="bulls-artwork" class="bulls fade-in" width="1100" height="542" loading="lazy" decoding="async" alt="">
-
 
     <!-- ============================================================
          8. OUR STORY
          ============================================================ -->
     <section id="story" class="section story" aria-labelledby="story-title">
+    <!-- The pair of bulls leads into Our Story (artwork in config.js) -->
+      <img id="bulls-artwork" class="bulls fade-in" width="1100" height="542" loading="lazy" decoding="async" alt="">
       <div class="section__inner story__inner">
         <div class="story__text fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.story"></p>
-          <h2 id="story-title" class="section__title" data-text="storyHeading"></h2>
+          <p class="gu" lang="gu" data-text="storyHeading.gujarati"></p>
+          <h2 id="story-title" class="section__title" data-text="storyHeading.english"></h2>
           <div id="story-paragraphs" class="story__paragraphs"><!-- from config.js --></div>
         </div>
         <div id="story-photos" class="story__photos fade-in"><!-- from config.js --></div>
       </div>
     </section>
-
-    <div class="divider" aria-hidden="true"><svg class="vine"><use href="#vine"/></svg><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
 
 
     <!-- ============================================================
@@ -621,8 +563,8 @@
     <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
       <div class="section__inner">
         <div class="fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.gallery"></p>
-          <h2 id="gallery-title" class="section__title" data-text="galleryHeading"></h2>
+          <p class="gu" lang="gu" data-text="galleryHeading.gujarati"></p>
+          <h2 id="gallery-title" class="section__title" data-text="galleryHeading.english"></h2>
         </div>
         <div id="gallery-slider" class="gallery__slider" tabindex="0" role="group" aria-label="Photos, swipe sideways for more"><!-- from config.js --></div>
         <p class="gallery__more"><a id="gallery-instagram" data-text="galleryLink" target="_blank" rel="noopener"></a></p>
@@ -636,8 +578,8 @@
     <section id="faq" class="section faq" aria-labelledby="faq-title">
       <div class="section__inner faq__inner">
         <div class="fade-in">
-          <p class="gu" lang="gu" data-text="gujarati.faq"></p>
-          <h2 id="faq-title" class="section__title" data-text="faqHeading"></h2>
+          <p class="gu" lang="gu" data-text="faqHeading.gujarati"></p>
+          <h2 id="faq-title" class="section__title" data-text="faqHeading.english"></h2>
         </div>
         <div id="faq-list" class="faq__list"><!-- from config.js --></div>
       </div>
@@ -655,7 +597,8 @@
       <div>
         <p id="footer-name" class="site-footer__name" data-text="name">Khatlo</p>
         <p id="footer-tagline" class="site-footer__tagline" data-text="tagline"></p>
-        <p id="footer-welcome" class="site-footer__welcome"><span lang="gu" data-text="welcomeLine"></span> <span class="site-footer__english">· <span data-text="welcomeEnglish"></span></span></p>
+        <p id="footer-claim" class="site-footer__claim" data-text="claim"></p>
+        <p id="footer-welcome" class="site-footer__welcome"><span lang="gu" data-text="welcome.gujarati"></span> <span class="site-footer__english">· <span data-text="welcome.english"></span></span></p>
         <p id="footer-address" class="site-footer__address"><span data-text="town">[TOWN], NJ</span>, <span data-text="addressNote"></span></p>
       </div>
       <ul id="footer-contact" class="contact-list">

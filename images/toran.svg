@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="48" viewBox="0 0 132 48">
+  <!-- Toran: one repeat of the embroidered door hanging (3 flags with mirrors) -->
+  <rect width="132" height="7" fill="#A8421F"/>
+  <path d="M0 3.5H132" stroke="#E0A32E" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <g stroke-linejoin="round">
+    <path d="M2 7H42V26L22 41L2 26Z" fill="#27346B"/><path d="M46 7H86V26L66 41L46 26Z" fill="#E0A32E"/><path d="M90 7H130V26L110 41L90 26Z" fill="#A8421F"/>
+    <g fill="none" stroke-width="1.2" stroke-dasharray="3 2.4"><path d="M6 10V24L22 36L38 24V10" stroke="#E0A32E"/><path d="M50 10V24L66 36L82 24V10" stroke="#A8421F"/><path d="M94 10V24L110 36L126 24V10" stroke="#F4F5F0"/></g>
+  </g>
+  <g fill="#E9EEF2" stroke-width="2"><circle cx="22" cy="19" r="5" stroke="#A8421F"/><circle cx="66" cy="19" r="5" stroke="#27346B"/><circle cx="110" cy="19" r="5" stroke="#E0A32E"/></g>
+  <g stroke-width="1.6" stroke-linecap="round"><path d="M22 41V47M20 42L19 46M24 42L25 46" stroke="#E0A32E"/><path d="M66 41V47M64 42L63 46M68 42L69 46" stroke="#A8421F"/><path d="M110 41V47M108 42L107 46M112 42L113 46" stroke="#27346B"/></g>
+</svg>

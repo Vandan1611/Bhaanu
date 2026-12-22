@@ -1,283 +1,530 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-service="brunch">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- ============================================================
-       PAGE INFO — replace the [bracketed] placeholders
+       PAGE INFO
+       The visible page takes its text from config.js. These two lines
+       are the exception: link previews (WhatsApp, Google) read them
+       straight from here, so also type your name here before launch.
        ============================================================ -->
-  <title>[Business Name] — [Tagline]</title>
-  <meta name="description" content="[Description — to be added]">
-  <meta name="theme-color" content="#FAF8F4">
-  <link rel="icon" href="data:,"><!-- empty icon: stops a wasted favicon request. Replace with your icon file. -->
+  <title>[NAME]</title>
+  <meta name="description" content="A Kathiawadi supper club in New Jersey. Brunch and dinner served on traditional khatlas, the last weekend of each month.">
+  <meta name="theme-color" content="#F4F5F0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23A8421F'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E9EEF2' stroke='%23E0A32E' stroke-width='3'/%3E%3C/svg%3E">
 
-  <!-- ============================================================
-       FONTS — serif for headings, sans-serif for body.
-       The page still works offline: styles.css has fallback fonts.
-       ============================================================ -->
+  <!-- FONTS: both families cover English AND Gujarati, so the two scripts match.
+       Rasa = headings, Mukta Vaani = body. Fallbacks are in styles.css. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400;500;600&family=Rasa:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body id="top">
-
-  <!-- Keyboard users can jump straight to the content -->
   <a id="skip-link" class="skip-link" href="#main">Skip to content</a>
+  <noscript><p class="notice-bar">Please turn on JavaScript to see dates and book.</p></noscript>
 
   <!-- ============================================================
-       MOTION LAYER (empty on purpose)
-       A transparent layer covering the whole page.
-       It sits ABOVE section backgrounds and the footer photo,
-       and BELOW all text, cards, photos and buttons.
-       It never blocks clicks (pointer-events: none in styles.css).
-       Later: put the moving PNG objects inside this div.
+       SHARED DRAWINGS (hidden). Reused below with <use href="#...">.
+       art-* pieces can be replaced by photos: see heroPhotos in config.js
        ============================================================ -->
-  <div id="motion-layer" class="motion-layer" aria-hidden="true"></div>
+  <svg id="shared-drawings" class="visually-hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Gradients and patterns -->
+      <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A87042"/><stop offset="1" stop-color="#7C4A26"/></linearGradient>
+      <linearGradient id="g-board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BD8450"/><stop offset=".5" stop-color="#A66C3B"/><stop offset="1" stop-color="#8F5930"/></linearGradient>
+      <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFBF8"/><stop offset=".5" stop-color="#C9CCCB"/><stop offset="1" stop-color="#EDEEEB"/></linearGradient>
+      <linearGradient id="g-steel-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9FA5A6"/><stop offset=".35" stop-color="#F2F3F0"/><stop offset="1" stop-color="#8D9394"/></linearGradient>
+      <linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1C2650"/><stop offset=".4" stop-color="#3A4A8C"/><stop offset="1" stop-color="#1F2A5A"/></linearGradient>
+      <linearGradient id="g-terra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A3315"/><stop offset=".55" stop-color="#C4572F"/><stop offset="1" stop-color="#8F3617"/></linearGradient>
+      <radialGradient id="g-glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset=".3" stop-color="#FFB547" stop-opacity=".5"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/></radialGradient>
+      <pattern id="p-weave" width="36" height="20" patternUnits="userSpaceOnUse">
+        <rect width="36" height="20" fill="#EBE1C8"/>
+        <path d="M0 10L18 0L36 10M0 20L18 10L36 20M0 15L18 5L36 15M0 5L9 0M27 0L36 5" fill="none" stroke="#C2AE84" stroke-width="1.700"/>
+      </pattern>
+      <pattern id="p-dots" width="16" height="16" patternUnits="userSpaceOnUse"><g fill="#F4F5F0"><circle cx="4" cy="4" r="1.500"/><circle cx="12" cy="12" r="1.500"/></g></pattern>
+      <pattern id="p-tiles" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#B85A36"/><path d="M0 0V9A11 8 0 0 0 22 9V0" fill="#C56A44" stroke="#8E3F20" stroke-width="1.400"/></pattern>
+
+      <!-- Rangoli line-art divider -->
+      <symbol id="rangoli" viewBox="0 0 320 64">
+        <g fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round">
+          <g transform="translate(160 32)">
+            <path id="rg-petal" d="M0 -8C7 -14 6 -22 0 -28C-6 -22 -7 -14 0 -8Z"/>
+            <use href="#rg-petal" transform="rotate(45)"/><use href="#rg-petal" transform="rotate(90)"/><use href="#rg-petal" transform="rotate(135)"/><use href="#rg-petal" transform="rotate(180)"/><use href="#rg-petal" transform="rotate(225)"/><use href="#rg-petal" transform="rotate(270)"/><use href="#rg-petal" transform="rotate(315)"/>
+          </g>
+          <g id="rg-side"><path d="M194 32C204 18 216 18 222 32C228 46 240 46 246 32C250 23 258 23 262 32M194 32C204 46 216 46 222 32C228 18 240 18 246 32C250 41 258 41 262 32M270 32H316"/></g>
+          <use href="#rg-side" transform="matrix(-1 0 0 1 320 0)"/>
+        </g>
+        <g fill="currentColor"><circle cx="208" cy="32" r="1.800"/><circle cx="234" cy="32" r="1.800"/><circle cx="254" cy="32" r="1.500"/><circle cx="112" cy="32" r="1.800"/><circle cx="86" cy="32" r="1.800"/><circle cx="66" cy="32" r="1.500"/></g>
+      </symbol>
+
+      <!-- Lantern -->
+      <symbol id="lantern" viewBox="0 0 60 150">
+        <path d="M30 0V62" stroke="#5B3518" stroke-width="2"/>
+        <circle cx="30" cy="62" r="6" fill="none" stroke="#5B3518" stroke-width="2.500"/>
+        <path d="M14 82L22 68H38L46 82Z" fill="#7C4A26"/>
+        <path d="M15 82H45L49 124H11Z" fill="#F7E3B0"/>
+        <path d="M30 118C22 110 27 104 30 94C33 104 38 110 30 118Z" fill="#E58A22"/>
+        <path d="M15 82H45L49 124H11ZM30 82V124M13 103H47" fill="none" stroke="#7C4A26" stroke-width="2.500"/>
+        <path d="M8 124H52L47 134H13Z" fill="#7C4A26"/>
+      </symbol>
+
+      <!-- Hero pieces. Food is drawn around 0,0 = the spot where it lands -->
+      <g id="art-khatlo">
+        <!-- back leg tops -->
+        <g fill="url(#g-wood)"><rect x="84" y="122" width="22" height="40" rx="6"/><rect x="894" y="122" width="22" height="40" rx="6"/></g>
+        <!-- woven bed -->
+        <path d="M88 150H912L956 402H44Z" fill="url(#p-weave)"/>
+        <g fill="none" stroke-width="5" stroke-linejoin="round">
+          <path d="M66 276L280 158M66 276L250 396M934 276L720 158M934 276L750 396" stroke="#27346B"/>
+          <path d="M104 276L320 158M104 276L290 396M896 276L680 158M896 276L710 396" stroke="#A8421F"/>
+          <path d="M150 276L360 158M150 276L330 396M850 276L640 158M850 276L670 396" stroke="#D69622"/>
+          <path d="M500 168L700 276L500 390L300 276Z" stroke="#27346B"/><path d="M500 206L630 276L500 350L370 276Z" stroke="#A8421F"/>
+        </g>
+        <path d="M88 150H912L914 166H85Z" fill="#3A2412" opacity=".18"/>
+        <!-- frame -->
+        <path d="M84 138H916L918 154H82Z" fill="#A87042"/>
+        <path d="M82 146L102 150L62 404L34 404ZM918 146L898 150L938 404L966 404Z" fill="#93592F"/>
+        <rect x="34" y="394" width="932" height="26" rx="10" fill="url(#g-wood)"/>
+        <path d="M44 400H956" stroke="#C99564" stroke-width="2.500" opacity=".7"/>
+        <!-- front legs, lacquered bands -->
+        <g id="kh-leg">
+          <path d="M34 384Q34 366 50 366T66 384V424Q62 436 66 446Q72 462 62 474L58 516H42L38 474Q28 462 34 446Q38 436 34 424Z" fill="url(#g-terra)"/>
+          <path d="M34 388H66V396H34ZM35 424H65V432H35Z" fill="#E0A32E"/><path d="M32 450H68V458H32ZM40 486H60V493H40Z" fill="#27346B"/><path d="M34 436H66M36 468H64" stroke="#F4F5F0" stroke-width="2.500"/>
+        </g>
+        <use href="#kh-leg" x="900"/>
+        <!-- takiya, left -->
+        <g>
+          <path d="M116 350C140 356 196 350 214 332L226 180C224 150 160 146 150 174Z" fill="#3A2412" opacity=".22"/>
+          <path d="M92 318L112 160C116 128 192 128 194 162L190 322Z" fill="url(#g-indigo)"/>
+          <path d="M92 318L112 160C116 128 192 128 194 162L190 322Z" fill="url(#p-dots)" opacity=".75"/>
+          <path d="M108 188Q150 176 194 188L193 202Q150 190 106 202ZM96 288Q142 276 191 288L190 302Q142 290 94 302Z" fill="#E0A32E"/>
+          <circle cx="141" cy="320" r="49" fill="#A8421F"/><circle cx="141" cy="320" r="41" fill="none" stroke="#E0A32E" stroke-width="2.500" stroke-dasharray="5 4"/>
+          <path d="M141 320V286M141 320V354M141 320H107M141 320H175M141 320L117 296M141 320L165 344M141 320L165 296M141 320L117 344" stroke="#7A2B10" stroke-width="2.500" stroke-linecap="round"/>
+          <circle cx="141" cy="320" r="8" fill="#E9EEF2" stroke="#E0A32E" stroke-width="3"/>
+        </g>
+        <!-- takiya, right -->
+        <g>
+          <path d="M884 350C860 356 804 350 786 332L774 180C776 150 840 146 850 174Z" fill="#3A2412" opacity=".22"/>
+          <path d="M908 318L888 160C884 128 808 128 806 162L810 322Z" fill="url(#g-terra)"/>
+          <path d="M908 318L888 160C884 128 808 128 806 162L810 322Z" fill="url(#p-dots)" opacity=".75"/>
+          <path d="M892 188Q850 176 806 188L807 202Q850 190 894 202ZM904 288Q858 276 809 288L810 302Q858 290 906 302Z" fill="#E0A32E"/>
+          <circle cx="859" cy="320" r="49" fill="#27346B"/><circle cx="859" cy="320" r="41" fill="none" stroke="#E0A32E" stroke-width="2.500" stroke-dasharray="5 4"/>
+          <path d="M859 320V286M859 320V354M859 320H825M859 320H893M859 320L835 296M859 320L883 344M859 320L883 296M859 320L835 344" stroke="#151D42" stroke-width="2.500" stroke-linecap="round"/>
+          <circle cx="859" cy="320" r="8" fill="#E9EEF2" stroke="#E0A32E" stroke-width="3"/>
+        </g>
+      </g>
+
+      <g id="art-board">
+        <path d="M296 146H716L734 424H282Z" fill="#3A2412" opacity=".25"/>
+        <path d="M296 132H704L716 404H284Z" fill="url(#g-board)"/>
+        <path d="M284 404H716V420Q716 424 712 424H288Q284 424 284 420Z" fill="#6E4020"/>
+        <g fill="none" stroke="#7C4A26" stroke-width="1.600" opacity=".55"><path d="M431 132L427 404M569 132L573 404" stroke-width="2.500"/><path d="M330 134C326 210 340 280 324 402M385 134C392 230 372 300 386 402M480 134C470 220 492 300 478 402M528 134C536 240 520 300 532 402M622 134C612 220 634 300 620 402M668 134C676 240 662 300 676 402"/></g>
+        <path d="M306 142H694L705 394H295Z" fill="none" stroke="#E6BE8C" stroke-width="1.800" stroke-dasharray="2 7" stroke-linecap="round"/>
+      </g>
+
+      <g id="art-thali">
+        <ellipse cx="3" cy="9" rx="95" ry="62" fill="#3A2412" opacity=".3"/>
+        <ellipse rx="94" ry="61" fill="#8D9394"/><ellipse cy="-3" rx="94" ry="60" fill="url(#g-steel)"/>
+        <ellipse cy="-1" rx="84" ry="52" fill="#A9AFAF"/><ellipse cy="2" rx="83" ry="50" fill="#D9DBD8"/>
+        <path d="M-66 -10C-56 -34 -20 -42 6 -42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      </g>
+
+      <g id="art-rotlo">
+        <ellipse cx="2" cy="7" rx="52" ry="33" fill="#2A2018" opacity=".3"/>
+        <path d="M-51 2C-52 -18 -28 -33 0 -32C30 -32 52 -18 51 2C50 22 27 35 -1 34C-29 34 -51 22 -51 2Z" fill="#6E5F4C"/>
+        <path d="M-51 -1C-52 -20 -28 -34 0 -34C30 -34 52 -20 51 -1C50 18 27 30 -1 30C-29 30 -51 18 -51 -1Z" fill="#A39278"/>
+        <g fill="#5A4836" opacity=".75"><ellipse cx="-22" cy="-12" rx="9" ry="5"/><ellipse cx="14" cy="-18" rx="7" ry="4"/><ellipse cx="26" cy="4" rx="10" ry="5"/><ellipse cx="-6" cy="8" rx="8" ry="4"/><ellipse cx="-32" cy="8" rx="5" ry="3"/><ellipse cx="6" cy="20" rx="6" ry="3"/><circle cx="0" cy="-5" r="2"/><circle cx="36" cy="-10" r="2"/></g>
+        <path d="M-40 -8C-32 -22 -14 -28 4 -28" fill="none" stroke="#C9BBA2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      </g>
+
+      <g id="art-bhakri">
+        <ellipse cx="2" cy="7" rx="48" ry="31" fill="#2A2018" opacity=".28"/>
+        <ellipse cy="4" rx="47" ry="30" fill="#A8702F"/><ellipse rx="47" ry="29" fill="#E2B56C"/>
+        <g fill="#B0722E" opacity=".8"><ellipse cx="-18" cy="-10" rx="7" ry="4"/><ellipse cx="12" cy="-14" rx="6" ry="3.500"/><ellipse cx="22" cy="5" rx="8" ry="4.500"/><ellipse cx="-8" cy="9" rx="6" ry="3.500"/><ellipse cx="-29" cy="4" rx="4" ry="2.500"/></g>
+        <g fill="none" stroke="#C48A41" stroke-width="2" stroke-linecap="round"><path d="M-6 -3L2 -5M4 14L12 12M-24 14L-17 16M28 -8L33 -5"/></g>
+        <path d="M-37 -7C-30 -18 -14 -24 2 -24" fill="none" stroke="#F6DCA8" stroke-width="3" stroke-linecap="round"/>
+      </g>
+
+      <!-- small steel bowl, shared by both bowl dishes -->
+      <g id="art-katori">
+        <ellipse cx="2" cy="14" rx="26" ry="13" fill="#2A2018" opacity=".28"/>
+        <path d="M-29 -5C-28 12 -16 21 0 21S28 12 29 -5Z" fill="url(#g-steel-side)"/>
+        <ellipse cy="-5" rx="29" ry="17" fill="#F4F5F2"/><ellipse cy="-4" rx="25.500" ry="14" fill="#8D9394"/>
+      </g>
+      <g id="art-bharthu">
+        <use href="#art-katori"/>
+        <path d="M-25 -3C-22 -13 -10 -18 1 -17C14 -18 23 -11 25 -3C22 6 12 10 0 10S-22 6 -25 -3Z" fill="#7A3B22"/>
+        <path d="M-15 -6C-8 -13 2 -13 8 -9M-8 3C0 -2 10 0 15 -3" fill="none" stroke="#A55A30" stroke-width="3.500" stroke-linecap="round"/>
+        <g fill="#5F8A3A"><ellipse cx="-9" cy="-3" rx="3" ry="1.700"/><ellipse cx="4" cy="-7" rx="3" ry="1.700"/><ellipse cx="13" cy="1" rx="2.600" ry="1.500"/><ellipse cx="0" cy="4" rx="2.600" ry="1.500"/></g>
+      </g>
+      <g id="art-brunchBowl">
+        <use href="#art-katori"/>
+        <path d="M-25 -3C-22 -12 -10 -16 1 -16C14 -16 23 -10 25 -3C22 6 12 10 0 10S-22 6 -25 -3Z" fill="#C5851B"/>
+        <g fill="#EBBB4E"><rect x="-15" y="-10" width="11" height="8" rx="3"/><rect x="1" y="-13" width="11" height="8" rx="3"/><rect x="7" y="-3" width="11" height="8" rx="3"/><rect x="-8" y="0" width="11" height="7" rx="3"/></g>
+        <g fill="#5F8A3A"><ellipse cx="-2" cy="-4" rx="2.600" ry="1.500"/><ellipse cx="14" cy="-7" rx="2.600" ry="1.500"/></g>
+      </g>
+      <g id="art-chaas">
+        <ellipse cx="4" cy="18" rx="17" ry="8" fill="#2A2018" opacity=".28"/>
+        <path d="M-17 -30L-13 16Q0 24 13 16L17 -30Z" fill="url(#g-steel-side)"/>
+        <path d="M-15.500 -12Q0 -5 15.500 -12M-14 6Q0 13 14 6" fill="none" stroke="#7F8687" stroke-width="1.500"/>
+        <ellipse cy="-30" rx="17" ry="9" fill="#F4F5F2"/><ellipse cy="-29" rx="14" ry="6.800" fill="#FFFDF3"/>
+        <g fill="#5F8A3A"><ellipse cx="-4" cy="-30" rx="2.600" ry="1.300"/><ellipse cx="5" cy="-28" rx="2.200" ry="1.200"/></g><circle cx="1" cy="-32" r="1" fill="#7A3B22"/>
+      </g>
+      <g id="art-cha">
+        <ellipse cx="3" cy="15" rx="27" ry="13" fill="#2A2018" opacity=".28"/>
+        <ellipse cy="12" rx="27" ry="13" fill="#D8DCDA"/><ellipse cy="10" rx="27" ry="13" fill="#FBFBF8"/><ellipse cy="10" rx="21" ry="9.500" fill="none" stroke="#27346B" stroke-width="1.700"/>
+        <path d="M17 -12C31 -14 30 5 14 4" fill="none" stroke="#E9EBE8" stroke-width="4.500"/>
+        <path d="M-18 -16C-18 2 -12 12 0 12S18 2 18 -16Z" fill="#FBFBF8"/>
+        <path d="M-17.500 -8Q0 2 17.500 -8" fill="none" stroke="#A8421F" stroke-width="2.600" stroke-dasharray="4 3"/>
+        <ellipse cy="-16" rx="18" ry="9" fill="#EDEFEC"/><ellipse cy="-15" rx="15" ry="6.800" fill="#A9693A"/>
+        <path d="M-9 -16C-5 -19 3 -20 8 -17" fill="none" stroke="#C98D5B" stroke-width="2" stroke-linecap="round"/>
+      </g>
+    </defs>
+  </svg>
 
 
   <!-- ============================================================
-       1. HEADER — brand name + sticky navigation
+       1. HEADER — name, nav, sticky "Book a Khatlo" button
        ============================================================ -->
   <header id="site-header" class="site-header">
-    <a id="brand-link" class="brand" href="#top" data-content="brandName">[Business Name]</a>
-
+    <a id="brand-link" class="brand" href="#top" data-text="name">[NAME]</a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul id="site-nav-list" class="site-nav__list">
-        <li class="site-nav__item"><a id="nav-packages" class="site-nav__link" href="#packages">Packages</a></li>
-        <li class="site-nav__item"><a id="nav-inquire" class="site-nav__link" href="#inquire">Inquire</a></li>
-        <li class="site-nav__item"><a id="nav-story" class="site-nav__link" href="#story">Our Story</a></li>
+        <li><a id="nav-experience" class="site-nav__link" href="#experience">Experience</a></li>
+        <li><a id="nav-menu" class="site-nav__link" href="#menu">Menu</a></li>
+        <li><a id="nav-book" class="site-nav__link" href="#book">Book</a></li>
+        <li><a id="nav-story" class="site-nav__link" href="#story">Our Story</a></li>
       </ul>
     </nav>
+    <a id="header-book-button" class="button button--small" href="#book">Book a Khatlo</a>
   </header>
 
 
-  <main id="main" class="main">
+  <main id="main">
 
     <!-- ============================================================
-         1b. HERO — name, tagline, lots of empty space
+         2. HERO — the khatlo is set while you scroll
+         #hero-track is tall; #hero-stage stays on screen inside it.
+         script.js (block 5) adds .is-served to each .piece in turn.
          ============================================================ -->
-    <section id="hero" class="section hero" aria-labelledby="hero-title">
-      <div id="hero-content" class="hero__content layer-content">
-        <p id="hero-eyebrow" class="eyebrow" data-content="serviceArea">[Service area]</p>
-        <h1 id="hero-title" class="hero__title" data-content="brandName">[Business Name]</h1>
-        <span class="rule" aria-hidden="true"></span>
-        <p id="hero-tagline" class="hero__tagline" data-content="tagline">[Tagline]</p>
-        <p id="hero-description" class="hero__description" data-content="description">[Description — to be added. One or two calm sentences about what you do.]</p>
-        <a id="hero-packages-link" class="text-link hero__link" href="#packages">View packages</a>
-      </div>
-    </section>
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div id="hero-track" class="hero__track">
+        <div id="hero-stage" class="stage">
 
+          <!-- Courtyard, back to front -->
+          <div class="stage__sky stage__sky--day" aria-hidden="true"></div>
+          <div class="stage__sky stage__sky--night night-only" aria-hidden="true"></div>
+          <div class="stage__sun day-only" aria-hidden="true"></div>
+          <div class="stage__floor" aria-hidden="true"></div>
 
-    <!-- ============================================================
-         2. PACKAGES — three cards
-         To edit a card: change the text inside it.
-         To add a card: copy one whole <article> block.
-         ============================================================ -->
-    <section id="packages" class="section packages" aria-labelledby="packages-title">
-      <div id="packages-inner" class="section__inner layer-content">
+          <svg id="courtyard" class="stage__court" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <!-- neem tree behind the wall -->
+            <g fill="#6F8258" transform="translate(84 0)"><path d="M1086 220C1090 160 1080 130 1094 80L1106 80C1102 130 1112 160 1112 220Z" fill="#7C5A3A"/><circle cx="1060" cy="96" r="44"/><circle cx="1104" cy="66" r="52"/><circle cx="1148" cy="100" r="42"/><circle cx="1096" cy="112" r="40" fill="#7F9366"/></g>
+            <!-- wall -->
+            <rect y="176" width="1600" height="224" fill="#EEEFE8"/>
+            <rect y="164" width="1600" height="18" fill="url(#p-tiles)"/>
+            <path d="M0 372H1600" stroke="#A8421F" stroke-width="10"/><path d="M0 360H1600" stroke="#27346B" stroke-width="2.500" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <!-- niches with diyas -->
+            <g id="niche"><path d="M486 316V262Q486 226 514 220Q542 226 542 262V316Z" fill="#C9CBBF" stroke="#A8421F" stroke-width="4"/><path d="M498 304H530Q526 316 514 316T498 304Z" fill="#A8421F"/><path d="M514 303C507 296 511 291 514 282C517 291 521 296 514 303Z" fill="#E58A22"/></g>
+            <use href="#niche" x="572"/>
+            <!-- lippan: clay relief with mirrors -->
+            <g fill="none" stroke="#C7C8BB" stroke-width="4"><circle cx="640" cy="262" r="34"/><circle cx="800" cy="262" r="34"/><circle cx="960" cy="262" r="34"/><path d="M684 262L720 232L756 262L720 292ZM844 262L880 232L916 262L880 292Z"/></g>
+            <g fill="#DCE5EA" stroke="#B9BBAE" stroke-width="2"><circle cx="640" cy="262" r="12"/><circle cx="800" cy="262" r="12"/><circle cx="960" cy="262" r="12"/><circle cx="720" cy="262" r="9"/><circle cx="880" cy="262" r="9"/></g>
+            <!-- left house with carved door -->
+            <rect x="60" y="120" width="340" height="280" fill="#F7F8F3"/>
+            <path d="M24 134L80 28H380L436 134Z" fill="url(#p-tiles)"/><path d="M80 28H380" stroke="#8E3F20" stroke-width="8" stroke-linecap="round"/><path d="M24 136H436" stroke="#6E4020" stroke-width="8"/>
+            <path d="M168 400V222H292V400Z" fill="#27346B"/><path d="M180 400V234H280V400Z" fill="#7C4A26"/><path d="M230 234V400" stroke="#4E2D14" stroke-width="4"/>
+            <g fill="none" stroke="#A87042" stroke-width="3"><path d="M190 246H220V296H190ZM240 246H270V296H240ZM190 308H220V358H190ZM240 308H270V358H240Z"/></g>
+            <g fill="#E0A32E"><circle cx="205" cy="271" r="4"/><circle cx="255" cy="271" r="4"/><circle cx="205" cy="333" r="4"/><circle cx="255" cy="333" r="4"/></g>
+            <path d="M160 214H300" stroke="#A8421F" stroke-width="8"/><g fill="#E0A32E"><path d="M172 218H192L182 232ZM196 218H216L206 232ZM220 218H240L230 232ZM244 218H264L254 232ZM268 218H288L278 232Z"/></g>
+            <g fill="#7C4A26"><rect x="84" y="136" width="14" height="264"/><rect x="362" y="136" width="14" height="264"/><path d="M76 150H106L98 164H84ZM354 150H384L376 164H362Z"/></g>
+            <!-- right house with window -->
+            <rect x="1200" y="120" width="340" height="280" fill="#F7F8F3"/>
+            <path d="M1164 134L1220 28H1520L1576 134Z" fill="url(#p-tiles)"/><path d="M1220 28H1520" stroke="#8E3F20" stroke-width="8" stroke-linecap="round"/><path d="M1164 136H1576" stroke="#6E4020" stroke-width="8"/>
+            <path d="M1312 210H1428V326H1312Z" fill="#27346B"/><rect x="1322" y="220" width="96" height="96" fill="#4E2D14"/><rect x="1322" y="220" width="96" height="96" fill="#FFC765" class="night-only"/>
+            <path d="M1322 252H1418M1322 284H1418M1346 220V316M1370 220V316M1394 220V316" stroke="#A87042" stroke-width="5"/><path d="M1302 332H1438" stroke="#A8421F" stroke-width="9"/>
+            <g fill="#7C4A26"><rect x="1224" y="136" width="14" height="264"/><rect x="1502" y="136" width="14" height="264"/><path d="M1216 150H1246L1238 164H1224ZM1494 150H1524L1516 164H1502Z"/></g>
+            <!-- clay water pots -->
+            <g><path d="M1440 400C1416 384 1420 352 1444 348V340H1476V348C1500 352 1504 384 1480 400Z" fill="#B0502B"/><path d="M1424 372H1496" stroke="#F4F5F0" stroke-width="2.500" stroke-dasharray="4 5"/></g>
+          </svg>
 
-        <header id="packages-head" class="section__head fade-in">
-          <p class="eyebrow">Packages</p>
-          <h2 id="packages-title" class="section__title">[Packages heading]</h2>
-          <span class="rule" aria-hidden="true"></span>
-          <p id="packages-lead" class="section__lead">[One short line that introduces the three packages.]</p>
-        </header>
+          <!-- Morning beams and evening shade fall on the courtyard, behind the khatlo -->
+          <div class="stage__light stage__light--day day-only" aria-hidden="true"></div>
+          <div class="stage__shade night-only" aria-hidden="true"></div>
+          <svg class="stage__court" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <g class="night-only"><circle cx="514" cy="286" r="90" fill="url(#g-glow)"/><circle cx="1086" cy="286" r="90" fill="url(#g-glow)"/><circle cx="1370" cy="268" r="130" fill="url(#g-glow)" opacity=".8"/></g>
+          </svg>
 
-        <div id="packages-grid" class="packages__grid">
+          <!-- THE KHATLO. Item order: board, thali, thali, bread, bowl, drink -->
+          <div id="khatlo-scene" class="stage__khatlo">
+            <svg id="khatlo-drawing" viewBox="0 110 1000 430" role="img" aria-label="A woven khatlo with two takiya cushions. A wooden board across the middle holds a thali for each guest." focusable="false">
+              <ellipse cx="500" cy="506" rx="490" ry="26" fill="#3A2412" opacity=".22"/>
+              <use href="#art-khatlo"/>
+              <g id="piece-board" class="piece piece--board" data-step="1"><use href="#art-board"/></g>
 
-          <!-- Package 1 -->
-          <article id="package-1" class="package-card fade-in" aria-labelledby="package-1-name">
-            <p class="package-card__number" aria-hidden="true">01</p>
-            <h3 id="package-1-name" class="package-card__name">[Package One]</h3>
-            <p id="package-1-description" class="package-card__description">[Short description of package one.]</p>
-            <ul id="package-1-list" class="package-card__list" aria-label="What's included">
-              <li class="package-card__item">[Included item 1]</li>
-              <li class="package-card__item">[Included item 2]</li>
-              <li class="package-card__item">[Included item 3]</li>
-            </ul>
-            <p id="package-1-price" class="package-card__price">
-              <span class="package-card__price-label">Starting at</span>
-              <span class="package-card__price-value">[$000]</span>
-            </p>
-          </article>
+              <!-- left guest -->
+              <g id="setting-left" transform="translate(396 274)">
+                <g class="piece" data-step="2"><use href="#art-thali"/></g>
+                <g transform="translate(-26 4)"><g class="piece" data-step="4"><use class="brunch-food" href="#art-bhakri"/><use class="dinner-food" href="#art-rotlo"/></g></g>
+                <g transform="translate(40 -22)"><g class="piece" data-step="5"><use class="brunch-food" href="#art-brunchBowl"/><use class="dinner-food" href="#art-bharthu"/></g></g>
+                <g transform="translate(42 22)"><g class="piece" data-step="6"><use class="brunch-food" href="#art-cha"/><use class="dinner-food" href="#art-chaas"/></g></g>
+              </g>
+              <!-- right guest (mirrored) -->
+              <g id="setting-right" transform="translate(604 274) scale(-1 1)">
+                <g class="piece" data-step="3"><use href="#art-thali"/></g>
+                <g transform="translate(-26 4)"><g class="piece piece--second" data-step="4"><use class="brunch-food" href="#art-bhakri"/><use class="dinner-food" href="#art-rotlo"/></g></g>
+                <g transform="translate(40 -22)"><g class="piece piece--second" data-step="5"><use class="brunch-food" href="#art-brunchBowl"/><use class="dinner-food" href="#art-bharthu"/></g></g>
+                <g transform="translate(42 22)"><g class="piece piece--second" data-step="6"><use class="brunch-food" href="#art-cha"/><use class="dinner-food" href="#art-chaas"/></g></g>
+              </g>
+            </svg>
+          </div>
 
-          <!-- Package 2 -->
-          <article id="package-2" class="package-card fade-in" aria-labelledby="package-2-name">
-            <p class="package-card__number" aria-hidden="true">02</p>
-            <h3 id="package-2-name" class="package-card__name">[Package Two]</h3>
-            <p id="package-2-description" class="package-card__description">[Short description of package two.]</p>
-            <ul id="package-2-list" class="package-card__list" aria-label="What's included">
-              <li class="package-card__item">[Included item 1]</li>
-              <li class="package-card__item">[Included item 2]</li>
-              <li class="package-card__item">[Included item 3]</li>
-              <li class="package-card__item">[Included item 4]</li>
-            </ul>
-            <p id="package-2-price" class="package-card__price">
-              <span class="package-card__price-label">Starting at</span>
-              <span class="package-card__price-value">[$000]</span>
-            </p>
-          </article>
+          <!-- Lantern light over everything -->
+          <div class="stage__light stage__light--night night-only" aria-hidden="true"></div>
 
-          <!-- Package 3 -->
-          <article id="package-3" class="package-card fade-in" aria-labelledby="package-3-name">
-            <p class="package-card__number" aria-hidden="true">03</p>
-            <h3 id="package-3-name" class="package-card__name">[Package Three]</h3>
-            <p id="package-3-description" class="package-card__description">[Short description of package three.]</p>
-            <ul id="package-3-list" class="package-card__list" aria-label="What's included">
-              <li class="package-card__item">[Included item 1]</li>
-              <li class="package-card__item">[Included item 2]</li>
-              <li class="package-card__item">[Included item 3]</li>
-              <li class="package-card__item">[Included item 4]</li>
-              <li class="package-card__item">[Included item 5]</li>
-            </ul>
-            <p id="package-3-price" class="package-card__price">
-              <span class="package-card__price-label">Starting at</span>
-              <span class="package-card__price-value">[$000]</span>
-            </p>
-          </article>
+          <!-- Toran and lanterns -->
+          <div class="lantern lantern--1" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
+          <div class="lantern lantern--2" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
+          <div class="lantern lantern--3" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
+          <div class="lantern lantern--4" aria-hidden="true"><span class="lantern__glow night-only"></span><svg><use href="#lantern"/></svg></div>
+          <div class="toran" aria-hidden="true"><i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
 
+          <!-- Brunch | Dinner switch (stays visible while the table is set) -->
+          <fieldset id="hero-switch" class="switch hero__switch">
+            <legend class="visually-hidden">Show brunch or dinner</legend>
+            <input id="hero-switch-brunch" type="radio" name="hero-service" value="brunch" class="js-service" checked><label for="hero-switch-brunch">Brunch</label>
+            <input id="hero-switch-dinner" type="radio" name="hero-service" value="dinner" class="js-service"><label for="hero-switch-dinner">Dinner</label>
+          </fieldset>
+
+          <!-- Opening text (steps aside while the table is set) -->
+          <div id="hero-copy" class="hero__copy">
+            <p id="hero-welcome" class="gu hero__welcome" lang="gu" data-text="welcomeLine"></p>
+            <h1 id="hero-title" class="hero__title" data-text="name">[NAME]</h1>
+            <p id="hero-tagline" class="hero__tagline" data-text="tagline">[TAGLINE]</p>
+            <h2 class="visually-hidden">Next dates</h2>
+            <ul id="hero-dates" class="hero__dates"><!-- filled by script.js --></ul>
+            <a id="hero-book-button" class="button" href="#book">Book a Khatlo</a>
+          </div>
+
+          <!-- Name of the item that just landed -->
+          <p id="scene-caption" class="caption" aria-hidden="true"><span id="caption-gu" class="caption__gu" lang="gu"></span><span id="caption-name" class="caption__name"></span></p>
         </div>
       </div>
     </section>
 
 
     <!-- ============================================================
-         3. SUBMIT AN INQUIRY — short text + large button
-         REPLACE the href below with your [inquiry form link].
-         (The same link is used again in the footer.)
+         3. THE EXPERIENCE
          ============================================================ -->
-    <section id="inquire" class="section inquiry" aria-labelledby="inquiry-title">
-      <div id="inquiry-inner" class="section__inner section__inner--narrow layer-content">
-        <div id="inquiry-content" class="inquiry__content fade-in">
-          <p class="eyebrow">Inquire</p>
-          <h2 id="inquiry-title" class="section__title">Submit an Inquiry</h2>
-          <span class="rule" aria-hidden="true"></span>
-          <p id="inquiry-text" class="section__lead">[Short text: tell us your date and what you have in mind. We reply within X days.]</p>
-          <a id="inquiry-button"
-             class="button button--large js-inquiry-link"
-             href="https://example.com/your-inquiry-form"
-             data-content-href="inquiryUrl"
-             target="_blank"
-             rel="noopener noreferrer">
-            Submit an Inquiry
-            <span class="visually-hidden">(opens in a new tab)</span>
-          </a>
+    <section id="experience" class="section experience" aria-labelledby="experience-title">
+      <div class="section__inner experience__inner">
+        <div class="experience__head fade-in">
+          <p class="gu" lang="gu" data-text="gujarati.experience"></p>
+          <h2 id="experience-title" class="section__title">The Experience</h2>
+          <p id="experience-intro" class="lead" data-text="experience.intro"></p>
         </div>
+
+        <figure id="seating-plan" class="plan fade-in">
+          <svg viewBox="0 0 600 330" role="img" aria-label="Seen from above: one guest at each end of the khatlo, the board between them." focusable="false">
+            <rect x="22" y="42" width="556" height="246" rx="8" fill="url(#g-wood)"/><rect x="38" y="58" width="524" height="214" fill="url(#p-weave)"/>
+            <g fill="#A8421F" stroke="#E0A32E" stroke-width="4"><circle cx="30" cy="50" r="15"/><circle cx="570" cy="50" r="15"/><circle cx="30" cy="280" r="15"/><circle cx="570" cy="280" r="15"/></g>
+            <g><rect x="48" y="78" width="46" height="174" rx="20" fill="url(#g-indigo)"/><rect x="48" y="78" width="46" height="174" rx="20" fill="url(#p-dots)" opacity=".7"/><rect x="506" y="78" width="46" height="174" rx="20" fill="url(#g-terra)"/><rect x="506" y="78" width="46" height="174" rx="20" fill="url(#p-dots)" opacity=".7"/></g>
+            <rect x="200" y="30" width="200" height="270" rx="4" fill="url(#g-board)"/><path d="M267 30V300M333 30V300" stroke="#7C4A26" stroke-width="2" opacity=".6"/>
+            <g fill="url(#g-steel)" stroke="#8D9394" stroke-width="2"><circle cx="252" cy="165" r="42"/><circle cx="348" cy="165" r="42"/></g><g fill="none" stroke="#A9AFAF" stroke-width="2"><circle cx="252" cy="165" r="34"/><circle cx="348" cy="165" r="34"/></g>
+            <g class="plan__seat"><circle cx="147" cy="165" r="43"/><circle cx="453" cy="165" r="43"/><text x="147" y="173">Guest</text><text x="453" y="173">Guest</text></g>
+          </svg>
+          <figcaption>One khatlo from above</figcaption>
+        </figure>
+
+        <dl id="experience-facts" class="facts fade-in">
+          <div><dt>How you sit</dt><dd id="experience-seating" data-text="experience.seating"></dd></div>
+          <div><dt>How long</dt><dd id="experience-duration" data-text="experience.duration">[DURATION]</dd></div>
+          <div><dt>What to expect</dt><dd id="experience-expect" data-text="experience.expect"></dd></div>
+          <div><dt>Prefer a chair?</dt><dd id="experience-chair" data-text="experience.chairOption">[CHAIR_OPTION_TEXT]</dd></div>
+        </dl>
       </div>
     </section>
 
 
     <!-- ============================================================
-         4. OUR STORY — short text + two photo placeholders
-         REPLACE each src with your own photo (portrait, about 4:5).
-         To use one photo only: delete the second <figure>.
+         4. MENU — follows the Brunch | Dinner switch
+         ============================================================ -->
+    <section id="menu" class="section menu" aria-labelledby="menu-title">
+      <div class="menu__night night-only" aria-hidden="true"></div>
+      <div class="block-border block-border--top" aria-hidden="true"></div>
+      <div class="section__inner menu__inner">
+        <div class="menu__head fade-in">
+          <p class="gu" lang="gu" data-text="gujarati.menu"></p>
+          <h2 id="menu-title" class="section__title">Menu</h2>
+          <fieldset id="menu-switch" class="switch">
+            <legend class="visually-hidden">Show the brunch or dinner menu</legend>
+            <input id="menu-switch-brunch" type="radio" name="menu-service" value="brunch" class="js-service" checked><label for="menu-switch-brunch">Brunch</label>
+            <input id="menu-switch-dinner" type="radio" name="menu-service" value="dinner" class="js-service"><label for="menu-switch-dinner">Dinner</label>
+          </fieldset>
+        </div>
+        <div class="menu__panels">
+          <div id="menu-brunch" class="menu__panel menu__panel--brunch" role="group" aria-label="Brunch menu">
+            <p class="menu__price"><strong data-text="brunchPrice">[BRUNCH_PRICE]</strong> per person <span class="menu__time" data-text="brunchTime">[BRUNCH_TIME]</span></p>
+            <ul id="menu-brunch-list" class="dishes"><!-- from config.js --></ul>
+          </div>
+          <div id="menu-dinner" class="menu__panel menu__panel--dinner" role="group" aria-label="Dinner menu">
+            <p class="menu__price"><strong data-text="dinnerPrice">[DINNER_PRICE]</strong> per person <span class="menu__time" data-text="dinnerTime">[DINNER_TIME]</span></p>
+            <ul id="menu-dinner-list" class="dishes"><!-- from config.js --></ul>
+          </div>
+        </div>
+        <p id="menu-dietary" class="menu__dietary" data-text="dietaryText">[DIETARY_TEXT]</p>
+      </div>
+      <div class="block-border block-border--bottom" aria-hidden="true"></div>
+    </section>
+
+
+    <!-- ============================================================
+         5. BOOK A KHATLO — date, seating, seats, details
+         ============================================================ -->
+    <section id="book" class="section book" aria-labelledby="book-title">
+      <div class="section__inner">
+        <div class="section__head fade-in">
+          <p class="gu" lang="gu" data-text="gujarati.book"></p>
+          <h2 id="book-title" class="section__title">Book a Khatlo</h2>
+          <p id="book-confirm-note" class="lead" data-text="confirmText"></p>
+        </div>
+
+        <form id="booking-form" class="booking" novalidate>
+          <div class="booking__choices">
+
+            <!-- Step 1: date -->
+            <fieldset id="step-date" class="step" aria-describedby="error-date">
+              <legend class="step__title"><span class="step__number">1</span>Pick a date</legend>
+              <div id="date-options" class="date-options"><!-- filled by script.js --></div>
+              <p id="error-date" class="error" hidden></p>
+            </fieldset>
+
+            <!-- Step 2: seating -->
+            <fieldset id="step-seating" class="step" aria-describedby="error-seating">
+              <legend class="step__title"><span class="step__number">2</span>Brunch or dinner</legend>
+              <div id="seating-options" class="seating-options">
+                <div class="choice"><input id="seating-brunch" type="radio" name="seating" value="brunch"><label for="seating-brunch"><strong>Brunch</strong><span data-text="brunchTime">[BRUNCH_TIME]</span><em class="choice__sold">Sold out</em></label></div>
+                <div class="choice"><input id="seating-dinner" type="radio" name="seating" value="dinner"><label for="seating-dinner"><strong>Dinner</strong><span data-text="dinnerTime">[DINNER_TIME]</span><em class="choice__sold">Sold out</em></label></div>
+              </div>
+              <p id="error-seating" class="error" hidden></p>
+            </fieldset>
+
+            <!-- Step 3: seat map -->
+            <fieldset id="step-seats" class="step" aria-describedby="seat-hint error-seats">
+              <legend class="step__title"><span class="step__number">3</span>Tap your seats</legend>
+              <p id="seat-hint" class="step__hint">Each khatlo seats two, one on each side of the board.</p>
+              <div id="seat-map" class="seat-map"><!-- filled by script.js --></div>
+              <p id="error-seats" class="error" hidden></p>
+            </fieldset>
+          </div>
+
+          <!-- Step 4: details -->
+          <fieldset id="step-details" class="step step--details">
+            <legend class="step__title"><span class="step__number">4</span>Your details</legend>
+
+            <div class="field"><label for="field-name">Name</label><input id="field-name" name="name" type="text" autocomplete="name" required aria-describedby="error-name"><p id="error-name" class="error" hidden></p></div>
+            <div class="field"><label for="field-phone">Phone</label><input id="field-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="error-phone"><p id="error-phone" class="error" hidden></p></div>
+            <div class="field"><label for="field-email">Email</label><input id="field-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="error-email"><p id="error-email" class="error" hidden></p></div>
+            <div class="field"><label for="field-guests">Number of guests</label><input id="field-guests" name="guests" type="text" value="0" readonly aria-describedby="hint-guests"><p id="hint-guests" class="field__hint">Set by the seats you tap above.</p></div>
+            <div class="field"><label for="field-dietary">Dietary notes <span>(optional)</span></label><textarea id="field-dietary" name="dietary" rows="2" placeholder="Allergies, Jain, vegan…"></textarea></div>
+            <div class="field"><label for="field-message">Message <span>(optional)</span></label><textarea id="field-message" name="message" rows="3"></textarea></div>
+            <!-- hidden trap for spam bots: leave it empty -->
+            <input id="field-botcheck" class="visually-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <p id="booking-summary" class="booking__summary" aria-live="polite"></p>
+            <p id="deposit-text" class="booking__deposit" data-text="depositText">[DEPOSIT_TEXT]</p>
+
+            <div class="booking__buttons">
+              <button id="send-request" class="button" type="submit">Send Request</button>
+              <button id="send-whatsapp" class="button button--outline" type="button">Send on WhatsApp</button>
+            </div>
+            <p id="booking-status" class="booking__status" role="status"></p>
+          </fieldset>
+        </form>
+
+        <!-- Shown after a request is sent -->
+        <div id="booking-thanks" class="thanks" tabindex="-1" hidden>
+          <svg class="rangoli" aria-hidden="true"><use href="#rangoli"/></svg>
+          <h3 id="thanks-title" data-text="thankYouTitle"></h3>
+          <p id="thanks-summary" class="thanks__summary"></p>
+          <p id="thanks-text" data-text="thankYouText"></p>
+          <button id="book-again" class="button button--outline" type="button">Make another request</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider" aria-hidden="true"><svg class="rangoli"><use href="#rangoli"/></svg><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
+
+
+    <!-- ============================================================
+         6. OUR STORY
          ============================================================ -->
     <section id="story" class="section story" aria-labelledby="story-title">
-      <div id="story-inner" class="section__inner story__inner layer-content">
-
-        <div id="story-text" class="story__text fade-in">
-          <p class="eyebrow">Our Story</p>
-          <h2 id="story-title" class="section__title">[Our story heading]</h2>
-          <span class="rule rule--left" aria-hidden="true"></span>
-          <p id="story-paragraph-1" class="story__paragraph">[Short story text, paragraph one. Who you are and how this began.]</p>
-          <p id="story-paragraph-2" class="story__paragraph">[Short story text, paragraph two. What you care about and how you work.]</p>
+      <div class="section__inner story__inner">
+        <div class="story__text fade-in">
+          <p class="gu" lang="gu" data-text="gujarati.story"></p>
+          <h2 id="story-title" class="section__title">Our Story</h2>
+          <div id="story-paragraphs" class="story__paragraphs"><!-- from config.js --></div>
         </div>
-
-        <div id="story-photos" class="story__photos fade-in">
-          <figure id="story-photo-1" class="story__photo story__photo--first">
-            <img id="story-image-1" class="story__image"
-                 src="images/placeholder-story-1.svg"
-                 alt="[Describe story photo 1]"
-                 width="800" height="1000" loading="lazy" decoding="async">
-          </figure>
-          <figure id="story-photo-2" class="story__photo story__photo--second">
-            <img id="story-image-2" class="story__image"
-                 src="images/placeholder-story-2.svg"
-                 alt="[Describe story photo 2]"
-                 width="800" height="1000" loading="lazy" decoding="async">
-          </figure>
-        </div>
-
+        <div id="story-photos" class="story__photos fade-in"><!-- from config.js --></div>
       </div>
     </section>
 
+
+    <!-- ============================================================
+         7. GALLERY — swipe on phones, grid on desktop
+         ============================================================ -->
+    <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
+      <div class="section__inner">
+        <div class="fade-in">
+          <p class="gu" lang="gu" data-text="gujarati.gallery"></p>
+          <h2 id="gallery-title" class="section__title">Gallery</h2>
+        </div>
+        <div id="gallery-slider" class="gallery__slider" tabindex="0" role="group" aria-label="Photos, swipe sideways for more"><!-- from config.js --></div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         8. FAQ
+         ============================================================ -->
+    <section id="faq" class="section faq" aria-labelledby="faq-title">
+      <div class="section__inner faq__inner">
+        <div class="fade-in">
+          <p class="gu" lang="gu" data-text="gujarati.faq"></p>
+          <h2 id="faq-title" class="section__title">Questions</h2>
+        </div>
+        <div id="faq-list" class="faq__list"><!-- from config.js --></div>
+      </div>
+    </section>
   </main>
 
 
   <!-- ============================================================
-       5. FOOTER — large full-width photo with contact details on top
-       REPLACE the src with your large overhead photo [footer image].
-       The photo sits BELOW the motion layer, so the moving objects
-       can later assemble on top of it. The text panel sits above both.
+       9. FOOTER
        ============================================================ -->
-  <footer id="site-footer" class="site-footer" aria-labelledby="footer-title">
-
-    <!-- Footer photo (background) -->
-    <div id="footer-image-area" class="site-footer__media">
-      <img id="footer-image" class="site-footer__image"
-           src="images/placeholder-footer.svg"
-           alt=""
-           width="2400" height="1600" loading="lazy" decoding="async">
-    </div>
-
-    <!-- Footer text panel (on top of the photo) -->
-    <div id="footer-content" class="site-footer__content layer-content">
-      <div id="footer-panel" class="site-footer__panel fade-in">
-
-        <h2 id="footer-title" class="site-footer__name" data-content="brandName">[Business Name]</h2>
-        <p id="footer-tagline" class="site-footer__tagline" data-content="tagline">[Tagline]</p>
-        <span class="rule" aria-hidden="true"></span>
-
-        <a id="footer-inquiry-button"
-           class="button js-inquiry-link"
-           href="https://example.com/your-inquiry-form"
-           data-content-href="inquiryUrl"
-           target="_blank"
-           rel="noopener noreferrer">
-          Submit an Inquiry
-          <span class="visually-hidden">(opens in a new tab)</span>
-        </a>
-
-        <!-- Contact details — replace text AND href on each line -->
-        <ul id="footer-contact" class="contact-list">
-          <li id="contact-instagram" class="contact-list__item">
-            <span class="contact-list__label">Instagram</span>
-            <a id="footer-instagram" class="contact-list__value text-link"
-               href="https://instagram.com/your-handle"
-               data-content="instagramHandle" data-content-href="instagramUrl"
-               target="_blank" rel="noopener noreferrer">[@handle]</a>
-          </li>
-          <li id="contact-phone" class="contact-list__item">
-            <span class="contact-list__label">Phone / WhatsApp</span>
-            <!-- For WhatsApp use: href="https://wa.me/15551234567" (digits only, with country code) -->
-            <a id="footer-phone" class="contact-list__value text-link"
-               href="tel:+10000000000"
-               data-content="phone" data-content-href="phoneUrl">[number]</a>
-          </li>
-          <li id="contact-email" class="contact-list__item">
-            <span class="contact-list__label">Email</span>
-            <a id="footer-email" class="contact-list__value text-link"
-               href="mailto:hello@example.com"
-               data-content="email" data-content-href="emailUrl">[email]</a>
-          </li>
-          <li id="contact-area" class="contact-list__item">
-            <span class="contact-list__label">Service area</span>
-            <span id="footer-area" class="contact-list__value" data-content="serviceArea">[area]</span>
-          </li>
-        </ul>
-
-        <p id="footer-legal" class="site-footer__legal">
-          &copy; <span id="footer-year">2026</span> <span data-content="brandName">[Business Name]</span>
-        </p>
-
+  <footer id="site-footer" class="site-footer">
+    <div class="block-border block-border--top" aria-hidden="true"></div>
+    <div class="section__inner site-footer__inner">
+      <div>
+        <p id="footer-welcome" class="site-footer__welcome" lang="gu" data-text="welcomeLine"></p>
+        <p id="footer-name" class="site-footer__name" data-text="name">[NAME]</p>
+        <p id="footer-address" class="site-footer__address"><span data-text="town">[TOWN]</span>, <span data-text="state">NJ</span> — <span data-text="addressNote"></span></p>
       </div>
+      <ul id="footer-contact" class="contact-list">
+        <li><span>WhatsApp</span><a id="footer-whatsapp" target="_blank" rel="noopener"></a></li>
+        <li><span>Instagram</span><a id="footer-instagram" target="_blank" rel="noopener"></a></li>
+        <li><span>Email</span><a id="footer-email"></a></li>
+      </ul>
+      <p id="footer-legal" class="site-footer__legal">&copy; <span id="footer-year">2026</span> <span data-text="name">[NAME]</span></p>
     </div>
   </footer>
-
 </body>
 </html>

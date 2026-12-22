@@ -12,7 +12,7 @@
     7. Hero: text and captions
     8. Evening, chulo, seasons
     9. Menu
-   10. Booking
+   10. Waitlist and booking
    11. Story and Gallery
    12. FAQ
    13. Footer
@@ -527,7 +527,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .menu__note { max-width: 32rem; margin-top: 2.25rem; }
 
 
-/* ---------------- 10. BOOKING ---------------- */
+/* ---------------- 10. WAITLIST AND BOOKING ---------------- */
 .booking { display: grid; gap: 3rem; }
 .booking__choices { display: grid; gap: 3rem; min-width: 0; }
 .step__title { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; font-family: var(--font-serif); font-size: 1.75rem; line-height: 1.2; }
@@ -617,14 +617,19 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Form fields */
 .field { margin-bottom: 1.1rem; }
-.field label { display: block; margin-bottom: .25rem; font-weight: 600; }
-.field label span { color: var(--muted); font-weight: 400; }
-.field input, .field textarea { display: block; width: 100%; min-height: 3rem; padding: .6rem .8rem; background: var(--lime-bright); border: 1px solid #8C93AB; border-radius: var(--radius); font-size: 1.0625rem; }
+.field > label { display: block; margin-bottom: .25rem; font-weight: 600; }
+.field > label span { color: var(--muted); font-weight: 400; }
+.field__label { margin-bottom: .25rem; font-weight: 600; }
+.field > input, .field textarea, .field select { display: block; width: 100%; min-height: 3rem; padding: .6rem .8rem; background: var(--lime-bright); border: 1px solid #8C93AB; border-radius: var(--radius); font-size: 1.0625rem; }
 .field textarea { resize: vertical; }
 .field ::placeholder { color: #666C80; opacity: 1; }
-.field input:focus, .field textarea:focus { border-color: var(--indigo); outline: 2px solid var(--indigo); outline-offset: 0; }
+.field > input:focus, .field textarea:focus, .field select:focus { border-color: var(--indigo); outline: 2px solid var(--indigo); outline-offset: 0; }
 .field input[readonly] { background: transparent; border-style: dashed; }
 .field [aria-invalid="true"] { border: 2px solid var(--error); }
+/* Waitlist: preferred seating */
+.preferred-options { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.preferred-options .choice:last-child { grid-column: 1 / -1; }
+
 .field__hint { margin-top: .2rem; color: var(--muted); font-size: .95rem; }
 .error { margin-top: .4rem; color: var(--error); font-weight: 600; line-height: 1.4; }
 
@@ -765,7 +770,13 @@ button, input, textarea { font: inherit; color: inherit; }
   .menu__panels { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   .menu__note { align-self: end; }
 
-  .booking { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: start; }
+  /* Waitlist: heading on the left, form on the right */
+  [data-mode="waitlist"] .book > .section__inner { display: grid; grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; }
+  [data-mode="waitlist"] .booking { grid-template-columns: 1fr; }
+  .preferred-options { grid-template-columns: repeat(3, 1fr); }
+  .preferred-options .choice:last-child { grid-column: auto; }
+
+  [data-mode="booking"] .booking { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: start; }
   .story__inner { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
   .faq__inner { display: grid; grid-template-columns: 5fr 7fr; gap: 5rem; }
   .faq__list { margin-top: 0; }

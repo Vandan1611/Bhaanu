@@ -37,6 +37,15 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 The two seatings are Shiraman (brunch) and Vaalu (dinner). Their Gujarati and English names are in `seatings` in `config.js`; a change there reaches the switch, menu, booking, email and WhatsApp message. The site still calls them `brunch` and `dinner` internally, so use those two words in `soldOut` and leave names such as `brunchTime` alone.
 
+### Waitlist or booking
+
+`WAITLIST_MODE` in `config.js` (section 9) decides what visitors see:
+
+- `true`: "Save Me a Khatlo" buttons and a waitlist form. No date picker, no seat map.
+- `false`: "Book a Khatlo" buttons and the full booking flow with dates, seatings and seat map.
+
+Each mode has its own wording in the same section. `soldOut` and `depositText` only matter in booking mode.
+
 ### Mark a seating as sold out
 
 ```js
@@ -54,7 +63,7 @@ Dates are worked out automatically: the last Saturday and last Sunday of each mo
 
 `closeBookingDaysBefore: 1` stops same-day requests. Set it to `0` to allow them.
 
-### Turn on "Send Request"
+### Turn on the email button ("Join the Waitlist" / "Send Request")
 
 Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button asks guests to use WhatsApp.
 

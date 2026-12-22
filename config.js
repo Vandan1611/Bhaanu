@@ -18,7 +18,7 @@
 
    CONTENTS (in page order, after the basics)
     1. Brand                      8. Menus
-    2. Contact                    9. Booking
+    2. Contact                    9. Waitlist and booking
     3. Seatings, dates, times    10. Our Story
     4. Hero                      11. Gallery
     5. How the evening goes      12. FAQ
@@ -182,16 +182,44 @@ window.SITE_CONFIG = {
   },
 
 
-  /* ---------------- 9. BOOKING ---------------- */
+  /* ---------------- 9. WAITLIST AND BOOKING ----------------
+     WAITLIST_MODE: true  = visitors join a waitlist (no dates, no seat map)
+     WAITLIST_MODE: false = full booking with dates, seatings and seat map
+     Buttons, heading, form and messages all switch with it.          */
+  WAITLIST_MODE: true,
+
+  // Used while WAITLIST_MODE is true
+  waitlist: {
+    navLabel: "Waitlist",
+    button: "Save Me a Khatlo",         // header and hero buttons
+    heading: "Save Me a Khatlo",
+    text: "Only 8 seats per seating, and they go fast. Join the list and we'll reach out before each weekend to offer you a khatlo.",
+    note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
+    eitherSeating: "Either",            // third choice under "Preferred seating"
+    sendButton: "Join the Waitlist",
+    whatsappButton: "Join on WhatsApp",
+    whatsappGreeting: "Hello! Please add me to the {name} waitlist.",
+    thankYouTitle: "You're on the list!",
+    thankYouText: "We'll reach out before the next Khatlo weekend.",
+    againButton: "Add someone else",
+  },
+
+  // Used while WAITLIST_MODE is false
   booking: {
+    navLabel: "Book",
+    button: "Book a Khatlo",
     heading: "Book a Khatlo",
     text: "Only 8 seats per seating, on the last Saturday and Sunday of every month. Pick your date and seating, and we'll confirm your khatlo.",
     note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
     seatHint: "Each khatlo seats two, one on each side of the board.",
     confirmText: "This is a request, not a live booking. We'll confirm your seats.",
     depositText: "[DEPOSIT_TEXT]",
+    sendButton: "Send Request",
+    whatsappButton: "Send on WhatsApp",
+    whatsappGreeting: "Hello! I would like to book a khatlo.",
     thankYouTitle: "Thank you, your request is in.",
     thankYouText: "We'll confirm your seats and share the address soon.",
+    againButton: "Make another request",
   },
   web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
 

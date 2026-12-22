@@ -8,8 +8,8 @@
     3. Schedule (last Saturday and last Sunday of each month)
     4. Shiraman | Vaalu switch
     5. Hero: setting the khatlo on scroll
-    6. Booking: dates, seating, seat map
-    7. Booking: checks and sending
+    6. Booking: dates, seating, seat map (not shown in waitlist mode)
+    7. Waitlist and booking: checks and sending
     8. Header, fade-in, footer year
    ================================================================== */
 (function () {
@@ -23,6 +23,15 @@
     document.body.prepend(bar);
     return;
   }
+
+
+  // Waitlist or full booking? config.active holds the wording of the one in use
+  var WAITLIST = config.WAITLIST_MODE === true;
+  config.active = WAITLIST ? config.waitlist : config.booking;
+  document.documentElement.setAttribute('data-mode', WAITLIST ? 'waitlist' : 'booking');
+  document.querySelectorAll('body [data-mode]').forEach(function (part) {
+    part.hidden = part.getAttribute('data-mode') !== document.documentElement.getAttribute('data-mode');
+  });
 
 
   /* ---------------- 1. HELPERS ---------------- */
@@ -389,7 +398,7 @@
   }
 
 
-  /* ---------------- 7. BOOKING: CHECKS AND SENDING ---------------- */
+  /* ---------------- 7. WAITLIST AND BOOKING: CHECKS AND SENDING ---------------- */
   var FIELD_CHECKS = {
     name: function (value) { return value ? '' : 'Please enter your name.'; },
     phone: function (value) {
@@ -401,6 +410,10 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'Please check your email, for example name@example.com.';
     }
   };
+
+  if (WAITLIST) {
+    FIELD_CHECKS.party = function (value) { return value ? '' : 'Please choose the number of guests.'; };
+  }
 
   function valueOf(name) { return byId('field-' + name).value.trim(); }
 
@@ -424,9 +437,11 @@
       showError(name, message);
       if (message) { problems.push(target); }
     }
-    check('date', booking.day ? '' : 'Please pick a date.', form.querySelector('input[name="date"]:not(:disabled)'));
-    check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.name + ' or ' + config.seatings.dinner.name + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
-    check('seats', pickedSeats().length ? '' : 'Please tap at least one seat.', form.querySelector('.seat'));
+    if (!WAITLIST) {
+      check('date', booking.day ? '' : 'Please pick a date.', form.querySelector('input[name="date"]:not(:disabled)'));
+      check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.name + ' or ' + config.seatings.dinner.name + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
+      check('seats', pickedSeats().length ? '' : 'Please tap at least one seat.', form.querySelector('.seat'));
+    }
     Object.keys(FIELD_CHECKS).forEach(function (name) { check(name, FIELD_CHECKS[name](valueOf(name)), byId('field-' + name)); });
 
     setStatus(problems.length ? 'A few details are missing. Please check the notes in red.' : '', true);
@@ -437,34 +452,47 @@
     return !problems.length;
   }
 
-  // The same details go to email and WhatsApp
+  // Waitlist: "Shiraman (Brunch)", "Vaalu (Dinner)" or "Either"
+  function preferredSeating() {
+    var value = form.querySelector('input[name="preferred"]:checked').value;
+    return value === 'either' ? config.waitlist.eitherSeating : fullName(value);
+  }
+
+  // What is being sent. The same details go to email and WhatsApp.
+  function requestDetails() {
+    var details = WAITLIST ? { 'Preferred seating': preferredSeating(), Guests: valueOf('party') } : bookingDetails();
+    details.Name = valueOf('name');
+    details.Phone = valueOf('phone');
+    details.Email = valueOf('email');
+    details['Dietary notes'] = valueOf('dietary') || 'None';
+    details.Message = valueOf('message') || 'None';
+    return details;
+  }
+
   function bookingDetails() {
     var count = pickedSeats().length;
     return {
       Date: booking.day.full,
       Seating: fullName(booking.seating) + (isPlaceholder(config[booking.seating + 'Time']) ? '' : ', ' + config[booking.seating + 'Time']),
       Seats: describeSeats(),
-      Guests: String(count),
-      Name: valueOf('name'),
-      Phone: valueOf('phone'),
-      Email: valueOf('email'),
-      'Dietary notes': valueOf('dietary') || 'None',
-      Message: valueOf('message') || 'None'
+      Guests: String(count)
     };
   }
 
   function sendRequest() {
     if (!checkForm()) { return; }
     if (isPlaceholder(config.web3formsKey)) {
-      setStatus('Online requests are not switched on yet. Please use "Send on WhatsApp".', true);
+      setStatus('Online requests are not switched on yet. Please use "' + config.active.whatsappButton + '".', true);
       return;
     }
-    var details = bookingDetails();
-    var count = pickedSeats().length;
+    var details = requestDetails();
+    var count = Number(details.Guests);
     var button = byId('send-request');
     var data = {
       access_key: config.web3formsKey,
-      subject: 'New booking request – ' + details.Date + ' – ' + fullName(booking.seating) + ' – ' + plural(count, 'seat'),
+      subject: WAITLIST
+        ? 'New ' + config.name + ' waitlist – ' + preferredSeating() + ' – ' + plural(count, 'guest')
+        : 'New booking request – ' + details.Date + ' – ' + fullName(booking.seating) + ' – ' + plural(count, 'seat'),
       from_name: config.name,
       botcheck: byId('field-botcheck').checked
     };
@@ -484,24 +512,26 @@
         if (!response.ok || !result.success) { throw new Error(result.message || 'Request failed'); }
       });
     }).then(function () {
-      byId('thanks-summary').textContent = details.Date + ' · ' + fullName(booking.seating) + ' · ' + plural(count, 'seat');
+      byId('thanks-summary').textContent = WAITLIST
+        ? preferredSeating() + ' · ' + plural(count, 'guest')
+        : details.Date + ' · ' + fullName(booking.seating) + ' · ' + plural(count, 'seat');
       form.hidden = true;
       byId('booking-thanks').hidden = false;
       byId('booking-thanks').focus({ preventScroll: true });
-      byId('book').scrollIntoView({ block: 'start' });
+      byId('booking-thanks').scrollIntoView({ block: 'start' });
     }).catch(function (error) {
       console.error('Web3Forms:', error);
-      setStatus('That did not go through. Please try again, or use "Send on WhatsApp".', true);
+      setStatus('That did not go through. Please try again, or use "' + config.active.whatsappButton + '".', true);
     }).then(function () {
       button.disabled = false;
-      button.textContent = 'Send Request';
+      button.textContent = config.active.sendButton;
     });
   }
 
   function sendWhatsApp() {
     if (!checkForm()) { return; }
-    var details = bookingDetails();
-    var text = 'Hello! I would like to book a khatlo.\n\n' + Object.keys(details).map(function (key) { return key + ': ' + details[key]; }).join('\n');
+    var details = requestDetails();
+    var text = display(config.active.whatsappGreeting) + '\n\n' + Object.keys(details).map(function (key) { return key + ': ' + details[key]; }).join('\n');
     window.open('https://wa.me/' + whatsappDigits + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     setStatus('WhatsApp is opening with your details. Press send there to finish.');
   }

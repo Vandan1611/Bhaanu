@@ -29,7 +29,7 @@
 
 <body id="top">
   <a id="skip-link" class="skip-link" href="#main">Skip to content</a>
-  <noscript><p class="notice-bar">Please turn on JavaScript to see dates and book.</p></noscript>
+  <noscript><p class="notice-bar">Please turn on JavaScript to see dates and join the waitlist.</p></noscript>
 
   <!-- ============================================================
        SHARED DRAWINGS (hidden). Reused below with <use href="#...">.
@@ -206,7 +206,7 @@
 
 
   <!-- ============================================================
-       1. HEADER — name, nav, sticky "Book a Khatlo" button
+       1. HEADER — name, nav, sticky "Save Me a Khatlo" button
        ============================================================ -->
   <header id="site-header" class="site-header">
     <a id="brand-link" class="brand" href="#top" data-text="name">Khatlo</a>
@@ -214,11 +214,11 @@
       <ul id="site-nav-list" class="site-nav__list">
         <li><a id="nav-experience" class="site-nav__link" href="#experience">Experience</a></li>
         <li><a id="nav-menu" class="site-nav__link" href="#menu">Menu</a></li>
-        <li><a id="nav-book" class="site-nav__link" href="#book">Book</a></li>
+        <li><a id="nav-book" class="site-nav__link" href="#book" data-text="active.navLabel">Waitlist</a></li>
         <li><a id="nav-story" class="site-nav__link" href="#story">Our Story</a></li>
       </ul>
     </nav>
-    <a id="header-book-button" class="button button--small" href="#book">Book a Khatlo</a>
+    <a id="header-book-button" class="button button--small" href="#book" data-text="active.button">Save Me a Khatlo</a>
   </header>
 
 
@@ -329,7 +329,7 @@
             <h2 class="visually-hidden">Next dates</h2>
             <ul id="hero-dates" class="hero__dates"><!-- filled by script.js --></ul>
             <p id="hero-times" class="hero__times"><span><span data-text="seatings.brunch.name">Shiraman</span> <span data-text="brunchTime">[BRUNCH_TIME]</span></span> · <span><span data-text="seatings.dinner.name">Vaalu</span> <span data-text="dinnerTime">[DINNER_TIME]</span></span></p>
-            <a id="hero-book-button" class="button" href="#book">Book a Khatlo</a>
+            <a id="hero-book-button" class="button" href="#book" data-text="active.button">Save Me a Khatlo</a>
           </div>
 
           <!-- Name of the item that just landed -->
@@ -502,19 +502,21 @@
 
 
     <!-- ============================================================
-         7. BOOK A KHATLO — date, seating, seats, details
+         7. WAITLIST / BOOKING
+         WAITLIST_MODE in config.js decides which one shows. Parts marked
+         data-mode="booking" or data-mode="waitlist" are hidden in the other mode.
          ============================================================ -->
     <section id="book" class="section book" aria-labelledby="book-title">
       <div class="section__inner">
         <div class="section__head fade-in">
           <p class="gu" lang="gu" data-text="gujarati.book"></p>
-          <h2 id="book-title" class="section__title" data-text="booking.heading"></h2>
-          <p id="book-text" class="lead" data-text="booking.text"></p>
-          <p id="book-note" class="book__note" data-text="booking.note"></p>
+          <h2 id="book-title" class="section__title" data-text="active.heading"></h2>
+          <p id="book-text" class="lead" data-text="active.text"></p>
+          <p id="book-note" class="book__note" data-text="active.note"></p>
         </div>
 
         <form id="booking-form" class="booking" novalidate>
-          <div class="booking__choices">
+          <div class="booking__choices" data-mode="booking">
 
             <!-- Step 1: date -->
             <fieldset id="step-date" class="step" aria-describedby="error-date">
@@ -545,23 +547,36 @@
 
           <!-- Step 4: details -->
           <fieldset id="step-details" class="step step--details">
-            <legend class="step__title"><span class="step__number">4</span>Your details</legend>
+            <legend class="step__title"><span class="step__number" data-mode="booking">4</span>Your details</legend>
 
             <div class="field"><label for="field-name">Name</label><input id="field-name" name="name" type="text" autocomplete="name" required aria-describedby="error-name"><p id="error-name" class="error" hidden></p></div>
             <div class="field"><label for="field-phone">Phone</label><input id="field-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="error-phone"><p id="error-phone" class="error" hidden></p></div>
             <div class="field"><label for="field-email">Email</label><input id="field-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="error-email"><p id="error-email" class="error" hidden></p></div>
-            <div class="field"><label for="field-guests">Number of guests</label><input id="field-guests" name="guests" type="text" value="0" readonly aria-describedby="hint-guests"><p id="hint-guests" class="field__hint">Set by the seats you tap above.</p></div>
+
+            <!-- Waitlist only: preferred seating and number of guests -->
+            <div id="preferred-seating" class="field" data-mode="waitlist" role="radiogroup" aria-labelledby="preferred-label">
+              <p id="preferred-label" class="field__label">Preferred seating</p>
+              <div class="preferred-options">
+                <div class="choice"><input id="prefer-brunch" type="radio" name="preferred" value="brunch"><label for="prefer-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gu">શિરામણ</span><span class="seating-en"><span data-text="seatings.brunch.name">Shiraman</span> · <span data-text="seatings.brunch.english">Brunch</span></span></label></div>
+                <div class="choice"><input id="prefer-dinner" type="radio" name="preferred" value="dinner"><label for="prefer-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gu">વાળુ</span><span class="seating-en"><span data-text="seatings.dinner.name">Vaalu</span> · <span data-text="seatings.dinner.english">Dinner</span></span></label></div>
+                <div class="choice"><input id="prefer-either" type="radio" name="preferred" value="either" checked><label for="prefer-either"><strong data-text="waitlist.eitherSeating">Either</strong></label></div>
+              </div>
+            </div>
+            <div class="field" data-mode="waitlist"><label for="field-party">Number of guests</label><select id="field-party" name="party" required aria-describedby="error-party"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><p id="error-party" class="error" hidden></p></div>
+
+            <!-- Booking only: follows the seat map -->
+            <div class="field" data-mode="booking"><label for="field-guests">Number of guests</label><input id="field-guests" name="guests" type="text" value="0" readonly aria-describedby="hint-guests"><p id="hint-guests" class="field__hint">Set by the seats you tap above.</p></div>
             <div class="field"><label for="field-dietary">Dietary notes <span>(optional)</span></label><textarea id="field-dietary" name="dietary" rows="2" placeholder="Allergies, Jain, vegan…"></textarea></div>
             <div class="field"><label for="field-message">Message <span>(optional)</span></label><textarea id="field-message" name="message" rows="3"></textarea></div>
             <!-- hidden trap for spam bots: leave it empty -->
             <input id="field-botcheck" class="visually-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-            <p id="booking-summary" class="booking__summary" aria-live="polite"></p>
-            <p id="deposit-text" class="booking__deposit" data-text="booking.depositText">[DEPOSIT_TEXT]</p>
+            <p id="booking-summary" class="booking__summary" data-mode="booking" aria-live="polite"></p>
+            <p id="deposit-text" class="booking__deposit" data-mode="booking" data-text="booking.depositText">[DEPOSIT_TEXT]</p>
 
             <div class="booking__buttons">
-              <button id="send-request" class="button" type="submit">Send Request</button>
-              <button id="send-whatsapp" class="button button--outline" type="button">Send on WhatsApp</button>
+              <button id="send-request" class="button" type="submit" data-text="active.sendButton">Join the Waitlist</button>
+              <button id="send-whatsapp" class="button button--outline" type="button" data-text="active.whatsappButton">Join on WhatsApp</button>
             </div>
             <p id="booking-status" class="booking__status" role="status"></p>
           </fieldset>
@@ -570,10 +585,10 @@
         <!-- Shown after a request is sent -->
         <div id="booking-thanks" class="thanks" tabindex="-1" hidden>
           <svg class="rangoli" aria-hidden="true"><use href="#rangoli"/></svg>
-          <h3 id="thanks-title" data-text="booking.thankYouTitle"></h3>
+          <h3 id="thanks-title" data-text="active.thankYouTitle"></h3>
           <p id="thanks-summary" class="thanks__summary"></p>
-          <p id="thanks-text" data-text="booking.thankYouText"></p>
-          <button id="book-again" class="button button--outline" type="button">Make another request</button>
+          <p id="thanks-text" data-text="active.thankYouText"></p>
+          <button id="book-again" class="button button--outline" type="button" data-text="active.againButton">Add someone else</button>
         </div>
       </div>
     </section>

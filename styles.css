@@ -489,7 +489,9 @@ button, input, textarea { font: inherit; color: inherit; }
 .moment:nth-child(4) .moment__picture { box-shadow: 0 0 0 3px var(--turquoise); }
 
 /* The chulo */
-.chulo { background: var(--red-deep); color: var(--lime); }
+.chulo { background: var(--red-deep); color: var(--lime); isolation: isolate; }
+/* Bandhani cloth: the drawing repeated, kept faint so the text stays clear */
+.chulo::before { content: ""; position: absolute; z-index: -1; inset: 26px 0; background: url("images/bandhani.webp") center / 11rem auto; opacity: .3; }
 .chulo .gu { color: var(--yellow-soft); }
 .chulo__inner { display: grid; gap: 1.75rem; }
 .chulo__picture { overflow: hidden; border-radius: var(--radius); box-shadow: 0 0 0 5px var(--red-deep), 0 0 0 6.5px var(--yellow); }
@@ -655,6 +657,9 @@ button, input, textarea { font: inherit; color: inherit; }
 
 
 /* ---------------- 11. STORY AND GALLERY ---------------- */
+/* The pair of bulls */
+.bulls { width: min(100% - 2 * var(--gutter), 46rem); height: auto; margin: 0 auto; }
+.bulls ~ .story { padding-top: 3rem; }
 .story__inner { display: grid; gap: 2.5rem; }
 .story__paragraphs { display: grid; gap: 1rem; max-width: 34rem; margin-top: 1.25rem; font-size: 1.125rem; overflow-wrap: anywhere; }
 .story__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
@@ -668,7 +673,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .photo--empty:nth-child(even) { color: var(--pink-deep); box-shadow: inset 0 0 0 6px var(--lime), inset 0 0 0 7px var(--pink); }
 .photo--empty .vine { width: 100%; max-width: none; height: 3rem; }
 
-.gallery { padding-top: 0; }
+.gallery { padding-top: 3.5rem; }
 .gallery__slider {
   display: flex;
   gap: .9rem;
@@ -776,6 +781,8 @@ button, input, textarea { font: inherit; color: inherit; }
   .menu__group--live { grid-column: 1 / -1; }
   .menu__group:nth-child(2) { grid-row: 2 / span 2; }
 
+  /* Vaalu: one large bandhani in the open space under the switch */
+  .menu__night::after { content: ""; position: absolute; top: 24rem; left: calc(max(var(--gutter), 50% - var(--content-width) / 2)); width: 19rem; aspect-ratio: 560 / 542; background: url("images/bandhani.webp") center / contain no-repeat; }
   .menu__inner { display: grid; grid-template-columns: 5fr 7fr; column-gap: 5rem; }
   .menu__panels { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   .menu__note { align-self: end; }

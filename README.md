@@ -32,11 +32,13 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | `styles.css` | Look. Colors, fonts and spacing are at the top, in block 1 |
 | `script.js` | Dates, switch, hero motion, booking |
 | `images/` | Labh Shubh artwork, toran, sawtooth border, and your photos |
-| `docs/artwork/` | The untouched original of the Labh Shubh drawing |
+| `docs/artwork/` | The untouched original drawings |
 
 ### The artwork
 
 The hand-drawn Labh Shubh hanging sets the look. `images/labh-shubh.webp` is a web copy with its small transparent gaps filled with white; the original is in `docs/artwork/`. The toran, sawtooth border, vine divider and accent colors are all taken from it. To swap it, change `artwork` in section 1 of `config.js`.
+
+Two more drawings are used the same way: `images/bulls.webp` (above Our Story, set by `bulls` in `config.js`) and `images/bandhani.webp` (the cloth pattern behind the chulo section and on the Vaalu menu, set in `styles.css`). Originals are in `docs/artwork/`.
 
 ### Rename the seatings
 

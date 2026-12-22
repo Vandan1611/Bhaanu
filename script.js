@@ -122,6 +122,8 @@
   }
 
   function fillArtwork() {
+    byId('bulls-artwork').src = config.bulls.src;
+    byId('bulls-artwork').alt = config.bulls.alt;
     document.querySelectorAll('.js-artwork').forEach(function (image, index) {
       image.src = config.artwork.src;
       image.alt = index === 0 ? config.artwork.alt : '';   // described once, decorative after that

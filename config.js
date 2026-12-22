@@ -36,6 +36,8 @@ window.SITE_CONFIG = {
   welcomeEnglish: "You're always welcome.",
   // The hand-drawn door hanging (first section after the hero, and the footer)
   artwork: { src: "images/labh-shubh.webp", alt: "Hand-drawn Kathiawadi door hanging that reads Labh Shubh" },
+  // The pair of bulls above Our Story
+  bulls: { src: "images/bulls.webp", alt: "Drawing of two decorated bulls facing each other" },
   addressNote: "exact address shared after booking",
 
 

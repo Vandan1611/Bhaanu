@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Story photo 1 placeholder">
+  <rect width="800" height="1000" fill="#EDE8DE"/>
+  <rect x="24" y="24" width="752" height="952" fill="none" stroke="#CFC7B8" stroke-width="2"/>
+  <text x="400" y="480" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#6B675F">STORY PHOTO 1</text>
+  <text x="400" y="540" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="4" fill="#8A857B">PLACEHOLDER · 4:5 PORTRAIT</text>
+</svg>

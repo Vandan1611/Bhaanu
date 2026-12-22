@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600" role="img" aria-label="Footer image placeholder">
+  <rect width="2400" height="1600" fill="#E6E0D4"/>
+  <rect x="40" y="40" width="2320" height="1520" fill="none" stroke="#CFC7B8" stroke-width="3"/>
+  <!-- Labels sit in the corners so they stay visible around the text panel -->
+  <g font-family="Georgia, serif" font-size="56" fill="#6B675F" text-anchor="middle">
+    <text x="1200" y="170">FOOTER IMAGE PLACEHOLDER</text>
+    <text x="1200" y="1480">FOOTER IMAGE PLACEHOLDER</text>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="30" letter-spacing="5" fill="#8A857B" text-anchor="middle">
+    <text x="1200" y="230">LARGE OVERHEAD PHOTO · FULL WIDTH</text>
+    <text x="1200" y="1540">LARGE OVERHEAD PHOTO · FULL WIDTH</text>
+  </g>
+</svg>

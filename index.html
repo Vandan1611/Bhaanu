@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ============================================================
+       PAGE INFO — replace the [bracketed] placeholders
+       ============================================================ -->
+  <title>[Business Name] — [Tagline]</title>
+  <meta name="description" content="[Description — to be added]">
+  <meta name="theme-color" content="#FAF8F4">
+  <link rel="icon" href="data:,"><!-- empty icon: stops a wasted favicon request. Replace with your icon file. -->
+
+  <!-- ============================================================
+       FONTS — serif for headings, sans-serif for body.
+       The page still works offline: styles.css has fallback fonts.
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body id="top">
+
+  <!-- Keyboard users can jump straight to the content -->
+  <a id="skip-link" class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       MOTION LAYER (empty on purpose)
+       A transparent layer covering the whole page.
+       It sits ABOVE section backgrounds and the footer photo,
+       and BELOW all text, cards, photos and buttons.
+       It never blocks clicks (pointer-events: none in styles.css).
+       Later: put the moving PNG objects inside this div.
+       ============================================================ -->
+  <div id="motion-layer" class="motion-layer" aria-hidden="true"></div>
+
+
+  <!-- ============================================================
+       1. HEADER — brand name + sticky navigation
+       ============================================================ -->
+  <header id="site-header" class="site-header">
+    <a id="brand-link" class="brand" href="#top" data-content="brandName">[Business Name]</a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul id="site-nav-list" class="site-nav__list">
+        <li class="site-nav__item"><a id="nav-packages" class="site-nav__link" href="#packages">Packages</a></li>
+        <li class="site-nav__item"><a id="nav-inquire" class="site-nav__link" href="#inquire">Inquire</a></li>
+        <li class="site-nav__item"><a id="nav-story" class="site-nav__link" href="#story">Our Story</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main id="main" class="main">
+
+    <!-- ============================================================
+         1b. HERO — name, tagline, lots of empty space
+         ============================================================ -->
+    <section id="hero" class="section hero" aria-labelledby="hero-title">
+      <div id="hero-content" class="hero__content layer-content">
+        <p id="hero-eyebrow" class="eyebrow" data-content="serviceArea">[Service area]</p>
+        <h1 id="hero-title" class="hero__title" data-content="brandName">[Business Name]</h1>
+        <span class="rule" aria-hidden="true"></span>
+        <p id="hero-tagline" class="hero__tagline" data-content="tagline">[Tagline]</p>
+        <p id="hero-description" class="hero__description" data-content="description">[Description — to be added. One or two calm sentences about what you do.]</p>
+        <a id="hero-packages-link" class="text-link hero__link" href="#packages">View packages</a>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         2. PACKAGES — three cards
+         To edit a card: change the text inside it.
+         To add a card: copy one whole <article> block.
+         ============================================================ -->
+    <section id="packages" class="section packages" aria-labelledby="packages-title">
+      <div id="packages-inner" class="section__inner layer-content">
+
+        <header id="packages-head" class="section__head fade-in">
+          <p class="eyebrow">Packages</p>
+          <h2 id="packages-title" class="section__title">[Packages heading]</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <p id="packages-lead" class="section__lead">[One short line that introduces the three packages.]</p>
+        </header>
+
+        <div id="packages-grid" class="packages__grid">
+
+          <!-- Package 1 -->
+          <article id="package-1" class="package-card fade-in" aria-labelledby="package-1-name">
+            <p class="package-card__number" aria-hidden="true">01</p>
+            <h3 id="package-1-name" class="package-card__name">[Package One]</h3>
+            <p id="package-1-description" class="package-card__description">[Short description of package one.]</p>
+            <ul id="package-1-list" class="package-card__list" aria-label="What's included">
+              <li class="package-card__item">[Included item 1]</li>
+              <li class="package-card__item">[Included item 2]</li>
+              <li class="package-card__item">[Included item 3]</li>
+            </ul>
+            <p id="package-1-price" class="package-card__price">
+              <span class="package-card__price-label">Starting at</span>
+              <span class="package-card__price-value">[$000]</span>
+            </p>
+          </article>
+
+          <!-- Package 2 -->
+          <article id="package-2" class="package-card fade-in" aria-labelledby="package-2-name">
+            <p class="package-card__number" aria-hidden="true">02</p>
+            <h3 id="package-2-name" class="package-card__name">[Package Two]</h3>
+            <p id="package-2-description" class="package-card__description">[Short description of package two.]</p>
+            <ul id="package-2-list" class="package-card__list" aria-label="What's included">
+              <li class="package-card__item">[Included item 1]</li>
+              <li class="package-card__item">[Included item 2]</li>
+              <li class="package-card__item">[Included item 3]</li>
+              <li class="package-card__item">[Included item 4]</li>
+            </ul>
+            <p id="package-2-price" class="package-card__price">
+              <span class="package-card__price-label">Starting at</span>
+              <span class="package-card__price-value">[$000]</span>
+            </p>
+          </article>
+
+          <!-- Package 3 -->
+          <article id="package-3" class="package-card fade-in" aria-labelledby="package-3-name">
+            <p class="package-card__number" aria-hidden="true">03</p>
+            <h3 id="package-3-name" class="package-card__name">[Package Three]</h3>
+            <p id="package-3-description" class="package-card__description">[Short description of package three.]</p>
+            <ul id="package-3-list" class="package-card__list" aria-label="What's included">
+              <li class="package-card__item">[Included item 1]</li>
+              <li class="package-card__item">[Included item 2]</li>
+              <li class="package-card__item">[Included item 3]</li>
+              <li class="package-card__item">[Included item 4]</li>
+              <li class="package-card__item">[Included item 5]</li>
+            </ul>
+            <p id="package-3-price" class="package-card__price">
+              <span class="package-card__price-label">Starting at</span>
+              <span class="package-card__price-value">[$000]</span>
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         3. SUBMIT AN INQUIRY — short text + large button
+         REPLACE the href below with your [inquiry form link].
+         (The same link is used again in the footer.)
+         ============================================================ -->
+    <section id="inquire" class="section inquiry" aria-labelledby="inquiry-title">
+      <div id="inquiry-inner" class="section__inner section__inner--narrow layer-content">
+        <div id="inquiry-content" class="inquiry__content fade-in">
+          <p class="eyebrow">Inquire</p>
+          <h2 id="inquiry-title" class="section__title">Submit an Inquiry</h2>
+          <span class="rule" aria-hidden="true"></span>
+          <p id="inquiry-text" class="section__lead">[Short text: tell us your date and what you have in mind. We reply within X days.]</p>
+          <a id="inquiry-button"
+             class="button button--large js-inquiry-link"
+             href="https://example.com/your-inquiry-form"
+             data-content-href="inquiryUrl"
+             target="_blank"
+             rel="noopener noreferrer">
+            Submit an Inquiry
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         4. OUR STORY — short text + two photo placeholders
+         REPLACE each src with your own photo (portrait, about 4:5).
+         To use one photo only: delete the second <figure>.
+         ============================================================ -->
+    <section id="story" class="section story" aria-labelledby="story-title">
+      <div id="story-inner" class="section__inner story__inner layer-content">
+
+        <div id="story-text" class="story__text fade-in">
+          <p class="eyebrow">Our Story</p>
+          <h2 id="story-title" class="section__title">[Our story heading]</h2>
+          <span class="rule rule--left" aria-hidden="true"></span>
+          <p id="story-paragraph-1" class="story__paragraph">[Short story text, paragraph one. Who you are and how this began.]</p>
+          <p id="story-paragraph-2" class="story__paragraph">[Short story text, paragraph two. What you care about and how you work.]</p>
+        </div>
+
+        <div id="story-photos" class="story__photos fade-in">
+          <figure id="story-photo-1" class="story__photo story__photo--first">
+            <img id="story-image-1" class="story__image"
+                 src="images/placeholder-story-1.svg"
+                 alt="[Describe story photo 1]"
+                 width="800" height="1000" loading="lazy" decoding="async">
+          </figure>
+          <figure id="story-photo-2" class="story__photo story__photo--second">
+            <img id="story-image-2" class="story__image"
+                 src="images/placeholder-story-2.svg"
+                 alt="[Describe story photo 2]"
+                 width="800" height="1000" loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       5. FOOTER — large full-width photo with contact details on top
+       REPLACE the src with your large overhead photo [footer image].
+       The photo sits BELOW the motion layer, so the moving objects
+       can later assemble on top of it. The text panel sits above both.
+       ============================================================ -->
+  <footer id="site-footer" class="site-footer" aria-labelledby="footer-title">
+
+    <!-- Footer photo (background) -->
+    <div id="footer-image-area" class="site-footer__media">
+      <img id="footer-image" class="site-footer__image"
+           src="images/placeholder-footer.svg"
+           alt=""
+           width="2400" height="1600" loading="lazy" decoding="async">
+    </div>
+
+    <!-- Footer text panel (on top of the photo) -->
+    <div id="footer-content" class="site-footer__content layer-content">
+      <div id="footer-panel" class="site-footer__panel fade-in">
+
+        <h2 id="footer-title" class="site-footer__name" data-content="brandName">[Business Name]</h2>
+        <p id="footer-tagline" class="site-footer__tagline" data-content="tagline">[Tagline]</p>
+        <span class="rule" aria-hidden="true"></span>
+
+        <a id="footer-inquiry-button"
+           class="button js-inquiry-link"
+           href="https://example.com/your-inquiry-form"
+           data-content-href="inquiryUrl"
+           target="_blank"
+           rel="noopener noreferrer">
+          Submit an Inquiry
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+
+        <!-- Contact details — replace text AND href on each line -->
+        <ul id="footer-contact" class="contact-list">
+          <li id="contact-instagram" class="contact-list__item">
+            <span class="contact-list__label">Instagram</span>
+            <a id="footer-instagram" class="contact-list__value text-link"
+               href="https://instagram.com/your-handle"
+               data-content="instagramHandle" data-content-href="instagramUrl"
+               target="_blank" rel="noopener noreferrer">[@handle]</a>
+          </li>
+          <li id="contact-phone" class="contact-list__item">
+            <span class="contact-list__label">Phone / WhatsApp</span>
+            <!-- For WhatsApp use: href="https://wa.me/15551234567" (digits only, with country code) -->
+            <a id="footer-phone" class="contact-list__value text-link"
+               href="tel:+10000000000"
+               data-content="phone" data-content-href="phoneUrl">[number]</a>
+          </li>
+          <li id="contact-email" class="contact-list__item">
+            <span class="contact-list__label">Email</span>
+            <a id="footer-email" class="contact-list__value text-link"
+               href="mailto:hello@example.com"
+               data-content="email" data-content-href="emailUrl">[email]</a>
+          </li>
+          <li id="contact-area" class="contact-list__item">
+            <span class="contact-list__label">Service area</span>
+            <span id="footer-area" class="contact-list__value" data-content="serviceArea">[area]</span>
+          </li>
+        </ul>
+
+        <p id="footer-legal" class="site-footer__legal">
+          &copy; <span id="footer-year">2026</span> <span data-content="brandName">[Business Name]</span>
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

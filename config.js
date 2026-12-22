@@ -12,7 +12,7 @@
    CONTENTS
     1. Basics            6. Menus
     2. Contact           7. Our Story
-    3. Dates and times   8. Photos
+    3. Names and dates   8. Photos
     4. Booking           9. FAQ
     5. The Experience   10. Small wording (already filled in)
    ================================================================== */
@@ -33,8 +33,17 @@ window.SITE_CONFIG = {
   email: "[EMAIL]",
 
 
-  /* ---------------- 3. DATES AND TIMES ----------------
-     Dates are automatic: the LAST Saturday and LAST Sunday of each month. */
+  /* ---------------- 3. SEATING NAMES, DATES AND TIMES ----------------
+     The names of the two seatings. Change them here and they change
+     everywhere: switch, menu, booking, email and WhatsApp message.
+     (The words "brunch" and "dinner" to the LEFT of the colons are
+     labels the site uses internally. Leave those as they are.)       */
+  seatings: {
+    brunch: { gu: "શિરામણ", name: "Shiraman", english: "Brunch" },
+    dinner: { gu: "વાળુ",    name: "Vaalu",    english: "Dinner" },
+  },
+
+  /* Dates are automatic: the LAST Saturday and LAST Sunday of each month. */
   brunchTime: "[BRUNCH_TIME]",          // for example "11:00 AM"
   dinnerTime: "[DINNER_TIME]",          // for example "6:30 PM"
   weekendsToShow: 3,                    // how many event weekends to list
@@ -42,6 +51,7 @@ window.SITE_CONFIG = {
   timeZone: "America/New_York",
 
   /* SOLD-OUT SEATINGS. One line each: "YEAR-MONTH-DAY brunch" or "... dinner"
+     (brunch = Shiraman, dinner = Vaalu)
      Example:
        soldOut: [
          "2027-01-30 dinner",
@@ -78,6 +88,7 @@ window.SITE_CONFIG = {
      Add a dish: copy a whole { ... }, line. Remove one: delete its line.  */
   dietaryText: "[DIETARY_TEXT]",
 
+  // Shiraman (brunch)
   brunchMenu: [
     { spot: "bread", name: "Bhakri",          gu: "ભાખરી", line: "Thick, crisp wheat flatbread." },
     { spot: "bowl",  name: "[BRUNCH_ITEM_2]", gu: "",      line: "[BRUNCH_ITEM_2_LINE]" },
@@ -86,6 +97,7 @@ window.SITE_CONFIG = {
     {                name: "[BRUNCH_ITEM_5]", gu: "",      line: "[BRUNCH_ITEM_5_LINE]" },
   ],
 
+  // Vaalu (dinner)
   dinnerMenu: [
     { spot: "bread", name: "Bajri no rotlo",  gu: "બાજરીનો રોટલો", line: "Hand-patted pearl millet flatbread." },
     { spot: "bowl",  name: "Bharthu",         gu: "ભરથું",          line: "Smoky roasted eggplant, mashed and spiced." },
@@ -149,7 +161,7 @@ window.SITE_CONFIG = {
 
 
   /* ---------------- 10. SMALL WORDING (already filled in) ---------------- */
-  startWith: "brunch",                  // which side the switch starts on: "brunch" or "dinner"
+  startWith: "brunch",                  // which side the switch starts on: "brunch" (Shiraman) or "dinner" (Vaalu)
 
   // Small Gujarati words above the section headings
   gujarati: {

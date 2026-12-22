@@ -6,7 +6,7 @@
     1. Helpers
     2. Fill the page from config.js
     3. Schedule (last Saturday and last Sunday of each month)
-    4. Brunch | Dinner switch
+    4. Shiraman | Vaalu switch
     5. Hero: setting the khatlo on scroll
     6. Booking: dates, seating, seat map
     7. Booking: checks and sending
@@ -61,7 +61,7 @@
   function fillMenu(listId, dishes) {
     dishes.forEach(function (dish) {
       byId(listId).append(make('li', {}, [
-        make('h3', {}, [dish.name, dish.gu ? make('span', { lang: 'gu' }, dish.gu) : null]),
+        make('h4', {}, [dish.name, dish.gu ? make('span', { lang: 'gu' }, dish.gu) : null]),
         make('p', {}, dish.line)
       ]));
     });
@@ -180,8 +180,8 @@
   }
 
 
-  /* ---------------- 4. BRUNCH | DINNER SWITCH ----------------
-     Sets data-service on <html>; styles.css does the rest. */
+  /* ---------------- 4. SHIRAMAN | VAALU SWITCH ----------------
+     Sets data-service ("brunch" = Shiraman, "dinner" = Vaalu) on <html>; styles.css does the rest. */
   function setService(service) {
     document.documentElement.setAttribute('data-service', service);
     document.querySelectorAll('.js-service').forEach(function (input) { input.checked = input.value === service; });
@@ -268,7 +268,8 @@
 
   function pickedSeats() { return Array.from(document.querySelectorAll('.seat[aria-pressed="true"]')); }
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
-  function seatingName() { return booking.seating === 'brunch' ? 'Brunch' : 'Dinner'; }
+  // "Shiraman (Brunch)": used in the summary, email and WhatsApp message
+  function fullName(seating) { return config.seatings[seating].name + ' (' + config.seatings[seating].english + ')'; }
 
   function buildDates() {
     weekends.forEach(function (days) {
@@ -291,11 +292,10 @@
       if (input.disabled && input.checked) {
         input.checked = false;
         booking.seating = null;
-        showError('seating', seatingLabel(seating) + ' is sold out on ' + booking.day.short + '. Please pick again.');
+        showError('seating', fullName(seating) + ' is sold out on ' + booking.day.short + '. Please pick again.');
       }
     });
   }
-  function seatingLabel(seating) { return seating === 'brunch' ? 'Brunch' : 'Dinner'; }
 
   function buildSeatMap() {
     for (var number = 1; number <= KHATLAS; number++) {
@@ -333,7 +333,7 @@
     byId('field-guests').value = count;
     byId('seat-map').setAttribute('data-service', booking.seating || '');
     byId('booking-summary').textContent = [
-      booking.day && booking.day.short, booking.seating && seatingName(), count && plural(count, 'seat')
+      booking.day && booking.day.short, booking.seating && fullName(booking.seating), count && plural(count, 'seat')
     ].filter(Boolean).join(' · ');
   }
 
@@ -390,7 +390,7 @@
       if (message) { problems.push(target); }
     }
     check('date', booking.day ? '' : 'Please pick a date.', form.querySelector('input[name="date"]:not(:disabled)'));
-    check('seating', booking.seating ? '' : 'Please pick brunch or dinner.', form.querySelector('input[name="seating"]:not(:disabled)'));
+    check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.name + ' or ' + config.seatings.dinner.name + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
     check('seats', pickedSeats().length ? '' : 'Please tap at least one seat.', form.querySelector('.seat'));
     Object.keys(FIELD_CHECKS).forEach(function (name) { check(name, FIELD_CHECKS[name](valueOf(name)), byId('field-' + name)); });
 
@@ -407,7 +407,7 @@
     var count = pickedSeats().length;
     return {
       Date: booking.day.full,
-      Seating: seatingName() + (isPlaceholder(config[booking.seating + 'Time']) ? '' : ', ' + config[booking.seating + 'Time']),
+      Seating: fullName(booking.seating) + (isPlaceholder(config[booking.seating + 'Time']) ? '' : ', ' + config[booking.seating + 'Time']),
       Seats: describeSeats(),
       Guests: String(count),
       Name: valueOf('name'),
@@ -429,7 +429,7 @@
     var button = byId('send-request');
     var data = {
       access_key: config.web3formsKey,
-      subject: 'New booking request – ' + details.Date + ' – ' + seatingName() + ' – ' + plural(count, 'seat'),
+      subject: 'New booking request – ' + details.Date + ' – ' + fullName(booking.seating) + ' – ' + plural(count, 'seat'),
       from_name: config.name,
       botcheck: byId('field-botcheck').checked
     };
@@ -449,7 +449,7 @@
         if (!response.ok || !result.success) { throw new Error(result.message || 'Request failed'); }
       });
     }).then(function () {
-      byId('thanks-summary').textContent = details.Date + ' · ' + seatingName() + ' · ' + plural(count, 'seat');
+      byId('thanks-summary').textContent = details.Date + ' · ' + fullName(booking.seating) + ' · ' + plural(count, 'seat');
       form.hidden = true;
       byId('booking-thanks').hidden = false;
       byId('booking-thanks').focus({ preventScroll: true });

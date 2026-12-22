@@ -30,6 +30,10 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | `script.js` | Dates, switch, hero motion, booking |
 | `images/` | Toran, block-print border, and your photos |
 
+### Rename the seatings
+
+The two seatings are Shiraman (brunch) and Vaalu (dinner). Their Gujarati and English names are in `seatings` in `config.js`; a change there reaches the switch, menu, booking, email and WhatsApp message. The site still calls them `brunch` and `dinner` internally, so use those two words in `soldOut` and leave names such as `brunchTime` alone.
+
 ### Mark a seating as sold out
 
 ```js

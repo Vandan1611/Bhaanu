@@ -1,3 +1,7 @@
 .DS_Store
 Thumbs.db
 *.log
+
+# Local art try-out: borrowed reference images, never publish
+art-preview/
+preview.html

@@ -89,20 +89,20 @@ window.SITE_CONFIG = {
      "images/rotlo-top.jpg", tapping the dish shows it.                 */
   MENU: {
     dinner: [
-      { gujarati: "બાજરીનો રોટલો", english: "Bajri rotlo", image: "" },
-      { gujarati: "શાક", english: "Seasonal shaak", image: "" },
-      { gujarati: "કઢી", english: "Kadhi", image: "" },
-      { gujarati: "ગોળ–ઘી", english: "Gor & ghee", image: "" },
+      { gujarati: "બાજરી રોટલા", english: "Bajri rotla", image: "" },
+      { gujarati: "ભડથું & શાક", english: "Bharthu & seasonal shaak", image: "" },
+      { gujarati: "ખીચડી કઢી", english: "Khichdi & kadhi", image: "" },
       { gujarati: "છાશ", english: "Chhaas", image: "" },
+      { gujarati: "ડુંગળી મરચાં", english: "Onion & chilli", image: "" },
       { gujarati: "પાપડ", english: "Papad", image: "" },
-      { gujarati: "ડુંગળી–મરચાં", english: "Onion & chilli", image: "" },
+      { gujarati: "ફરસાણ", english: "Farsan", image: "" },
+      { gujarati: "મીઠાઈ", english: "Mithai", image: "" },
     ],
     brunch: [
-      { gujarati: "ભાખરી", english: "Bhakri", image: "" },
       { gujarati: "ચા", english: "Cha", image: "" },
+      { gujarati: "ભાખરી", english: "Bhakri", image: "" },
       { gujarati: "અથાણું", english: "Athanu", image: "" },
-      { gujarati: "દહીં", english: "Dahi", image: "" },
-      { gujarati: "સવારનો નાસ્તો", english: "A morning snack", image: "" },
+      { gujarati: "લોચો", english: "Locho", image: "" },
     ],
   },
   menu: {

@@ -4,7 +4,7 @@ The website for Bhaanu, a Kathiawadi supper club. One page, mobile-first. Plain 
 
 | Phone | Desktop |
 |---|---|
-| <img src="docs/screenshots/mobile.png" alt="Hero on a phone" width="200"> | <img src="docs/screenshots/desktop.png" alt="Hero on a desktop" width="560"> |
+| <img src="docs/screenshots/phone-1-hero.png" alt="Hero on a phone" width="200"> | <img src="docs/screenshots/desktop.png" alt="Hero on a desktop" width="560"> |
 
 ## See it
 
@@ -34,24 +34,17 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | `images/` | Your paintings, their placeholders, and the gola machine |
 | `docs/artwork/` | The untouched original drawings |
 
-### The paintings
+### Drawings
 
-Save your two paintings with exactly these names. The window shows a soft placeholder until then; Brunch and Dinner show just the animated sky.
+All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the divider, step icon and footer) and reused. `images/favicon.svg` is the browser tab icon.
 
-| File | Shows in | Size |
-|---|---|---|
-| `images/sunrise.jpg` | The window in the hero, and Brunch | Landscape, about 2000 px wide, under 500 KB |
-| `images/sunset.jpg` | Dinner, under the string lights | Same |
+Own paintings are optional: add `images/sunrise.jpg` or `images/sunset.jpg` (landscape, about 1600 px wide, under 500 KB) and it shows at the top of the Shiraman or Vaalu card.
 
-The window is tall and narrow, so it shows only a slice of the sunrise. Choose which slice with `windowFocus` in section 4 of `config.js`; `focus` does the same for the wide pictures.
-
-`images/gola-machine.svg` is the Dessert drawing. To use another one, replace that file, or change its name in `index.html`.
-
-`labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to the earlier design. The page no longer uses them.
+`labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs. The page no longer uses them.
 
 ### Memories
 
-Photos on a string, set in section 6 of `config.js`. Square, about 800 × 800 px, under 200 KB. Ask guests before you publish photos of them.
+The section is hidden until `MEMORIES` in section 6 of `config.js` has at least one real photo. Square, about 800 × 800 px, under 200 KB. Ask guests before you publish photos of them.
 
 ### Colors
 
@@ -59,23 +52,23 @@ White, off-white, beige, olive and sagwood brown are at the top of `styles.css`,
 
 ### Rename the seatings
 
-Each seating in `config.js` is a pair: `gujarati` and `english`. The site shows "વાળુ · Dinner"; email and WhatsApp use "Dinner (વાળુ)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
+Each seating in `config.js` has a `gujarati`, `english` and spoken `name`. Cards show "વાળુ · Dinner"; buttons, form, email and WhatsApp use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
 
 ### Waitlist or booking
 
 `WAITLIST_MODE` in `config.js` (section 7) decides what visitors see:
 
-- `true`: "Save Me a Khatlo" buttons and a waitlist form. No date picker, no seat map.
+- `true`: "Save Me a Khatlo" buttons and a waitlist form. No seat map.
 - `false`: "Book a Khatlo" buttons and the full booking flow with dates, seatings and seat map.
 
-Each mode has its own wording in the same section. `soldOut` and `depositText` only matter in booking mode.
+Each mode has its own wording in the same section.
 
 ### Mark a seating as sold out
 
 ```js
 soldOut: [
-  "2027-01-30 dinner",
-  "2027-01-31 brunch",
+  "2027-01-23 dinner",
+  "2027-01-24 brunch",
 ],
 ```
 
@@ -83,7 +76,9 @@ If both seatings of a day are listed, the whole day shows as sold out.
 
 ### Dates
 
-Dates are worked out automatically: the last Saturday and last Sunday of each month, in New Jersey time. When a month ends on a Saturday, its last Sunday is six days *earlier* (July 2027: Sun Jul 25 and Sat Jul 31), so those two are not one weekend.
+`UPCOMING_DATES` in section 3 of `config.js` has one line per weekend. `date` is the Saturday; the Sunday is added by itself. The cards show the next two weekends, the form lists all of them, and past dates disappear on their own. Add new lines before the list runs out.
+
+`vaaluStart` is the dinner start time for that weekend. While it is still a `[placeholder]`, visitors only see "Begins at sunset".
 
 `closeBookingDaysBefore: 1` stops same-day requests. Set it to `0` to allow them.
 
@@ -95,17 +90,17 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The background of the whole page is one day: first light in the hero, sunrise at Brunch, sunset at Dinner, then moon and stars from Dessert to the footer. Scrolling moves the sun. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
+The background is one day: sunrise behind Shiraman, sunset behind Vaalu, then night with moon and stars at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
 
 ## Good to know
 
-- **The window opens once per browser session.** To watch it again, open the page in a new tab. Timing is in block 5 of `styles.css` (`.window-play` rules).
-- **Reduced motion.** Visitors with that setting see the window already open and a still sun; only the sky color changes.
+- **Moving parts.** Steam, string lights, clouds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 7 of `styles.css`.
+- **Reduced motion.** Visitors with that setting see everything still, with the dish gola finished; only the sky color changes.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 
 ## Before launch
 
-- [ ] Both paintings and the memory photos added
+- [ ] Weekends in `UPCOMING_DATES` checked, dinner start times filled in
 - [ ] No `[` placeholders or `[EDIT]` marks left in `config.js`
 - [ ] Real WhatsApp number (the current one is for testing)
 - [ ] Web3Forms key added, and one test request received

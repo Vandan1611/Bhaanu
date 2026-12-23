@@ -5,7 +5,7 @@
    CONTENTS
     1. Helpers
     2. Fill the page from config.js
-    3. Schedule (last Saturday and last Sunday of each month)
+    3. Upcoming dates and seating cards
     4. Header and the sky
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
@@ -83,34 +83,31 @@
     document.title = config.name + ' — ' + display(config.tagline);
   }
 
+  function drawing(id) {
+    var holder = document.createElement('div');
+    holder.innerHTML = '<svg class="art step__icon" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>';
+    return holder.firstChild;
+  }
+
   function fillSteps() {
     config.experience.steps.forEach(function (step) {
-      byId('experience-steps').append(make('li', {}, [make('h3', {}, step.title), make('p', {}, step.text)]));
+      byId('experience-steps').append(make('li', {}, [
+        drawing(step.icon === 'khatlo' ? 'khatlo-small' : 'icon-' + step.icon),
+        make('div', {}, [make('h3', {}, step.title), make('p', {}, step.text)])
+      ]));
     });
   }
 
+  // Only real photos count. None yet = the section and its menu link stay hidden
   function fillMemories() {
-    var photos = config.memories.photos;
+    var photos = config.MEMORIES.filter(function (memory) { return !isPlaceholder(memory.photo); });
     byId('memories').hidden = byId('nav-memories').hidden = !photos.length;
     photos.forEach(function (memory) {
       byId('memories-list').append(make('li', { class: 'memory' }, [make('figure', {}, [
-        isPlaceholder(memory.photo)
-          ? make('div', { class: 'memory__empty' }, memory.photo || 'Photo')
-          : make('img', { src: memory.photo, alt: isPlaceholder(memory.alt) ? '' : memory.alt, width: 800, height: 800, loading: 'lazy', decoding: 'async' }),
-        memory.caption ? make('figcaption', {}, memory.caption) : null
+        make('img', { src: memory.photo, alt: isPlaceholder(memory.alt) ? '' : memory.alt, width: 800, height: 800, loading: 'lazy', decoding: 'async' }),
+        isPlaceholder(memory.caption) ? null : make('figcaption', {}, memory.caption)
       ])]));
     });
-  }
-
-  // Descriptions and crops. The picture files themselves are named in index.html
-  function fillPaintings() {
-    var sunrise = config.paintings.sunrise;
-    var sunset = config.paintings.sunset;
-    byId('hero-painting').style.objectPosition = sunrise.windowFocus;
-    byId('brunch-painting').style.objectPosition = sunrise.focus;
-    byId('brunch-painting').alt = sunrise.alt;
-    byId('dinner-painting').style.objectPosition = sunset.focus;
-    byId('dinner-painting').alt = sunset.alt;
   }
 
   var whatsappDigits = String(config.whatsappNumber).replace(/\D/g, '');
@@ -128,7 +125,7 @@
   }
 
 
-  /* ---------------- 3. SCHEDULE ----------------
+  /* ---------------- 3. UPCOMING DATES AND SEATING CARDS ----------------
      Dates are handled as plain calendar days ("2027-01-30") so a visitor
      in another time zone still sees the right day. */
   var DAY = 86400000;
@@ -143,39 +140,79 @@
     return Date.UTC(parts.year, parts.month - 1, parts.day);
   }
 
-  // Last given weekday (0 = Sunday, 6 = Saturday) of a month (0 = January)
-  function lastWeekday(year, month, weekday) {
-    var lastDay = Date.UTC(year, month + 1, 0);
-    return lastDay - ((new Date(lastDay).getUTCDay() - weekday + 7) % 7) * DAY;
-  }
-
-  function describeDay(time) {
+  function describeDay(time, weekend) {
     var date = new Date(time);
     var short = WEEKDAYS[date.getUTCDay()] + ' ' + MONTHS[date.getUTCMonth()] + ' ' + date.getUTCDate();
-    return { id: date.toISOString().slice(0, 10), short: short, full: short + ', ' + date.getUTCFullYear() };
+    return {
+      id: date.toISOString().slice(0, 10), short: short, full: short + ', ' + date.getUTCFullYear(),
+      times: { brunch: known(weekend.shiramanTime), dinner: known(weekend.vaaluStart) }
+    };
   }
+  function known(value) { return isPlaceholder(value) ? '' : value; }
 
-  // The next weekends as lists of days: [[Sat, Sun], [Sat, Sun], ...]
-  // Months that end on a Saturday have their last Sunday six days EARLIER; days are kept in date order.
+  // Weekends still open, as lists of days: [[Sat, Sun], [Sat, Sun], ...]
   function upcomingWeekends() {
     var firstOpen = today() + config.closeBookingDaysBefore * DAY;
-    var start = new Date(today());
-    var weekends = [];
-    for (var i = 0; weekends.length < config.weekendsToShow && i < 60; i++) {
-      var year = start.getUTCFullYear();
-      var month = start.getUTCMonth() + i;
-      var days = [lastWeekday(year, month, 6), lastWeekday(year, month, 0)]
-        .filter(function (time) { return time >= firstOpen; })
-        .sort(function (a, b) { return a - b; });
-      if (days.length) { weekends.push(days.map(describeDay)); }
-    }
-    return weekends;
+    return config.UPCOMING_DATES
+      .filter(function (weekend) { return !isPlaceholder(weekend.date) && !isNaN(Date.parse(weekend.date)); })
+      .sort(function (a, b) { return Date.parse(a.date) - Date.parse(b.date); })
+      .map(function (weekend) {
+        var saturday = Date.parse(weekend.date);
+        return [saturday, saturday + DAY]
+          .filter(function (time) { return time >= firstOpen; })
+          .map(function (time) { return describeDay(time, weekend); });
+      })
+      .filter(function (days) { return days.length; });
   }
 
   var soldOut = config.soldOut.map(function (entry) { return entry.trim().toLowerCase().replace(/\s+/g, ' '); });
   function isSoldOut(dayId, seating) { return soldOut.indexOf(dayId + ' ' + seating) !== -1; }
 
-  var weekends = WAITLIST ? [] : upcomingWeekends();   // the waitlist shows no dates
+  var weekends = upcomingWeekends();
+
+  function fillCard(key) {
+    var seating = config.seatings[key];
+    var shown = weekends.slice(0, config.weekendsOnCards);
+    var times = shown.length ? shown[0][0].times : {};
+    byId(key + '-time').textContent = seating.time || times.brunch || '';
+    byId(key + '-button').textContent = config.cards.button + ' ' + seating.name;
+    if (byId(key + '-painting')) { byId(key + '-painting').alt = seating.pictureAlt; }
+
+    if (!shown.length) { byId(key + '-dates').append(make('p', {}, config.cards.noDates)); }
+    var picked = false;
+    shown.forEach(function (days) {
+      byId(key + '-dates').append(make('div', { class: 'date-row' }, days.map(function (day) {
+        var input = make('input', { type: 'radio', name: key + '-date', id: key + '-' + day.id, value: day.id });
+        input.disabled = isSoldOut(day.id, key);
+        if (!input.disabled && !picked) { input.checked = picked = true; }   // the next open date
+        return make('div', { class: 'choice' }, [input, make('label', { for: input.id }, [
+          make('strong', {}, day.short),
+          key === 'dinner' && day.times.dinner ? make('small', {}, day.times.dinner) : null,
+          make('em', { class: 'choice__sold' }, 'Sold out')
+        ])]);
+      })));
+    });
+  }
+
+  // "Save a Khatlo for Vaalu": fills in the seating and date, then the link scrolls to the form
+  function initCards() {
+    fillCard('brunch');
+    fillCard('dinner');
+    document.querySelectorAll('.js-save').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var key = button.dataset.seating;
+        var picked = document.querySelector('input[name="' + key + '-date"]:checked');
+        if (!byId('booking-thanks').hidden) { startAgain(); }
+        if (WAITLIST) {
+          byId('prefer-' + key).checked = true;
+          byId('field-date').value = picked ? picked.value : 'flexible';
+        } else {
+          if (picked) { byId('date-' + picked.value).click(); }
+          if (!byId('seating-' + key).disabled) { byId('seating-' + key).click(); }
+        }
+      });
+    });
+  }
 
 
   /* ---------------- 4. HEADER AND THE SKY ----------------
@@ -185,7 +222,7 @@
   function initScroll() {
     var style = byId('sky').style;
     var root = document.documentElement;
-    var time = root.classList.contains('window-closed') ? -0.1 : null;   // null = jump straight there
+    var time = window.scrollY < 10 ? -0.1 : null;   // the sun rises on arrival. null = jump straight there
     var running = false;
 
     function limit(value) { return Math.min(1, Math.max(0, value)); }
@@ -195,7 +232,7 @@
     function target() {
       var y = window.scrollY;
       function centered(id) { var box = byId(id).getBoundingClientRect(); return box.top + y + box.height / 2 - window.innerHeight / 2; }
-// Dawn in the hero, sunrise at Brunch, sunset at Dinner, night from Dessert on
+      // Dawn in the hero, sunrise at Brunch, sunset at Dinner, night from Dessert on
       var stops = [[0, 0.02], [centered('brunch') - window.innerHeight * 0.35, 0.05], [centered('brunch') + window.innerHeight * 0.15, 0.11],
         [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [centered('dessert') - window.innerHeight * 0.3, 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
       for (var i = 1; i < stops.length; i++) {
@@ -213,18 +250,17 @@
       style.setProperty('--day', (smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time))).toFixed(3));
       var night = smooth(1.02, 1.17, time);
       style.setProperty('--night', night.toFixed(3));
-      style.setProperty('--moon', smooth(1.08, 1.3, time).toFixed(3));
       root.classList.toggle('is-night', night > 0.45);   // light text
+      style.setProperty('--moon', smooth(1.08, 1.3, time).toFixed(3));
       style.setProperty('--evening', smooth(0.5, 0.84, time).toFixed(3));
     }
 
     function step() {
       var goal = target();
       if (time === null || reduceMotion.matches) { time = goal; }
-      // Shutters still closed: wait. Otherwise move a little closer each frame
-      else if (!root.classList.contains('window-closed')) { time += (goal - time) * (window.scrollY < 10 ? 0.018 : 0.07); }
+      else { time += (goal - time) * (window.scrollY < 10 ? 0.018 : 0.07); }
       paint();
-      running = root.classList.contains('window-closed') || Math.abs(goal - time) > 0.0005;
+      running = Math.abs(goal - time) > 0.0005;
       if (running) { requestAnimationFrame(step); }
     }
 
@@ -239,6 +275,28 @@
   }
 
 
+  /* The dish gola is made once when Dessert scrolls into view; the button makes another.
+     .is-making runs the CSS animation, .is-waiting holds it on the first frame. */
+  function initGola() {
+    var gola = document.querySelector('.gola');
+    var timer;
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) { return; }   // finished dish only
+    function make() {
+      gola.classList.remove('is-making', 'is-waiting');
+      gola.getBoundingClientRect();   // lets the animation start over
+      gola.classList.add('is-making');
+      clearTimeout(timer);
+      timer = setTimeout(function () { gola.classList.remove('is-making'); }, 7000);
+    }
+    gola.classList.add('is-making', 'is-waiting');
+    var observer = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { observer.disconnect(); make(); }
+    }, { threshold: 0.6 });
+    observer.observe(gola);
+    byId('gola-again').addEventListener('click', make);
+  }
+
+
   /* ---------------- 5. BOOKING: DATES, SEATING, SEAT MAP ---------------- */
   var KHATLAS = 4;
   var SIDES = ['left', 'right'];
@@ -247,8 +305,8 @@
 
   function pickedSeats() { return Array.from(document.querySelectorAll('.seat[aria-pressed="true"]')); }
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
-  // "Brunch (શિરામણ)": used in the summary, email and WhatsApp message
-  function fullName(seating) { return config.seatings[seating].english + ' (' + config.seatings[seating].gujarati + ')'; }
+  // "Shiraman (Brunch)": used in the summary, email and WhatsApp message
+  function fullName(seating) { return config.seatings[seating].name + ' (' + config.seatings[seating].english + ')'; }
 
   function buildDates() {
     weekends.forEach(function (days) {
@@ -329,6 +387,7 @@
     byId('send-whatsapp').addEventListener('click', sendWhatsApp);
     byId('book-again').addEventListener('click', startAgain);
     form.reset();
+    if (WAITLIST) { initWaitlistFields(); }
     refreshBooking();
   }
 
@@ -347,7 +406,22 @@
   };
 
   if (WAITLIST) {
-    FIELD_CHECKS.party = function (value) { return value ? '' : 'Please choose the number of guests.'; };
+    FIELD_CHECKS.adults = function (value) { return value ? '' : 'Please choose the number of adults.'; };
+    FIELD_CHECKS.ages = function (value) { return value || !kidsCount() ? '' : "Please add the kids' ages."; };
+  }
+
+  function kidsCount() { return Number(byId('field-kids').value); }
+
+  // Waitlist form: list of dates, and the ages field only when kids are coming
+  function showAges() { byId('ages-field').hidden = !kidsCount(); showError('ages', ''); }
+  function initWaitlistFields() {
+    var select = byId('field-date');
+    select.append(make('option', { value: 'flexible' }, config.waitlist.flexibleDate));
+    weekends.forEach(function (days) {
+      days.forEach(function (day) { select.append(make('option', { value: day.id }, day.full)); });
+    });
+    byId('field-kids').addEventListener('change', showAges);
+    showAges();
   }
 
   function valueOf(name) { return byId('field-' + name).value.trim(); }
@@ -374,7 +448,7 @@
     }
     if (!WAITLIST) {
       check('date', booking.day ? '' : 'Please pick a date.', form.querySelector('input[name="date"]:not(:disabled)'));
-      check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.english + ' or ' + config.seatings.dinner.english + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
+      check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.name + ' or ' + config.seatings.dinner.name + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
       check('seats', pickedSeats().length ? '' : 'Please tap at least one seat.', form.querySelector('.seat'));
     }
     Object.keys(FIELD_CHECKS).forEach(function (name) { check(name, FIELD_CHECKS[name](valueOf(name)), byId('field-' + name)); });
@@ -387,7 +461,7 @@
     return !problems.length;
   }
 
-  // Waitlist: "Brunch (શિરામણ)", "Dinner (વાળુ)" or "Either"
+  // Waitlist: "Shiraman (Brunch)", "Vaalu (Dinner)" or "Either"
   function preferredSeating() {
     var value = form.querySelector('input[name="preferred"]:checked').value;
     return value === 'either' ? config.waitlist.eitherSeating : fullName(value);
@@ -395,20 +469,40 @@
 
   // What is being sent. The same details go to email and WhatsApp.
   function requestDetails() {
-    var details = WAITLIST ? { 'Preferred seating': preferredSeating(), Guests: valueOf('party') } : bookingDetails();
+    var details = WAITLIST ? waitlistDetails() : bookingDetails();
     details.Name = valueOf('name');
     details.Phone = valueOf('phone');
     details.Email = valueOf('email');
-    details['Dietary notes'] = valueOf('dietary') || 'None';
+    details['Dietary notes or allergies'] = valueOf('dietary') || 'None';
     details.Message = valueOf('message') || 'None';
     return details;
+  }
+
+  function preferredDate() { return byId('field-date').selectedOptions[0].textContent; }
+
+  function waitlistDetails() {
+    var kids = kidsCount();
+    return {
+      Seating: preferredSeating(),
+      'Preferred date': preferredDate(),
+      Adults: valueOf('adults'),
+      Kids: kids ? kids + ' (ages: ' + valueOf('ages') + ')' : 'None',
+      'Cradle / baby gear': byId('field-cradle').checked ? 'Yes, please' : 'No',
+      "Kids' activity": byId('field-activity').checked ? 'Yes, please' : 'No'
+    };
+  }
+
+  // "2 adults, 1 kid"
+  function partySize() {
+    var kids = kidsCount();
+    return plural(Number(valueOf('adults')), 'adult') + (kids ? ', ' + plural(kids, 'kid') : '');
   }
 
   function bookingDetails() {
     var count = pickedSeats().length;
     return {
       Date: booking.day.full,
-      Seating: fullName(booking.seating) + (isPlaceholder(config[booking.seating + 'Time']) ? '' : ', ' + config[booking.seating + 'Time']),
+      Seating: fullName(booking.seating) + (booking.day.times[booking.seating] ? ', ' + booking.day.times[booking.seating] : ''),
       Seats: describeSeats(),
       Guests: String(count)
     };
@@ -426,7 +520,7 @@
     var data = {
       access_key: config.web3formsKey,
       subject: WAITLIST
-        ? 'New ' + config.name + ' waitlist – ' + preferredSeating() + ' – ' + plural(count, 'guest')
+        ? 'New ' + config.name + ' waitlist – ' + preferredSeating() + ' – ' + preferredDate() + ' – ' + partySize()
         : 'New booking request – ' + details.Date + ' – ' + fullName(booking.seating) + ' – ' + plural(count, 'seat'),
       from_name: config.name,
       botcheck: byId('field-botcheck').checked
@@ -448,7 +542,7 @@
       });
     }).then(function () {
       byId('thanks-summary').textContent = WAITLIST
-        ? preferredSeating() + ' · ' + plural(count, 'guest')
+        ? preferredSeating() + ' · ' + preferredDate() + ' · ' + partySize()
         : details.Date + ' · ' + fullName(booking.seating) + ' · ' + plural(count, 'seat');
       form.hidden = true;
       byId('booking-thanks').hidden = false;
@@ -473,6 +567,7 @@
 
   function startAgain() {
     form.reset();
+    if (WAITLIST) { showAges(); }
     booking.day = booking.seating = null;
     pickedSeats().forEach(function (seat) { seat.setAttribute('aria-pressed', 'false'); });
     refreshSeatings();
@@ -503,10 +598,11 @@
   fillText();
   fillSteps();
   fillMemories();
-  fillPaintings();
   fillContact();
   initScroll();
   initBooking();
+  initCards();
+  initGola();
   initFadeIn();
   byId('footer-year').textContent = new Date().getFullYear();
 })();

@@ -19,9 +19,9 @@
    CONTENTS
     1. Brand
     2. Contact
-    3. Seatings, dates, times
-    4. Paintings
-    5. Experience, brunch, dinner, dessert
+    3. Upcoming dates and times
+    4. Seating cards (Shiraman and Vaalu)
+    5. Experience, little guests, dessert
     6. Memories
     7. Waitlist and booking
    ================================================================== */
@@ -35,7 +35,7 @@ window.SITE_CONFIG = {
   host: "Ba",
   town: "[TOWN], NJ",
   welcome: "ભલે પધાર્યા",               // Gujarati greeting in the footer
-  addressNote: "exact address shared after booking",
+  addressNote: "exact address after booking",
 
 
   /* ---------------- 2. CONTACT ---------------- */
@@ -44,87 +44,99 @@ window.SITE_CONFIG = {
   email: "[EMAIL]",
 
 
-  /* ---------------- 3. SEATINGS, DATES AND TIMES ----------------
-     The names of the two seatings. Change them here and they change
-     everywhere: page, form, email and WhatsApp message.
-     (The words "brunch" and "dinner" to the LEFT of the colons are
-     labels the site uses internally. Leave those as they are.)       */
-  seatings: {
-    brunch: { gujarati: "શિરામણ", english: "Brunch" },
-    dinner: { gujarati: "વાળુ", english: "Dinner" },
-  },
-  brunchTime: "[BRUNCH_TIME]",          // for example "11:00 AM"
-  dinnerTime: "[DINNER_TIME]",          // for example "6:30 PM"
-
-  /* Dates are automatic: the LAST Saturday and LAST Sunday of each month. */
-  weekendsToShow: 3,                    // how many event weekends to list
+  /* ---------------- 3. UPCOMING DATES AND TIMES ----------------
+     One line per weekend, every other weekend. date = the SATURDAY, as
+     "YEAR-MONTH-DAY"; the Sunday after it is added by itself. Both days
+     have both seatings. Past dates disappear on their own.
+     vaaluStart = start time that weekend, for example "4:45 PM". Until it
+     is filled in, visitors only see "Begins at sunset".                */
+  UPCOMING_DATES: [ // [EDIT] check the weekends. The first one is a guess
+    { date: "2027-01-09", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 4:45 PM]" },
+    { date: "2027-01-23", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 5:05 PM]" },
+    { date: "2027-02-06", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 5:20 PM]" },
+    { date: "2027-02-20", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 5:35 PM]" },
+    { date: "2027-03-06", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 5:50 PM]" },
+    { date: "2027-03-20", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 7:05 PM]" },   // times in brackets are about sunset in NJ
+  ],
+  weekendsOnCards: 2,                   // how many weekends each card shows
   closeBookingDaysBefore: 1,            // 1 = no same-day requests. 0 = allow same-day
   timeZone: "America/New_York",
 
   /* SOLD-OUT SEATINGS. One line each: "YEAR-MONTH-DAY brunch" or "... dinner"
-     Example:
-       soldOut: [
-         "2027-01-30 dinner",
-         "2027-01-31 brunch",
-       ],                                                               */
+     Example:   "2027-01-23 dinner",                                    */
   soldOut: [
   ],
 
 
-  /* ---------------- 4. PAINTINGS ----------------
-     Add your files as images/sunrise.jpg and images/sunset.jpg. They then
-     show in Brunch and Dinner, and the sunrise in the window. Landscape works best, about
-     2000 px wide, under 500 KB.
-     alt   = a few words describing the painting.
-     focus = which part stays visible when a painting is cropped: across,
-             then down. "50% 50%" is the middle, "0% 50%" the left side.
-     The window is tall and narrow, so it has its own focus.            */
-  paintings: {
-    sunrise: { alt: "Painting of a sunrise", focus: "50% 50%", windowFocus: "50% 50%" },
-    sunset: { alt: "Painting of a sunset", focus: "50% 50%" },
+  /* ---------------- 4. SEATING CARDS ----------------
+     "brunch" and "dinner" to the LEFT of the colons are labels the site
+     uses internally. Leave those as they are.
+     Own paintings: add images/sunrise.jpg or images/sunset.jpg and it shows
+     at the top of its card. pictureAlt describes it.                    */
+  seatings: {
+    brunch: {
+      name: "Shiraman", gujarati: "શિરામણ", english: "Brunch",
+      line: "Cha and hot bhakri, with a few morning snacks.",
+      ba: "{host} makes hot bhakri beside you.",
+      pictureAlt: "Painting of a sunrise",
+    },
+    dinner: {
+      name: "Vaalu", gujarati: "વાળુ", english: "Dinner",
+      line: "Bajri no rotlo and shaak, with condiments, snacks and something sweet.",
+      ba: "Bajri no rotlo, straight off {host}'s chulo.",
+      time: "Begins at sunset",
+      pictureAlt: "Painting of a sunset",
+    },
+  },
+  // On both cards
+  cards: {
+    food: "All vegetarian. Authentic Kathiawadi.",
+    seats: "8 seats. No rush, stay as long as the conversation goes.",
+    datesTitle: "Next dates",
+    noDates: "New dates coming soon.",
+    button: "Save a Khatlo for",        // followed by Shiraman or Vaalu
+    pricing: "Pricing shared when we reach out.",
   },
 
 
-  /* ---------------- 5. EXPERIENCE, BRUNCH, DINNER, DESSERT ---------------- */
+  /* ---------------- 5. EXPERIENCE, LITTLE GUESTS, DESSERT ---------------- */
   experience: {
     heading: "One Day at Our Home",     // [EDIT]
     text: "A meal the way it's shared in Kathiawad: on woven cots, with flatbread made fresh in front of you.", // [EDIT]
-    // Short steps, in order. Add or remove a line and the page adjusts.
+    // icon: "porch", "khatlo" or "stove"
     steps: [
-      { title: "Front Porch", text: "A warm welcome, with a glass of spiced buttermilk or hot tea." }, // [EDIT]
-      { title: "Woven Cots", text: "Four cots, two guests each, facing each other across a wooden board." }, // [EDIT]
-      { title: "Live Kitchen", text: "{host} makes flatbread by hand beside you and serves it hot." }, // [EDIT]
-      { title: "Stay a While", text: "Sweet fennel seeds, another cup of tea and good conversation." }, // [EDIT]
+      { icon: "porch", title: "Front Porch", text: "A warm welcome, with a glass of spiced buttermilk or hot tea." }, // [EDIT]
+      { icon: "khatlo", title: "Woven Cots", text: "Four cots, two guests each, facing each other across a wooden board." }, // [EDIT]
+      { icon: "stove", title: "Live Kitchen", text: "{host} makes flatbread by hand beside you and serves it hot." }, // [EDIT]
     ],
   },
 
-  brunchLine: "Cha and hot bhakri, with a few morning snacks.",
-  dinnerLine: "Bajri no rotlo and shaak, with condiments, snacks and something sweet.",
+  littleGuests: {
+    heading: "Little Guests",
+    text: "Kids of all ages are welcome. A cradle, baby gear and toys are here if you need them, and kids' activities are available if you ask a day ahead.",
+  },
+
   dessert: {
     heading: "Dessert",
     line: "Dish Gola, shaved fresh on our classic green gola machine.",
+    again: "Make another",              // small replay button
   },
 
 
   /* ---------------- 6. MEMORIES ----------------
-     Photos on a string, between Dessert and the waitlist. Square photos,
-     about 800 x 800 px, for example photo: "images/diwali-dinner.jpg".
-     caption = one short line. alt = a few words describing the photo.
-     Add or remove a line; 4 or 8 look best. No memories left = no section. */
+     Hidden until there is at least one real photo here. Square photos,
+     about 800 x 800 px. 4 or 8 look best. One line each, for example:
+       { photo: "images/diwali.jpg", alt: "Guests on a khatlo", caption: "Diwali dinner" },  */
+  MEMORIES: [
+  ],
   memories: {
     navLabel: "Memories",
     heading: "Some of the Best {name} Memories",
-    photos: [
-      { photo: "[MEMORY_1_PHOTO]", alt: "[MEMORY_1_ALT]", caption: "[MEMORY_1_CAPTION]" },
-      { photo: "[MEMORY_2_PHOTO]", alt: "[MEMORY_2_ALT]", caption: "[MEMORY_2_CAPTION]" },
-      { photo: "[MEMORY_3_PHOTO]", alt: "[MEMORY_3_ALT]", caption: "[MEMORY_3_CAPTION]" },
-      { photo: "[MEMORY_4_PHOTO]", alt: "[MEMORY_4_ALT]", caption: "[MEMORY_4_CAPTION]" },
-    ],
   },
 
 
   /* ---------------- 7. WAITLIST AND BOOKING ----------------
-     WAITLIST_MODE: true  = visitors join a waitlist (no dates, no seat map)
+     WAITLIST_MODE: true  = visitors join a waitlist (no seat map)
      WAITLIST_MODE: false = full booking with dates, seatings and seat map
      Buttons, heading, form and messages all switch with it.          */
   WAITLIST_MODE: true,
@@ -134,9 +146,10 @@ window.SITE_CONFIG = {
     navLabel: "Waitlist",
     button: "Save Me a Khatlo",         // header and hero buttons
     heading: "Save Me a Khatlo",
-    text: "Only 8 seats per seating, and they go fast. Join the list and we'll reach out before each weekend to offer you a khatlo.",
+    text: "Only 8 seats per seating. Tell us when you'd like to come, and we'll reach out with details and pricing.",
     note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
-    eitherSeating: "Either",            // third choice under "Preferred seating"
+    eitherSeating: "Either",            // third choice under "Seating"
+    flexibleDate: "Flexible",           // first choice under "Preferred date"
     sendButton: "Join the Waitlist",
     whatsappButton: "Join on WhatsApp",
     whatsappGreeting: "Hello! Please add me to the {name} waitlist.",
@@ -150,11 +163,10 @@ window.SITE_CONFIG = {
     navLabel: "Book",
     button: "Book a Khatlo",
     heading: "Book a Khatlo",
-    text: "Only 8 seats per seating, on the last Saturday and Sunday of every month. Pick your date and seating, and we'll confirm your khatlo.",
+    text: "Only 8 seats per seating, every other weekend. Pick your date and seating, and we'll confirm your khatlo.",
     note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
     seatHint: "Each khatlo seats two, one on each side of the board.",
     confirmText: "This is a request, not a live booking. We'll confirm your seats.",
-    depositText: "[DEPOSIT_TEXT]",
     sendButton: "Send Request",
     whatsappButton: "Send on WhatsApp",
     whatsappGreeting: "Hello! I would like to book a khatlo.",

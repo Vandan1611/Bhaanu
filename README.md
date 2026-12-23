@@ -30,21 +30,39 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | `config.js` | All text, contact details, pictures, form wording, sold-out seatings |
 | `index.html` | Page structure and the line art |
 | `styles.css` | Look. Colors, fonts and spacing are at the top, in block 1 |
-| `script.js` | Scroll light, waitlist, booking |
-| `images/` | Tab icon and your own pictures |
+| `script.js` | Videos, waitlist, booking |
+| `images/`, `videos/` | Tab icon, your own pictures and clips |
 | `docs/artwork/` | The untouched original drawings |
 
-### Drawings
+### Videos and photos
 
-All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the footer) and reused. `images/favicon.svg` is the browser tab icon.
+Put videos in `videos/` and pictures in `images/`, then write their paths in `config.js`:
 
-Own pictures are optional: put the file in `images/` and its path in `SHIRAMAN_IMAGE` or `VAALU_IMAGE` in `config.js`. It replaces the drawn sky; the string lights at Vaalu stay on top. About 1600 px wide, under 500 KB, with a calm upper half where the words go.
+| Setting | Where it shows |
+|---|---|
+| `HERO_VIDEO`, `HERO_POSTER` | Full-screen background at the top. Without a video the picture shows |
+| `STORY_CLIPS` | Three clips in Our Story. Without a clip: a beige frame with the caption |
+| `GATHERINGS` | The swipeable row of photos or clips. Hidden while the list is empty |
 
-`labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs. The page no longer uses them.
+What works well:
 
-### Memories
+- **Format:** MP4 with H.264 video. iPhone recordings are often `.mov`/HEVC, so convert them.
+- **Length and size:** 5 to 12 seconds. Hero under 4 MB, other clips under 2 MB.
+- **Shape:** upright (9:16, 1080 × 1920 or 720 × 1280). For the hero keep the subject in the middle: wide screens cut off the top and bottom.
+- **Poster:** a still from the same video as JPG, under 200 KB. It shows while the video loads and always for visitors who ask for less motion.
 
-The section is hidden until `MEMORIES` in section 6 of `config.js` has at least one real photo. Square, about 800 × 800 px, under 200 KB. Ask guests before you publish photos of them.
+With [ffmpeg](https://ffmpeg.org) (or use the free app HandBrake with "Fast 720p30", no audio, "Web Optimized"):
+
+```bash
+ffmpeg -i original.mov -t 10 -an -vf "scale=720:-2,fps=30" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 27 -movflags +faststart videos/hero.mp4
+ffmpeg -ss 1 -i videos/hero.mp4 -frames:v 1 -q:v 4 images/hero.jpg
+```
+
+Videos have no sound, load only when they are about a screen away and pause off screen. In Low Power Mode an iPhone shows the poster until the first tap.
+
+Ask guests before you publish pictures of them.
+
+`hero-placeholder.jpg` is the khatlo drawing, there until you have your own. `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
 
 ### Colors
 
@@ -52,7 +70,7 @@ White, off-white, beige, olive and sagwood brown are at the top of `styles.css`,
 
 ### Rename the seatings
 
-Each seating in `config.js` has a `gujarati`, `english` and spoken `name`. The scenes show "વાળુ · Dinner"; buttons, form, email and WhatsApp use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
+Each seating in section 5 of `config.js` has a `gujarati`, `english` and spoken `name`. The strip shows "વાળુ · Dinner"; form, email and WhatsApp use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
 
 ### Waitlist or booking
 
@@ -88,14 +106,10 @@ Get a free access key at [web3forms.com](https://web3forms.com) and paste it int
 
 The site does not track live bookings. Every request needs a reply from you.
 
-## The sky
-
-The hero, Shiraman, Vaalu and Dessert each fill one screen, and scrolling settles on them (`scroll-snap` in `styles.css`). One sky (`.stage`) stays behind Shiraman and Vaalu while the words scroll over it. One sun crosses it on one curve: up behind the left hills, down behind the right hills. `initSun` in `script.js` times it from where the words are, so it is never behind them. Dessert is a soft dusk. Colors are `--morning`, `--sunrise`, `--sunset` and `--dusk` at the top of `styles.css`; hill and sun colors are in blocks 3 and 6.
-
 ## Good to know
 
-- **Moving parts.** Steam, string lights, clouds, birds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 6 of `styles.css`.
-- **Reduced motion.** Visitors with that setting see everything still, with the dish gola finished, and the sun in two fixed places.
+- **Scrolling** settles on each section on phones (`scroll-snap` in `styles.css`). It is a gentle pull, not a lock.
+- **Reduced motion.** Visitors with that setting see posters only; videos are not downloaded.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 
 ## Before launch
@@ -104,6 +118,7 @@ The hero, Shiraman, Vaalu and Dessert each fill one screen, and scrolling settle
 - [ ] No `[` placeholders or `[EDIT]` marks left in `config.js`
 - [ ] Real WhatsApp number (the current one is for testing)
 - [ ] Web3Forms key added, and one test request received
+- [ ] Hero video and three story clips added, with posters
 - [ ] Town added to `config.js`
 - [ ] Gujarati words checked by a reader
 - [ ] Tried on a real iPhone and Android phone

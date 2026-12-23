@@ -20,9 +20,9 @@
     1. Brand
     2. Contact
     3. Upcoming dates and times
-    4. Shiraman and Vaalu scenes
-    5. Dessert
-    6. Memories
+    4. Hero video
+    5. Our Story, seatings
+    6. Past gatherings
     7. Waitlist and booking
     8. Questions
    ================================================================== */
@@ -69,52 +69,46 @@ window.SITE_CONFIG = {
   ],
 
 
-  /* ---------------- 4. SHIRAMAN AND VAALU SCENES ----------------
-     "brunch" and "dinner" to the LEFT of the colons are labels the site
-     uses internally. Leave those as they are.                           */
-  seatings: {
-    brunch: {
-      name: "Shiraman", gujarati: "શિરામણ", english: "Brunch",
-      line: "Cha and hot bhakri, with a few morning snacks.",
-      ba: "{host} makes hot bhakri, right beside you.",
-      time: "8–11 AM",
-    },
-    dinner: {
-      name: "Vaalu", gujarati: "વાળુ", english: "Dinner",
-      line: "Bajri no rotlo and shaak, with condiments, snacks and something sweet.",
-      ba: "Bajri no rotlo, fresh off the chulo.",
-      time: "Begins at sunset",
-    },
-  },
-  scenes: {
-    when: "Every other weekend, Saturday & Sunday.",
-    button: "Save a Khatlo for",        // followed by Shiraman or Vaalu
-    strip: "Four khatlas · Two guests each · All vegetarian · No rush",   // under the Shiraman button
-  },
-
-  // Own picture instead of the drawn sky, for example "images/sunrise.jpg".
-  // Empty = drawn sky. The string lights at Vaalu stay on top either way.
-  SHIRAMAN_IMAGE: "",
-  VAALU_IMAGE: "",
+  /* ---------------- 4. HERO VIDEO ----------------
+     Put the files in images/ or videos/ and write the path between the
+     quotes. How to prepare a video: README.md, "Videos and photos".     */
+  HERO_VIDEO: "",                                // for example "videos/hero.mp4". Empty = only the picture
+  HERO_POSTER: "images/hero-placeholder.jpg",    // picture shown until the video plays
 
 
-  /* ---------------- 5. DESSERT ---------------- */
-  dessert: {
-    heading: "Dessert",
-    line: "Dish Gola, shaved fresh on our classic green gola machine.",
-    again: "Make another",              // small replay button
-  },
-
-
-  /* ---------------- 6. MEMORIES ----------------
-     Hidden until there is at least one real photo here. Square photos,
-     about 800 x 800 px. 4 or 8 look best. One line each, for example:
-       { photo: "images/diwali.jpg", alt: "Guests on a khatlo", caption: "Diwali dinner" },  */
-  MEMORIES: [
+  /* ---------------- 5. OUR STORY ----------------
+     Three short silent clips, each with a caption of 2 to 4 words.
+     Empty video and poster = a beige frame with the caption.            */
+  STORY_CLIPS: [
+    { video: "", poster: "", caption: "{host} pats the rotlo" },   // for example video: "videos/rotlo.mp4", poster: "images/rotlo.jpg"
+    { video: "", poster: "", caption: "Cha on the boil" },
+    { video: "", poster: "", caption: "Fresh ice for gola" },
   ],
-  memories: {
-    navLabel: "Memories",
-    heading: "Some of the Best {name} Memories",
+  story: {
+    heading: "Our Story",
+    when: "Every other weekend",        // last part of the strip under the clips
+    facts: "Four khatlas · Two guests each · All vegetarian · No rush",
+  },
+  // The two seatings. "brunch" and "dinner" to the LEFT of the colons are
+  // labels the site uses internally. Leave those as they are.
+  // The strip shows them as "શિરામણ · Brunch 8–11 AM"; the form uses the name.
+  seatings: {
+    brunch: { name: "Shiraman", gujarati: "શિરામણ", english: "Brunch", time: "8–11 AM" },
+    dinner: { name: "Vaalu", gujarati: "વાળુ", english: "Dinner", time: "at sunset" },
+  },
+
+
+  /* ---------------- 6. PAST GATHERINGS ----------------
+     A row of large frames to swipe through. Hidden while the list is
+     empty. One line each, a photo or a silent clip, for example:
+       { photo: "images/feb-table.jpg", alt: "Guests on a khatlo", caption: "વાળુ · Feb 2027" },
+       { video: "videos/feb.mp4", poster: "images/feb.jpg", caption: "વાળુ · Feb 2027" },
+     Ask guests before you publish pictures of them.                     */
+  GATHERINGS: [
+  ],
+  gatherings: {
+    navLabel: "Gatherings",
+    heading: "Past Gatherings",
   },
 
 

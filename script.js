@@ -4,9 +4,9 @@
 
    CONTENTS
     1. Helpers
-    2. Fill the page from config.js
-    3. Upcoming dates and seating buttons
-    4. Header, Shiraman and Vaalu scenes
+    2. Fill the page from config.js, pictures and videos
+    3. Upcoming dates
+    4. Header
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
    ================================================================== */
@@ -35,7 +35,7 @@
   /* ---------------- 1. HELPERS ---------------- */
   function byId(id) { return document.getElementById(id); }
 
-  // "dessert.line" -> config.dessert.line
+  // "story.heading" -> config.story.heading
   function lookup(path) {
     return path.split('.').reduce(function (value, key) { return value == null ? value : value[key]; }, config);
   }
@@ -46,11 +46,6 @@
     return String(value == null ? '' : value)
       .replace(/^\s*\[(EDIT|DRAFT)[^\]]*\]\s+(?=\S)/i, '')
       .replace(/\{(name|host|town)\}/g, function (whole, key) { return config[key]; });
-  }
-
-  // { gujarati: "વાળુ", english: "Dinner" } -> the two words with a dot between
-  function labelParts(label) {
-    return [make('span', { lang: 'gu' }, label.gujarati), ' ', make('span', {}, ['·', ' ' + display(label.english)])];
   }
 
   // True while a value is still a [PLACEHOLDER] or empty
@@ -75,34 +70,84 @@
       var value = lookup(element.getAttribute('data-text'));
       if (value != null) { element.textContent = display(value); }
     });
-    // data-label: a { gujarati, english } pair, shown as "વાળુ · Dinner"
-    document.querySelectorAll('[data-label]').forEach(function (element) {
-      element.replaceChildren.apply(element, labelParts(lookup(element.getAttribute('data-label'))));
-    });
   }
 
-  // The line under the Shiraman button: two short lines on phones, one line on wider screens
-  function fillStrip() {
-    var parts = display(config.scenes.strip).split(' · '), half = Math.ceil(parts.length / 2);
-    byId('both-seatings').replaceChildren(make('span', { class: 'strip__half' }, parts.slice(0, half).join(' · ')),
-      make('span', { class: 'strip__dot' }, ' · '), make('span', { class: 'strip__half' }, parts.slice(half).join(' · ')));
+  /* Pictures and silent videos. The picture shows first. The video starts loading when it is
+     about a screen away, plays only while on screen and pauses when it leaves. Visitors who
+     ask for less motion get the picture only: the video is not even downloaded. */
+  var onScreen = [];
+  function play(video) {
+    var started = video.play();
+    if (started) { started.catch(function () {}); }   // not allowed (Low Power Mode): the picture stays
+  }
+  function addVideo(box, address) {
+    if (isPlaceholder(address) || reduceMotion.matches || !('IntersectionObserver' in window)) { return; }
+    var video = make('video', { muted: '', loop: '', playsinline: '', 'webkit-playsinline': '', preload: 'none', disablepictureinpicture: '', 'aria-hidden': 'true', tabindex: '-1' });
+    video.muted = video.defaultMuted = true;   // iPhones only start silent videos by themselves
+    video.addEventListener('playing', function () { video.classList.add('is-playing'); });
+    video.addEventListener('error', function () { video.remove(); });
+    box.append(video);
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+      near.disconnect();
+      video.src = address;
+      if (onScreen.indexOf(video) !== -1) { play(video); }
+    }, { rootMargin: '100% 50%' });
+    near.observe(box);
+    new IntersectionObserver(function (entries) {
+      onScreen = onScreen.filter(function (other) { return other !== video; });
+      if (entries[entries.length - 1].isIntersecting) { onScreen.push(video); if (video.src) { play(video); } }
+      else { video.pause(); }
+    }, { threshold: 0.2 }).observe(box);
+  }
+  // Back from another app, or the first tap in Low Power Mode: try again
+  function playOnScreen() { onScreen.forEach(function (video) { if (video.src && video.paused) { play(video); } }); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { playOnScreen(); } });
+  document.addEventListener('touchend', playOnScreen, { passive: true });
+  document.addEventListener('click', playOnScreen);
+
+  function media(picture, video, alt) {
+    var box = make('div', { class: 'media' }, [isPlaceholder(picture) ? null : make('img', { src: picture, alt: alt || '', loading: 'lazy', decoding: 'async' })]);
+    addVideo(box, video);
+    return box;
+  }
+
+  function fillHero() {
+    if (!isPlaceholder(config.HERO_POSTER) && byId('hero-poster').getAttribute('src') !== config.HERO_POSTER) { byId('hero-poster').src = config.HERO_POSTER; }
+    addVideo(byId('hero-media'), config.HERO_VIDEO);
+  }
+
+  function fillStory() {
+    config.STORY_CLIPS.forEach(function (clip) {
+      var empty = isPlaceholder(clip.video) && isPlaceholder(clip.poster);
+      var caption = make('figcaption', { class: 'clip__caption' }, [make('span', {}, clip.caption)]);
+      if (empty) { caption.insertAdjacentHTML('afterbegin', '<svg class="clip__mark art" viewBox="0 0 118 80" aria-hidden="true" focusable="false"><use href="#khatlo-small"/></svg>'); }
+      byId('story-clips').append(make('figure', { class: 'clip' + (empty ? ' clip--empty' : '') }, [media(clip.poster, clip.video), caption]));
+    });
+    // "શિરામણ · Brunch 8–11 AM | વાળુ · Dinner at sunset · Every other weekend"
+    function seating(key) {
+      var one = config.seatings[key];
+      return make('span', {}, [make('span', { lang: 'gu', style: 'display:inline' }, one.gujarati), ' · ' + display(one.english) + ' ' + display(one.time)]);
+    }
+    function mark(sign) { return make('span', { class: 'strip__mark' }, sign); }
+    byId('strip-times').append(seating('brunch'), mark('\u2002|\u2002'), seating('dinner'), mark('\u2002·\u2002'), make('span', {}, config.story.when));
+  }
+
+  // Past gatherings: photos or clips. None yet = the section and its menu link stay hidden
+  function fillGatherings() {
+    var frames = config.GATHERINGS.filter(function (frame) { return !isPlaceholder(frame.photo || frame.poster || frame.video); });
+    byId('gatherings').hidden = byId('nav-gatherings').hidden = !frames.length;
+    frames.forEach(function (frame) {
+      byId('gatherings-reel').append(make('li', { class: 'reel__frame' }, [make('figure', {}, [
+        media(frame.photo || frame.poster, frame.video, frame.alt),
+        isPlaceholder(frame.caption) ? null : make('figcaption', { class: 'reel__caption' }, frame.caption)
+      ])]));
+    });
   }
 
   function fillQuestions() {
     config.FAQ.forEach(function (entry) {
       byId('faq-list').append(make('details', { class: 'faq__item' }, [make('summary', {}, display(entry.question)), make('p', {}, display(entry.answer))]));
-    });
-  }
-
-  // Only real photos count. None yet = the section and its menu link stay hidden
-  function fillMemories() {
-    var photos = config.MEMORIES.filter(function (memory) { return !isPlaceholder(memory.photo); });
-    byId('memories').hidden = byId('nav-memories').hidden = !photos.length;
-    photos.forEach(function (memory) {
-      byId('memories-list').append(make('li', { class: 'memory' }, [make('figure', {}, [
-        make('img', { src: memory.photo, alt: isPlaceholder(memory.alt) ? '' : memory.alt, width: 800, height: 800, loading: 'lazy', decoding: 'async' }),
-        isPlaceholder(memory.caption) ? null : make('figcaption', {}, memory.caption)
-      ])]));
     });
   }
 
@@ -121,7 +166,7 @@
   }
 
 
-  /* ---------------- 3. UPCOMING DATES AND SEATING BUTTONS ----------------
+  /* ---------------- 3. UPCOMING DATES ----------------
      Dates are handled as plain calendar days ("2027-01-30") so a visitor
      in another time zone still sees the right day. */
   var DAY = 86400000;
@@ -166,21 +211,8 @@
 
   var weekends = upcomingWeekends();
 
-  // "Save a Khatlo for Vaalu": fills in the seating, then the link scrolls to the form
-  function initSeatingButtons() {
-    document.querySelectorAll('.js-save').forEach(function (button) {
-      var key = button.dataset.seating;
-      button.textContent = config.scenes.button + ' ' + config.seatings[key].name;
-      button.addEventListener('click', function () {
-        if (!byId('booking-thanks').hidden) { startAgain(); }
-        if (WAITLIST) { byId('prefer-' + key).checked = true; }
-        else if (!byId('seating-' + key).disabled) { byId('seating-' + key).click(); }
-      });
-    });
-  }
 
-
-  /* ---------------- 4. HEADER, SHIRAMAN AND VAALU SCENES ---------------- */
+  /* ---------------- 4. HEADER ---------------- */
   // On phones the header slides in after the hero
   function initHeader() {
     var hero = byId('hero');
@@ -188,117 +220,6 @@
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
-  }
-
-  /* One sun for both scenes, on one curve (half an ellipse) in the sky behind them: up from
-     behind the left hills at Shiraman, over, and down behind the right hills at Vaalu.
-     Scrolling moves it. angle = place on the curve, 0 left end, 90 top, 180 right end.
-     The timing comes from where the words are: it crosses in the open sky between Shiraman's
-     words and Vaalu's, then comes down on the right of Vaalu's words, never behind them. */
-  function initSun() {
-    var day = byId('day'), stage = byId('stage'), sun = stage.querySelector('.sun');
-    var evening = stage.querySelectorAll('.js-evening');   // sky and hills
-    var warm = stage.querySelectorAll('.js-warm');         // yellow to orange-gold
-    var curve, start, vaalu, points, queued = false;
-
-    // The string lights come on one by one, left to right
-    var lights = document.querySelector('.lights');
-    Array.from(lights.querySelectorAll('.glow')).map(function (glow) { return glow.parentNode; }).sort(function (a, b) {
-      return a.getAttribute('transform').match(/[-\d.]+/)[0] - b.getAttribute('transform').match(/[-\d.]+/)[0];
-    }).forEach(function (bulb, i) { bulb.style.setProperty('--n', i); });
-
-    function rad(angle) { return angle * Math.PI / 180; }
-    function left(angle) { return curve.middle - curve.wide * Math.cos(rad(angle)); }
-    function top(angle) { return curve.base - curve.tall * Math.sin(rad(angle)); }
-
-    function measure() {
-      var sky = stage.getBoundingClientRect(), origin = day.getBoundingClientRect().top;
-      var hills = stage.querySelector('.hills').getBoundingClientRect();
-      var radius = stage.querySelector('.sun__disc').offsetWidth / 2, gap = radius + 8;
-      var horizon = hills.top - sky.top, high = horizon / 0.78;
-      var line = document.querySelector('#dinner-words .scene__line').getBoundingClientRect();
-      var title = byId('dinner-title').getBoundingClientRect().top - origin;
-      var words = byId('brunch-words').getBoundingClientRect().bottom - origin;
-      var hillLeft = horizon + 0.31 * hills.height, hillRight = horizon + 0.26 * hills.height;
-
-      start = origin + window.scrollY - parseFloat(getComputedStyle(stage).top);
-      vaalu = byId('dinner').offsetTop;
-      curve = { middle: sky.width / 2, wide: Math.min(0.42 * sky.width, sky.width / 2 - radius - 2), base: hillLeft + radius + 6 };
-      curve.tall = curve.base - 0.5 * high - radius;   // a low curve: the sun stays in the lower half
-
-      var up = 42;                                                     // risen, when Shiraman fills the screen
-      while (up > 12 && top(up) < words + gap) { up -= 1; }             // below Shiraman's words
-      var down = 180 - Math.asin(Math.max(0.05, (curve.base - hillRight) / curve.tall)) * 180 / Math.PI;   // half set, when Vaalu fills the screen
-      var past = Math.acos(Math.max(-0.95, -(line.right - sky.left + gap - curve.middle) / curve.wide)) * 180 / Math.PI;   // just right of Vaalu's words
-      var pastAt = Math.min(vaalu * (past - up) / (down - up), title - gap - top(past));
-      points = [[-0.35 * high, 0], [0, up], [pastAt, past], [vaalu, down], [vaalu + 0.25 * high, 180]];
-    }
-
-    // A smooth, always forward line through the points: scroll distance to angle
-    function slope(i) {
-      if (i === 0 || i === points.length - 1) { return 0; }
-      var a = (points[i][1] - points[i - 1][1]) / (points[i][0] - points[i - 1][0]);
-      var b = (points[i + 1][1] - points[i][1]) / (points[i + 1][0] - points[i][0]);
-      return Math.min((a + b) / 2, 3 * Math.min(a, b));   // even pace, never backwards
-    }
-    function angleAt(y) {
-      var i = 1;
-      while (i < points.length - 1 && y > points[i][0]) { i++; }
-      var a = points[i - 1], b = points[i], wide = b[0] - a[0], t = Math.min(1, Math.max(0, (y - a[0]) / wide));
-      return a[1] * (1 + 2 * t) * (1 - t) * (1 - t) + b[1] * t * t * (3 - 2 * t) + wide * t * (1 - t) * (slope(i - 1) * (1 - t) - slope(i) * t);
-    }
-
-    function draw() {
-      queued = false;
-      var y = window.scrollY - start;
-      if (reduceMotion.matches) { y = y < vaalu / 2 ? 0 : vaalu; }   // two still pictures
-      var angle = angleAt(y), part = Math.min(1, Math.max(0, y / vaalu));
-      sun.style.transform = 'translate3d(' + left(angle).toFixed(1) + 'px,' + top(angle).toFixed(1) + 'px,0)';
-      warm.forEach(function (layer) { layer.style.opacity = part.toFixed(3); });
-      lights.classList.toggle('is-lit', y > vaalu * (lights.classList.contains('is-lit') ? 0.6 : 0.88));   // as the sun goes down
-      evening.forEach(function (layer) { layer.style.opacity = (part * part * (3 - 2 * part)).toFixed(3); });
-    }
-    function request() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
-    function refresh() { measure(); request(); }
-
-    refresh();
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('load', refresh);
-    window.addEventListener('resize', refresh);
-    if (document.fonts) { document.fonts.ready.then(refresh); }
-    if ('ResizeObserver' in window) { new ResizeObserver(refresh).observe(document.body); }
-  }
-
-
-  // Own pictures from config.js instead of the drawn sky
-  function initScenes() {
-    [['brunch', config.SHIRAMAN_IMAGE], ['dinner', config.VAALU_IMAGE]].forEach(function (entry) {
-      if (isPlaceholder(entry[1])) { return; }
-      byId(entry[0]).classList.add('has-picture');
-      byId(entry[0]).style.setProperty('--picture', 'url("' + new URL(entry[1], document.baseURI).href + '")');
-    });
-  }
-
-
-  /* The dish gola is made once when Dessert scrolls into view; the button makes another.
-     .is-making runs the CSS animation, .is-waiting holds it on the first frame. */
-  function initGola() {
-    var gola = document.querySelector('.gola');
-    var timer;
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) { return; }   // finished dish only
-    function make() {
-      gola.classList.remove('is-making', 'is-waiting');
-      gola.getBoundingClientRect();   // lets the animation start over
-      gola.classList.add('is-making');
-      clearTimeout(timer);
-      timer = setTimeout(function () { gola.classList.remove('is-making'); }, 7000);
-    }
-    gola.classList.add('is-making', 'is-waiting');
-    var observer = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { observer.disconnect(); make(); }
-    }, { threshold: 0.6 });
-    observer.observe(gola);
-    byId('gola-again').addEventListener('click', make);
   }
 
 
@@ -613,15 +534,12 @@
 
   /* ---------------- START ---------------- */
   fillText();
-  fillStrip();
+  fillHero();
+  fillStory();
+  fillGatherings();
   fillQuestions();
-  fillMemories();
   fillContact();
   initHeader();
-  initSun();
   initBooking();
-  initSeatingButtons();
-  initScenes();
-  initGola();
   byId('footer-year').textContent = new Date().getFullYear();
 })();

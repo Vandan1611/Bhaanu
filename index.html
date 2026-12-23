@@ -22,6 +22,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta+Vaani:wght@400;500;600&family=Rasa:wght@400&display=swap" rel="stylesheet">
 
+  <!-- Morning or evening colors, set before the page shows. Morning until 2 PM, or what the visitor picked -->
+  <script>(function () { var time; try { time = sessionStorage.getItem('time-of-day'); } catch (error) {} if (time !== 'morning' && time !== 'evening') { time = new Date().getHours() < 14 ? 'morning' : 'evening'; } document.documentElement.setAttribute('data-time', time); })();</script>
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
   <script src="script.js" defer></script>
@@ -41,7 +43,7 @@
   </svg>
 
   <!-- ============================================================
-       1. HEADER. On phones it appears after the hero
+       1. HEADER. Over the hero only the sun and moon switch shows (and the menu on wide screens)
        ============================================================ -->
   <header id="site-header" class="site-header">
     <a id="brand-link" class="brand" href="#top" data-text="name">Bhaanu</a>
@@ -50,7 +52,13 @@
       <a href="#book" data-text="active.navLabel">Waitlist</a>
       <a id="nav-gatherings" href="#gatherings" data-text="gatherings.navLabel">Gatherings</a>
     </nav>
-    <a id="header-book-button" class="button button--small" href="#book" data-text="active.button">Save Me a Khatlo</a>
+    <div class="site-header__end">
+      <div id="time-switch" class="time-switch" role="group" aria-label="Time of day">
+        <button type="button" data-set-time="morning" aria-label="Morning" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
+        <button type="button" data-set-time="evening" aria-label="Evening" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg></button>
+      </div>
+      <a id="header-book-button" class="button button--small" href="#book"><span class="on-phone" data-text="active.buttonShort">Save a Khatlo</span><span class="on-wide" data-text="active.button">Save Me a Khatlo</span></a>
+    </div>
   </header>
 
 
@@ -185,11 +193,29 @@
         </form>
 
         <!-- Shown after a request is sent -->
-        <div id="booking-thanks" class="thanks" tabindex="-1" hidden>
-          <h3 id="thanks-title" data-text="active.thankYouTitle"></h3>
-          <p id="thanks-summary" class="thanks__summary"></p>
-          <p id="thanks-text" data-text="active.thankYouText"></p>
-          <button id="book-again" class="button button--outline" type="button" data-text="active.againButton">Add someone else</button>
+        <div id="booking-thanks" class="thanks" role="region" aria-label="Your request was sent" tabindex="-1" hidden>
+          <!-- Dish gola. The syrup is added to #gola-syrup by script.js -->
+          <svg class="gola art" viewBox="0 0 180 150" aria-hidden="true" focusable="false">
+            <clipPath id="gola-dome"><path d="M36 98C36 52 60 24 90 24C120 24 144 52 144 98Z"/></clipPath>
+            <g id="gola-syrup" clip-path="url(#gola-dome)"></g>
+            <path d="M36 98C36 52 60 24 90 24C120 24 144 52 144 98"/>
+            <path class="w" d="M66 50q5 -5 10 -2M96 40q6 0 8 5M54 74q5 -4 9 0M84 66q6 -4 11 0M112 62q5 0 7 5M70 86q6 -4 10 0M104 84q6 -4 11 0"/>
+            <path d="M126 45L144 12L151 16L133 55"/>
+            <path d="M20 98H160M23 98C27 124 52 136 90 136C128 136 153 124 157 98M68 135L64 145H116L112 135"/>
+          </svg>
+          <div id="syrups" class="syrups" role="group" aria-labelledby="syrup-prompt">
+            <p id="syrup-prompt">Pick your syrup</p>
+            <button type="button" style="--syrup: #E58FA0" data-syrup="#E58FA0" aria-label="Rose" aria-pressed="false"></button>
+            <button type="button" style="--syrup: #6B3E6E" data-syrup="#6B3E6E" aria-label="Kala khatta" aria-pressed="false"></button>
+            <button type="button" style="--syrup: #F2A93B" data-syrup="#F2A93B" aria-label="Mango" aria-pressed="false"></button>
+          </div>
+          <div aria-live="polite">
+            <div id="thanks-message" class="thanks__message">
+              <h3 id="thanks-title" data-text="active.thankYouTitle"></h3>
+              <p id="thanks-text" data-text="active.thankYouText"></p>
+            </div>
+          </div>
+          <a class="thanks__top" href="#top">Back to top</a>
         </div>
         </div>
       </div>

@@ -9,6 +9,8 @@
     4. Header
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
+    7. Thank-you gola
+    8. Morning and evening, hero lights, fireflies
    ================================================================== */
 (function () {
   'use strict';
@@ -135,7 +137,7 @@
     // "શિરામણ · Brunch 8–11 AM | વાળુ · Dinner at sunset · Every other weekend"
     function seating(key) {
       var one = config.seatings[key];
-      return make('span', {}, [make('span', { lang: 'gu', style: 'display:inline' }, one.gujarati), ' · ' + display(one.english) + ' ' + display(one.time)]);
+      return make('span', { class: 'strip__seat strip__seat--' + key }, [make('span', { lang: 'gu', style: 'display:inline' }, one.gujarati), ' · ' + display(one.english) + ' ' + display(one.time)]);
     }
     function mark(sign) { return make('span', { class: 'strip__mark' }, sign); }
     byId('strip-times').append(seating('brunch'), mark('\u2002|\u2002'), seating('dinner'), mark('\u2002·\u2002'), make('span', {}, config.story.when));
@@ -226,7 +228,7 @@
 
 
   /* ---------------- 4. HEADER ---------------- */
-  // On phones the header slides in after the hero
+  // Over the hero only the sun and moon switch shows; the full bar appears after it
   function initHeader() {
     var hero = byId('hero');
     function update() { byId('site-header').classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom < window.innerHeight * 0.4); }
@@ -324,7 +326,6 @@
     });
     form.addEventListener('submit', function (event) { event.preventDefault(); sendRequest(); });
     byId('send-whatsapp').addEventListener('click', sendWhatsApp);
-    byId('book-again').addEventListener('click', startAgain);
     form.reset();
     if (WAITLIST) { initWaitlistFields(); } else { byId('more-details').open = true; }
     refreshBooking();
@@ -359,8 +360,35 @@
     chips.forEach(function (chip) {
       var input = make('input', { type: 'radio', name: 'when', id: 'when-' + chip[0], value: chip[0] });
       input.defaultChecked = chip[0] === 'flexible';
-      byId('when-options').append(make('div', { class: 'choice' }, [input, make('label', { for: input.id }, chip[1])]));
+      var left = chip[0] === 'flexible' ? null : make('p', { class: 'seats-left', id: 'left-' + chip[0], 'data-day': chip[0], hidden: '' });
+      if (left) { input.setAttribute('aria-describedby', left.id); }
+      byId('when-options').append(make('div', { class: 'choice choice--date' }, [input, make('label', { for: input.id }, [
+        make('span', {}, chip[1]), left && make('span', { class: 'choice__full', hidden: '' }, 'Full')
+      ]), left]));
     });
+  }
+
+  // "2 khatlas left" under each date, from SEATS_LEFT, for the seating that is picked
+  function refreshSeatsLeft() {
+    var picked = form.querySelector('input[name="preferred"]:checked').value;
+    document.querySelectorAll('.seats-left').forEach(function (line) {
+      var day = (config.SEATS_LEFT || {})[line.dataset.day] || {};
+      var counts = (picked === 'brunch' ? [day.shiraman] : picked === 'dinner' ? [day.vaalu] : [day.shiraman, day.vaalu])
+        .filter(function (count) { return typeof count === 'number' && !isNaN(count); });
+      var left = Math.max(0, Math.min(KHATLAS, Math.max.apply(null, counts)));
+      line.hidden = !counts.length;
+      line.textContent = left === 0 ? 'Full · we\'ll add you to the waitlist' : left === 1 ? 'Last khatlo!' : left + ' khatlas left';
+      line.classList.toggle('is-last', left === 1);
+      line.parentElement.querySelector('.choice__full').hidden = !counts.length || left > 0;
+    });
+  }
+
+  // Morning preselects Shiraman, evening Vaalu, until the visitor picks a seating
+  var seatingPicked = false;
+  function preselectSeating() {
+    if (!WAITLIST) { return; }
+    if (!seatingPicked) { byId(isEvening() ? 'prefer-dinner' : 'prefer-brunch').checked = true; }
+    refreshSeatsLeft();
   }
 
   // − and + stop at their limits. Kids' ages are asked only when kids are coming
@@ -384,6 +412,10 @@
     });
     fillDateChips();
     refreshGuests();
+    form.querySelectorAll('input[name="preferred"]').forEach(function (input) {
+      input.addEventListener('change', function () { seatingPicked = true; refreshSeatsLeft(); });
+    });
+    preselectSeating();
   }
 
   function valueOf(name) { return byId('field-' + name).value.trim(); }
@@ -508,11 +540,9 @@
         if (!response.ok || !result.success) { throw new Error(result.message || 'Request failed'); }
       });
     }).then(function () {
-      byId('thanks-summary').textContent = WAITLIST
-        ? preferredSeating() + ' · ' + preferredDate() + ' · ' + partySize()
-        : details.Date + ' · ' + fullName(booking.seating) + ' · ' + plural(count, 'seat');
       form.hidden = true;
       byId('booking-thanks').hidden = false;
+      if (reduceMotion.matches) { showFilledGola(); }
       byId('booking-thanks').focus({ preventScroll: true });
       byId('booking-thanks').scrollIntoView({ block: 'start' });
     }).catch(function (error) {
@@ -532,16 +562,166 @@
     setStatus('WhatsApp is opening with your details. Press send there to finish.');
   }
 
-  function startAgain() {
-    form.reset();
-    if (WAITLIST) { refreshGuests(); byId('more-details').open = false; }
-    booking.day = booking.seating = null;
-    pickedSeats().forEach(function (seat) { seat.setAttribute('aria-pressed', 'false'); });
-    refreshSeatings();
-    refreshBooking();
-    byId('booking-thanks').hidden = true;
-    form.hidden = false;
-    byId('book').scrollIntoView({ block: 'start' });
+
+  /* ---------------- 7. THANK-YOU GOLA ----------------
+     Each tapped syrup runs down over the ice. The second and third cover
+     only a part, so every color stays visible. */
+  var POURS = [
+    { edge: 'M20 0H160V104C154 118 148 118 142 106C136 100 130 116 122 114C114 112 112 102 104 104C96 110 94 120 86 114C78 104 74 102 66 110C58 118 52 112 46 104C38 100 30 112 20 106Z', streaks: 'M62 20C54 50 58 70 50 106M88 10C84 40 92 70 86 108M118 20C126 50 120 76 128 108' },
+    { edge: 'M84 0C80 30 94 44 84 66C76 84 90 94 82 112C96 120 102 102 112 108C124 118 136 102 160 110V0Z', streaks: 'M98 10C96 40 104 70 98 108M124 20C130 50 126 80 134 108' },
+    { edge: 'M114 0C110 30 122 48 114 68C108 84 120 96 114 112C126 120 140 102 160 110V0Z', streaks: 'M126 20C130 50 124 80 130 108' }
+  ];
+  function pourSyrup(dot) {
+    if (dot.getAttribute('aria-pressed') === 'true') { return; }
+    dot.setAttribute('aria-pressed', 'true');
+    var layers = byId('gola-syrup');
+    var shape = POURS[layers.childElementCount];
+    var pour = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    pour.setAttribute('class', 'pour');
+    pour.innerHTML = '<path class="pour__color" d="' + shape.edge + '" style="fill:' + dot.dataset.syrup + '"/><path class="pour__streaks" d="' + shape.streaks + '"/>';
+    layers.append(pour);
+    pour.getBoundingClientRect();   // start above the dome, then run down
+    pour.classList.add('is-poured');
+    byId('thanks-message').classList.add('is-shown');
+  }
+  function syrupDots() { return byId('syrups').querySelectorAll('button'); }
+  function initGola() {
+    syrupDots().forEach(function (dot) { dot.addEventListener('click', function () { pourSyrup(dot); }); });
+  }
+  function showFilledGola() {
+    syrupDots().forEach(pourSyrup);
+    byId('syrups').hidden = true;
+  }
+
+
+  /* ---------------- 8. MORNING AND EVENING, HERO LIGHTS, FIREFLIES ----------------
+     <html data-time="morning"> or "evening" is first set in the head of index.html */
+  function isEvening() { return document.documentElement.getAttribute('data-time') === 'evening'; }
+
+  function initTimeSwitch() {
+    var buttons = byId('time-switch').querySelectorAll('button');
+    function show() {
+      buttons.forEach(function (button) { button.setAttribute('aria-pressed', String((button.dataset.setTime === 'evening') === isEvening())); });
+    }
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        document.documentElement.setAttribute('data-time', button.dataset.setTime);
+        try { sessionStorage.setItem('time-of-day', button.dataset.setTime); } catch (error) { /* private mode: not remembered */ }
+        show();
+        preselectSeating();
+        refreshFireflies();
+      });
+    });
+    show();
+  }
+
+  // Dusk while the hero scrolls away: a warm layer, and the lights come on one by one
+  function initHeroLights() {
+    var hero = byId('hero');
+    var box = byId('hero-media');
+    var poster = byId('hero-poster');
+    var dusk = make('div', { class: 'hero__dusk' });
+    var spots = config.HERO_LIGHT_SPOTS || [];
+    var lights = spots.map(function (spot) { return make('i', { class: 'hero__light', style: 'left:' + spot.x + '%;top:' + spot.y + '%' }); });
+    var layer = make('div', { class: 'hero__lights', 'aria-hidden': 'true' }, lights);
+    box.append(dusk, layer);
+    var lowest = 0;   // how far down the hero the lowest light hangs
+
+    // The layer covers the whole picture, also the parts cut off by the screen, so the lights stay on the string
+    function place() {
+      var video = box.querySelector('video.is-playing');
+      var width = video ? video.videoWidth : poster.naturalWidth;
+      var height = video ? video.videoHeight : poster.naturalHeight;
+      if (!width || !height) { return; }
+      var scale = Math.max(box.clientWidth / width, box.clientHeight / height);
+      var at = getComputedStyle(video || poster).objectPosition.split(' ').map(function (part) { return parseFloat(part) / 100; });
+      var top = (box.clientHeight - height * scale) * at[1];
+      layer.style.width = width * scale + 'px';
+      layer.style.height = height * scale + 'px';
+      layer.style.left = (box.clientWidth - width * scale) * at[0] + 'px';
+      layer.style.top = top + 'px';
+      lowest = Math.max.apply(null, spots.map(function (spot) { return top + height * scale * spot.y / 100; }).concat(0));
+      update();
+    }
+
+    var waiting = false;
+    function update() {
+      waiting = false;
+      if (reduceMotion.matches) { return; }
+      var scrolled = Math.max(0, -hero.getBoundingClientRect().top);
+      dusk.style.opacity = Math.min(1, scrolled / hero.offsetHeight);
+      // All lights are on before the string leaves the screen
+      var reach = Math.max(40, Math.min(hero.offsetHeight, lowest) * 0.8);
+      lights.forEach(function (light, index) { light.classList.toggle('is-on', scrolled > reach * (index + 0.5) / lights.length); });
+    }
+    window.addEventListener('scroll', function () { if (!waiting) { waiting = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', place);
+    poster.addEventListener('load', place);
+    box.addEventListener('playing', place, true);
+    place();
+  }
+
+  // Fireflies in the evening, behind the words of the hero and the seating strip
+  var swarms = [];
+  var firefliesRunning = false;
+  var lastFrame = 0;
+  var cursor = null;
+
+  function initFireflies() {
+    if (reduceMotion.matches || !('IntersectionObserver' in window)) { return; }
+    [[byId('hero'), 9], [document.querySelector('.strip'), 5]].forEach(function (pair) {
+      var flies = [];
+      for (var count = 0; count < pair[1]; count++) {
+        flies.push({ dot: make('i', { class: 'firefly' }), x: Math.random(), y: Math.random(), angle: Math.random() * 6.28, phase: Math.random() * 6.28, pace: 0.5 + Math.random() * 0.5 });
+      }
+      var swarm = { box: make('div', { class: 'fireflies', 'aria-hidden': 'true' }, flies.map(function (fly) { return fly.dot; })), flies: flies, visible: false };
+      pair[0].append(swarm.box);
+      swarms.push(swarm);
+      new IntersectionObserver(function (entries) {
+        swarm.visible = entries[entries.length - 1].isIntersecting;
+        refreshFireflies();
+      }).observe(pair[0]);
+    });
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('pointermove', function (event) { cursor = { x: event.clientX, y: event.clientY }; }, { passive: true });
+      document.documentElement.addEventListener('mouseleave', function () { cursor = null; });
+    }
+    document.addEventListener('visibilitychange', refreshFireflies);
+  }
+
+  function refreshFireflies() {
+    var run = isEvening() && !document.hidden && !reduceMotion.matches && swarms.some(function (swarm) { return swarm.visible; });
+    if (run && !firefliesRunning) { lastFrame = performance.now(); requestAnimationFrame(moveFireflies); }
+    firefliesRunning = run;
+  }
+
+  function moveFireflies(now) {
+    if (!firefliesRunning) { return; }
+    var seconds = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+    lastFrame = now;
+    swarms.forEach(function (swarm) {
+      if (!swarm.visible) { return; }
+      var area = swarm.box.getBoundingClientRect();
+      swarm.flies.forEach(function (fly) {
+        fly.angle += (Math.random() - 0.5) * 5 * seconds;
+        var stepX = Math.cos(fly.angle) * 14 * fly.pace;   // pixels per second
+        var stepY = Math.sin(fly.angle) * 14 * fly.pace;
+        if (cursor) {   // a gentle pull that ends well before the cursor
+          var awayX = cursor.x - area.left - fly.x * area.width;
+          var awayY = cursor.y - area.top - fly.y * area.height;
+          var distance = Math.sqrt(awayX * awayX + awayY * awayY);
+          if (distance > 90 && distance < 500) { stepX += awayX / distance * 9; stepY += awayY / distance * 9; }
+        }
+        fly.x += stepX * seconds / area.width;
+        fly.y += stepY * seconds / area.height;
+        if (fly.x < 0 || fly.x > 1) { fly.x = Math.min(1, Math.max(0, fly.x)); fly.angle = Math.PI - fly.angle; }
+        if (fly.y < 0 || fly.y > 1) { fly.y = Math.min(1, Math.max(0, fly.y)); fly.angle = -fly.angle; }
+        fly.phase += seconds * fly.pace;
+        fly.dot.style.transform = 'translate3d(' + (fly.x * area.width).toFixed(1) + 'px,' + (fly.y * area.height).toFixed(1) + 'px,0)';
+        fly.dot.style.opacity = (0.5 + 0.5 * Math.sin(fly.phase)).toFixed(2);
+      });
+    });
+    requestAnimationFrame(moveFireflies);
   }
 
 
@@ -554,5 +734,9 @@
   fillContact();
   initHeader();
   initBooking();
+  initGola();
+  initTimeSwitch();
+  initHeroLights();
+  initFireflies();
   byId('footer-year').textContent = new Date().getFullYear();
 })();

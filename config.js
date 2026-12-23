@@ -76,6 +76,14 @@ window.SITE_CONFIG = {
   HERO_POSTER: "images/hero.jpg",    // picture shown until the video plays
 
 
+  // Lights that glow in the hero: in evening mode, and one by one while scrolling.
+  // Position in % of the whole picture or video: x from the left, y from the top.
+  HERO_LIGHT_SPOTS: [
+    { x: 8.5, y: 14.5 }, { x: 22, y: 19.5 }, { x: 32.7, y: 22.3 }, { x: 43.1, y: 24.7 }, { x: 53.4, y: 26.3 },
+    { x: 63.6, y: 27.4 }, { x: 72.2, y: 27.8 }, { x: 79.6, y: 27.7 }, { x: 86.5, y: 27.1 }, { x: 98.1, y: 27.7 },
+  ],
+
+
   /* ---------------- 5. OUR STORY ----------------
      Two short silent clips side by side, no text under them.
      "alt" is only read aloud to blind visitors. No files = a beige frame. */
@@ -120,10 +128,18 @@ window.SITE_CONFIG = {
      Buttons, heading, form and messages all switch with it.          */
   WAITLIST_MODE: true,
 
+  // Khatlas still free per date (0 to 4), shown under the dates in the form.
+  // 0 = "Full". A date that is not listed shows nothing.
+  SEATS_LEFT: {
+    "2027-01-09": { shiraman: 4, vaalu: 2 },
+    "2027-01-10": { shiraman: 4, vaalu: 4 },
+  },
+
   // Used while WAITLIST_MODE is true
   waitlist: {
     navLabel: "Waitlist",
     button: "Save Me a Khatlo",         // header and hero buttons
+    buttonShort: "Save a Khatlo",       // header button on phones
     heading: "Save Me a Khatlo",
     text: "8 seats per seating. Tell us when, and we'll reach out with details and pricing.",
     eitherSeating: "Either",            // third choice under "Seating"
@@ -133,15 +149,15 @@ window.SITE_CONFIG = {
     sendButton: "Save Me a Khatlo",
     whatsappButton: "Send on WhatsApp",
     whatsappGreeting: "Hello! Please add me to the {name} waitlist.",
-    thankYouTitle: "You're on the list!",
-    thankYouText: "We'll reach out before the next {name} weekend.",
-    againButton: "Add someone else",
+    thankYouTitle: "Your khatlo is saved. {host} will see you soon.",
+    thankYouText: "We'll reach out on WhatsApp with details.",
   },
 
   // Used while WAITLIST_MODE is false
   booking: {
     navLabel: "Book",
     button: "Book a Khatlo",
+    buttonShort: "Book a Khatlo",
     heading: "Book a Khatlo",
     text: "Only 8 seats per seating, every other weekend. Pick your date and seating, and we'll confirm your khatlo.",
     seatHint: "Each khatlo seats two, one on each side of the board.",
@@ -151,7 +167,6 @@ window.SITE_CONFIG = {
     whatsappGreeting: "Hello! I would like to book a khatlo.",
     thankYouTitle: "Thank you, your request is in.",
     thankYouText: "We'll confirm your seats and share the address soon.",
-    againButton: "Make another request",
   },
   web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
 

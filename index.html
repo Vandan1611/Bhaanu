@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!-- ============================================================
        PAGE INFO
@@ -43,7 +43,7 @@
   </svg>
 
   <!-- ============================================================
-       1. HEADER. Over the hero only the sun and moon switch shows (and the menu on wide screens)
+       1. HEADER. On phones it appears after the hero
        ============================================================ -->
   <header id="site-header" class="site-header">
     <a id="brand-link" class="brand" href="#top" data-text="name">Bhaanu</a>
@@ -52,13 +52,7 @@
       <a href="#book" data-text="active.navLabel">Waitlist</a>
       <a id="nav-gatherings" href="#gatherings" data-text="gatherings.navLabel">Gatherings</a>
     </nav>
-    <div class="site-header__end">
-      <div id="time-switch" class="time-switch" role="group" aria-label="Time of day">
-        <button type="button" data-set-time="morning" aria-label="Morning" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg></button>
-        <button type="button" data-set-time="evening" aria-label="Evening" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg></button>
-      </div>
-      <a id="header-book-button" class="button button--small" href="#book"><span class="on-phone" data-text="active.buttonShort">Save a Khatlo</span><span class="on-wide" data-text="active.button">Save Me a Khatlo</span></a>
-    </div>
+    <a id="header-book-button" class="button button--small" href="#book"><span class="on-phone" data-text="active.buttonShort">Save a Khatlo</span><span class="on-wide" data-text="active.button">Save Me a Khatlo</span></a>
   </header>
 
 
@@ -74,6 +68,35 @@
         <p id="hero-tagline-gujarati" class="hero__motto" lang="gu" data-text="taglineGujarati">વસુધૈવ કુટુમ્બકમ્</p>
         <p id="hero-tagline" class="hero__tagline" data-text="tagline">The world is one family.</p>
         <a id="hero-book-button" class="button hero__button" href="#book" data-text="active.button">Save Me a Khatlo</a>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         BRUNCH / DINNER BAR. Switches colors, seating info, form and thali.
+         On phones a copy of the switch docks at the bottom (#time-dock)
+         ============================================================ -->
+    <div id="time-bar" class="time-bar">
+      <div class="time-switch" role="group" aria-label="Brunch or dinner">
+        <button type="button" data-set-time="morning" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span class="time-switch__gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</span> <span class="time-switch__en">(<span data-text="seatings.brunch.english">Brunch</span>)</span></button>
+        <button type="button" data-set-time="evening" aria-pressed="false"><span class="time-switch__gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</span> <span class="time-switch__en">(<span data-text="seatings.dinner.english">Dinner</span>)</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7Z"/></svg></button>
+      </div>
+      <p class="time-bar__note" data-text="thali.barNote">Two ways to visit. Tap to see each.</p>
+      <p id="time-hint" class="time-bar__hint" aria-hidden="true" hidden></p>
+    </div>
+
+
+    <!-- ============================================================
+         THE THALI. Fills up while scrolling. Dishes: THALI_ITEMS in config.js
+         ============================================================ -->
+    <section id="thali" class="thali" aria-label="The thali">
+      <div id="thali-stage" class="thali__stage">
+        <div id="thali-plate" class="thali__plate"><!-- from config.js --></div>
+        <p id="thali-caption" class="thali__caption"></p>
+        <div class="thali__ready">
+          <p class="thali__ready-text" data-text="thali.ready">Your bhaanu is ready.</p>
+          <a id="thali-book" class="button button--small" href="#book" data-text="active.buttonShort">Save a Khatlo</a>
+        </div>
       </div>
     </section>
 
@@ -242,6 +265,10 @@
       </div>
     </section>
   </main>
+
+  <div id="time-dock" class="time-dock"><!-- the switch is copied here by script.js -->
+    <a class="button button--small" href="#book" data-text="active.buttonShort">Save a Khatlo</a>
+  </div>
 
 
   <!-- ============================================================

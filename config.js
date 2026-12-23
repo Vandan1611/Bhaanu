@@ -84,6 +84,38 @@ window.SITE_CONFIG = {
   ],
 
 
+  /* ---------------- THE THALI ----------------
+     Dishes land in this order while scrolling.
+     image    = "" shows a line drawing. For a real dish: a square PNG with a transparent
+                background, seen from above, for example "images/rotlo-top.png"
+     x, y     = middle of the dish on the thali in % (0 = left / top, 100 = right / bottom)
+     size     = width in % of the thali
+     katori   = true draws an empty katori there before the dish lands
+     art      = which line drawing to use while there is no image         */
+  THALI_ITEMS: {
+    dinner: [
+      { name: "Bajri rotlo", caption: "Hot off the chulo.", image: "", x: 38, y: 62, size: 40, art: "rotlo" },
+      { name: "Shaak", caption: "Shaak, just made.", image: "", x: 33, y: 25, size: 21, katori: true, art: "shaak" },
+      { name: "Kadhi", caption: "Kadhi for the soul.", image: "", x: 57, y: 20, size: 21, katori: true, art: "kadhi" },
+      { name: "Gor and ghee", caption: "Gor & ghee.", image: "", x: 66, y: 45, size: 14, art: "gor" },
+      { name: "Chhaas", caption: "Cold chhaas.", image: "", x: 79, y: 36, size: 17, art: "chhaas" },
+      { name: "Papad", caption: "A crisp papad.", image: "", x: 73, y: 66, size: 24, art: "papad" },
+      { name: "Onion and green chilli", caption: "A little heat.", image: "", x: 56, y: 85, size: 16, art: "onion" },
+    ],
+    brunch: [
+      { name: "Bhakri", caption: "Fresh bhakri.", image: "", x: 38, y: 62, size: 40, art: "bhakri" },
+      { name: "Cha", caption: "Cha, just boiled.", image: "", x: 73, y: 36, size: 24, art: "cha" },
+      { name: "Athanu", caption: "{host}'s athanu.", image: "", x: 56, y: 20, size: 15, art: "athanu" },
+      { name: "Dahi", caption: "Cool dahi.", image: "", x: 33, y: 25, size: 21, katori: true, art: "dahi" },
+      { name: "Morning snack", caption: "Something to nibble.", image: "", x: 72, y: 68, size: 24, art: "snack" },
+    ],
+  },
+  thali: {
+    barNote: "Two ways to visit. Tap to see each.",   // under the Brunch / Dinner switch
+    ready: "Your bhaanu is ready.",
+  },
+
+
   /* ---------------- 5. OUR STORY ----------------
      Two short silent clips side by side, no text under them.
      "alt" is only read aloud to blind visitors. No files = a beige frame. */

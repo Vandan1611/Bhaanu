@@ -70,7 +70,7 @@ White, off-white, beige, olive and sagwood brown are at the top of `styles.css`,
 
 ### Rename the seatings
 
-Each seating in section 5 of `config.js` has a `gujarati`, `english` and spoken `name`. The strip shows "વાળુ · Dinner"; form, email and WhatsApp use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
+Each seating in section 5 of `config.js` has a `gujarati`, `english` and spoken `name`. The strip shows "વાળુ · Dinner"; form and email use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
 
 ### Waitlist or booking
 
@@ -102,7 +102,7 @@ If both seatings of a day are listed, the whole day shows as sold out.
 
 ### Turn on the email button ("Save Me a Khatlo" / "Send Request")
 
-Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button asks guests to use WhatsApp.
+Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button says online requests open soon, and nothing is sent. The WhatsApp button under the form is for questions only (`contact` in `config.js`).
 
 The site does not track live bookings. Every request needs a reply from you.
 

@@ -175,6 +175,7 @@
       if (href) { byId(id).href = href; }   // placeholders stay plain text, never a broken link
     }
     var us = whatsappDigits.match(/^1(\d{3})(\d{3})(\d{4})$/);
+    byId('ask-whatsapp').href = 'https://wa.me/' + whatsappDigits + '?text=' + encodeURIComponent(display(config.contact.greeting));
     set('footer-whatsapp', us ? '(' + us[1] + ') ' + us[2] + '-' + us[3] : '+' + whatsappDigits, 'https://wa.me/' + whatsappDigits);
     var instagram = isPlaceholder(config.instagramHandle) ? '' : 'https://instagram.com/' + config.instagramHandle.replace(/^@/, '');
     set('footer-instagram', config.instagramHandle, instagram);
@@ -247,7 +248,7 @@
 
   function pickedSeats() { return Array.from(document.querySelectorAll('.seat[aria-pressed="true"]')); }
   function plural(count, word) { return count + ' ' + word + (count === 1 ? '' : 's'); }
-  // "Shiraman (Brunch)": used in the summary, email and WhatsApp message
+  // "Shiraman (Brunch)": used in the summary and email
   function fullName(seating) { return config.seatings[seating].name + ' (' + config.seatings[seating].english + ')'; }
 
   function buildDates() {
@@ -326,7 +327,6 @@
       byId('field-' + name).addEventListener('input', function () { showError(name, ''); });
     });
     form.addEventListener('submit', function (event) { event.preventDefault(); sendRequest(); });
-    byId('send-whatsapp').addEventListener('click', sendWhatsApp);
     form.reset();
     if (WAITLIST) { initWaitlistFields(); } else { byId('more-details').open = true; }
     refreshBooking();
@@ -463,7 +463,7 @@
     return value === 'either' ? config.waitlist.eitherSeating : fullName(value);
   }
 
-  // What is being sent. The same details go to email and WhatsApp.
+  // What is being sent. The details go to email.
   function requestDetails() {
     var details = WAITLIST ? waitlistDetails() : bookingDetails();
     details.Name = valueOf('name');
@@ -510,7 +510,7 @@
   function sendRequest() {
     if (!checkForm()) { return; }
     if (isPlaceholder(config.web3formsKey)) {
-      setStatus('Online requests are not switched on yet. Please use "' + config.active.whatsappButton + '".', true);
+      setStatus('Online requests open soon. Nothing was sent.', true);
       return;
     }
     var details = requestDetails();
@@ -548,19 +548,11 @@
       byId('booking-thanks').scrollIntoView({ block: 'start' });
     }).catch(function (error) {
       console.error('Web3Forms:', error);
-      setStatus('That did not go through. Please try again, or use "' + config.active.whatsappButton + '".', true);
+      setStatus('That did not go through. Please try again, or message us on WhatsApp.', true);
     }).then(function () {
       button.disabled = false;
       button.textContent = config.active.sendButton;
     });
-  }
-
-  function sendWhatsApp() {
-    if (!checkForm()) { return; }
-    var details = requestDetails();
-    var text = display(config.active.whatsappGreeting) + '\n\n' + Object.keys(details).map(function (key) { return key + ': ' + details[key]; }).join('\n');
-    window.open('https://wa.me/' + whatsappDigits + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
-    setStatus('WhatsApp is opening with your details. Press send there to finish.');
   }
 
 

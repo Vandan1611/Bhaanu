@@ -182,8 +182,6 @@ window.SITE_CONFIG = {
     flexibleDate: "Flexible",           // last choice under "Date"
     moreDetails: "Add details (optional)", // opens email, kids' ages, cradle, dietary notes, message
     sendButton: "Save Me a Khatlo",
-    whatsappButton: "Send on WhatsApp",
-    whatsappGreeting: "Hello! Please add me to the {name} waitlist.",
     thankYouTitle: "Your khatlo is saved. {host} will see you soon.",
     thankYouText: "We'll reach out on WhatsApp with details.",
   },
@@ -198,10 +196,14 @@ window.SITE_CONFIG = {
     seatHint: "Each khatlo seats two, one on each side of the board.",
     confirmText: "This is a request, not a live booking. We'll confirm your seats.",
     sendButton: "Send Request",
-    whatsappButton: "Send on WhatsApp",
-    whatsappGreeting: "Hello! I would like to book a khatlo.",
     thankYouTitle: "Thank you, your request is in.",
     thankYouText: "We'll confirm your seats and share the address soon.",
+  },
+  // WhatsApp button under the form, for questions only
+  contact: {
+    text: "Allergies, baby needs or any other question?",
+    button: "Ask us on WhatsApp",
+    greeting: "Hello! I have a question about {name}.",
   },
   web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
 

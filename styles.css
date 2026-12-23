@@ -9,7 +9,7 @@
     4. Header
     5. Hero
     6. Experience
-    7. Seating cards, little guests, dessert, memories
+    7. Shiraman and Vaalu, little guests, dessert, memories
     8. Waitlist and booking
     9. Footer
    10. Wider screens
@@ -88,7 +88,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .moon { top: 0; right: clamp(.9rem, 3vw, 6rem); width: clamp(3rem, 9vmin, 5.25rem); fill: var(--moonlight); filter: drop-shadow(0 0 1.1rem rgba(250, 240, 210, .55)); opacity: var(--moon); transform: translateY(calc(26vh - 13vh * var(--moon))); }
 
 /* --sun-x and --sun-y are percent of the screen */
-.sun { opacity: calc(1 - var(--night)); top: 0; left: 0; width: 0; height: 0; transform: translate(calc(var(--sun-x) * 1vw), calc(var(--sun-y) * 1vh)); will-change: transform; }
+.sun { opacity: calc(1 - var(--evening)); top: 0; left: 0; width: 0; height: 0; transform: translate(calc(var(--sun-x) * 1vw), calc(var(--sun-y) * 1vh)); will-change: transform; }
 .sun span { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
 .sun__disc { width: clamp(5.5rem, 15vmin, 9rem); aspect-ratio: 1; background: radial-gradient(#FFFFFF 40%, #FDF1E4); }
 .sun__glow { width: clamp(26rem, 85vmin, 52rem); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(249, 228, 210, .95), rgba(249, 228, 210, .4) 45%, transparent); }
@@ -143,6 +143,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .f { fill: var(--white); }
 .w { stroke-width: .7; }
 /* Small khatlo between two sections */
+.divider--dawn { padding-block: 1rem 6rem; background: linear-gradient(transparent, #DCE3E6); }
 .divider { display: flex; align-items: center; justify-content: center; gap: 1.1rem; padding: 0 var(--gutter); }
 .divider::before, .divider::after { content: ""; width: min(5.5rem, 20vw); border-top: 1px solid var(--hairline); }
 .divider svg { width: 4.6rem; height: 3.1rem; }
@@ -180,7 +181,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .steam { opacity: 0; animation: steam 3.9s ease-in-out var(--d) infinite; }
 @keyframes steam { 0% { opacity: 0; transform: translateY(9px); } 35%, 55% { opacity: .85; } 100% { opacity: 0; transform: translateY(-11px); } }
 .hero__title { font-family: var(--font-serif); font-size: clamp(3.1rem, 9svh, 5rem); font-weight: 400; line-height: 1; letter-spacing: .01em; }
-.hero__gujarati { margin-top: .15rem; font-family: var(--font-gujarati); font-size: clamp(1.7rem, 4.4svh, 2.3rem); line-height: 1.25; }
 .hero__motto { margin-top: .5rem; font-family: var(--font-gujarati); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.3; }
 .hero__tagline { margin-top: .3rem; font-size: 1.125rem; line-height: 1.45; text-wrap: balance; }
 .hero__button { margin-top: clamp(.9rem, 2.6svh, 1.6rem); }
@@ -198,20 +198,30 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .steps p { max-width: 30rem; margin-top: .25rem; text-wrap: pretty; }
 
 
-/* ---------------- 7. SEATING CARDS, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
-.meal { position: relative; display: grid; align-content: center; justify-items: center; padding: clamp(3.5rem, 10vw, 6rem) 1rem; }
-.meal--flip { padding-top: 12.5rem; }   /* room for the string lights */
-.card { display: grid; gap: .85rem; width: 100%; max-width: 31rem; padding: 1.75rem 1.4rem; background: var(--white); border: 1px solid var(--hairline); border-radius: var(--radius); }
-.card .section__title { font-size: clamp(1.9rem, 8vw, 2.5rem); }
-.card p { text-wrap: pretty; }
-.card__picture img { width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; }
-.card__line { font-size: 1.25rem; line-height: 1.5; }
-.card__time { padding: .7rem 0; border: solid var(--hairline); border-width: 1px 0; font-family: var(--font-serif); font-size: 1.4rem; line-height: 1.3; }
-.card__notes { display: grid; gap: .3rem; color: var(--ink-soft); }
-.card__dates legend { margin-bottom: .5rem; color: var(--olive); font-weight: 500; }
-.card__dates .date-row + .date-row { margin-top: .6rem; }
-.card .button { margin-top: .5rem; }
-.card__small { color: var(--ink-soft); text-align: center; }
+/* ---------------- 7. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
+/* Two full-height scenes with one drawn treeline */
+.scene { --trees: clamp(8.5rem, 23svh, 15rem); position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + clamp(1.75rem, 6svh, 4rem)) var(--gutter) calc(var(--trees) + 4.5rem); overflow: hidden; background: var(--scene-sky); color: #3B3A30; text-align: center; }
+.scene--brunch { --scene-sky: linear-gradient(#DCE3E6, #F6E7D6 48%, #F3D2B8 82%); --leaf: #F4DDC8; }
+.scene--dinner { --scene-sky: linear-gradient(#F3D2B8, #EEB58E 50%, #E8B4A6 82%); --leaf: #E9B9A3; padding-top: calc(var(--header-height) + clamp(5.5rem, max(15svh, 17.5vw), 18rem)); }   /* room for the lights */
+.scene.has-picture { background: linear-gradient(rgba(250, 243, 233, .76), rgba(250, 243, 233, .3)), var(--picture) center / cover; }   /* light veil keeps the words readable */
+.has-picture .scene__sky, .has-picture .scene__birds { display: none; }
+.scene__sky { position: absolute; z-index: -3; inset: 0 0 calc(var(--trees) * .09); overflow: hidden; }   /* ends at the ground, so the sun sets behind it */
+.scene__sun { position: absolute; top: 0; left: 74%; width: clamp(4.75rem, 13vmin, 7.5rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#FFF1DA, #F9D5A8 55%, #F5C79A 72%); transform: translateY(-20rem); will-change: transform; }
+.scene__sun::before { content: ""; position: absolute; z-index: -1; inset: -170%; border-radius: 50%; background: radial-gradient(closest-side, rgba(250, 214, 172, .85), rgba(250, 214, 172, .35) 45%, transparent); }
+.scene--dinner .scene__sun { left: 26%; }
+.scene__trees { position: absolute; z-index: -1; bottom: 0; left: 0; width: 100%; height: var(--trees); stroke-width: .9; }
+.t { fill: var(--leaf); }
+.scene__birds { position: absolute; z-index: -2; bottom: calc(var(--trees) + 3.25rem); left: 0; width: 6.5rem; opacity: 0; }
+.is-seen .scene__birds { animation: birds 17s linear .6s both; }
+@keyframes birds { 0% { opacity: 0; transform: translate(-7rem, 1rem); } 8%, 90% { opacity: .6; } 50% { transform: translate(48vw, -.25rem); } 100% { opacity: 0; transform: translate(102vw, -1.5rem); } }
+.scene__words { max-width: 30rem; }
+.scene__words p { text-wrap: balance; }
+.scene__line { margin: .9rem 0 .4rem; font-size: 1.25rem; line-height: 1.45; }
+.scene__time { margin-top: .9rem; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.3; }
+.scene__when { margin-top: .15rem; font-size: 1rem; }
+.scene .button { margin-top: 1.25rem; }
+
+.strip { padding: 1.4rem var(--gutter); background: linear-gradient(#F4DDC8, #F3D2B8); color: #3B3A30; line-height: 1.5; text-align: center; text-wrap: balance; }
 
 .little { padding: 1rem var(--gutter) 2rem; }
 .little__inner { display: grid; gap: 1rem; justify-items: center; max-width: 46rem; margin: 0 auto; padding: 1.75rem 1.4rem; background: var(--off-white); border-radius: var(--radius); text-align: center; }
@@ -228,6 +238,12 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .lights .cap { fill: var(--sagwood); }
 .lights .bulb { fill: var(--white); stroke: var(--sagwood); stroke-width: .7; }
 .lights .glow { animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
+.scene .lights { z-index: -1; top: calc(var(--header-height) - .75rem); }
+.scene .glow { opacity: 0; animation: none; }                       /* off until the sun is down */
+.scene .bulb { transition: fill .8s calc(var(--i) * .13s); }
+.is-lit .bulb { fill: #FFF0C9; }
+.is-lit .glow { opacity: 1; animation: light-on .9s ease-out calc(var(--i) * .13s) backwards, twinkle var(--t) ease-in-out calc(var(--i) * .13s + .9s) infinite alternate; }
+@keyframes light-on { from { opacity: 0; } }
 @keyframes twinkle { from { opacity: 1; } to { opacity: .3; } }
 
 .dessert__inner { display: grid; gap: 2.5rem; justify-items: center; text-align: center; }
@@ -304,6 +320,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .book { padding-top: 2.5rem; background: var(--off-white); }
 .book__inner { display: grid; gap: 2.25rem; }
 .book__note { margin-top: 1rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
+.book__note + .book__note { margin-top: .25rem; }
 .book__card { min-width: 0; margin: 0 calc(var(--gutter) * -1 + .75rem); padding: 1.25rem; background: var(--beige); color: var(--ink); border-radius: var(--radius); }
 
 .booking { display: grid; gap: 3rem; }
@@ -402,7 +419,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 /* ---------------- 10. WIDER SCREENS ---------------- */
 @media (min-width: 40rem) {
-  .card { padding: 2.25rem; }
   .little__inner { grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 2rem 2.25rem; text-align: left; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .book__card { margin-inline: 0; padding: 2.5rem; }
@@ -421,10 +437,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
   .steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
   .steps li { grid-template-columns: 1fr; gap: .75rem; align-content: start; }
 
-  /* The sun rises left of the first card and sets right of the second */
-  .meal { min-height: 100svh; padding: 6rem max(var(--gutter), (100vw - var(--content-width)) / 2); justify-items: end; }
-  .meal--flip { justify-items: start; padding-top: clamp(12rem, 24vw, 21rem); }
-
   .dessert__inner { grid-template-columns: auto 20rem; justify-content: center; gap: 4rem; align-items: center; text-align: left; }
   .gola { width: 34rem; margin: 0; }
   .memories__list { grid-template-columns: repeat(4, 1fr); gap: 3rem 1.75rem; }
@@ -438,4 +450,5 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .gola__again { display: none; }
+  .scene__birds { left: 12%; opacity: .6; }
 }

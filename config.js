@@ -20,7 +20,7 @@
     1. Brand
     2. Contact
     3. Upcoming dates and times
-    4. Seating cards (Shiraman and Vaalu)
+    4. Shiraman and Vaalu scenes
     5. Experience, little guests, dessert
     6. Memories
     7. Waitlist and booking
@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
 
   /* ---------------- 1. BRAND ---------------- */
   name: "Bhaanu",                       // also change it in <title> at the top of index.html
-  nameGujarati: "ભાણું",                // shown with the name in the hero and footer
+  nameGujarati: "ભાણું",                // shown with the name in the footer
   taglineGujarati: "વસુધૈવ કુટુમ્બકમ્",   // hero, under the name
   tagline: "The world is one family.",  // also in <title> and description at the top of index.html
   claim: "New Jersey's first Kathiawadi Gujarati supper club",   // in Experience and in the footer
@@ -49,8 +49,8 @@ window.SITE_CONFIG = {
      One line per weekend, every other weekend. date = the SATURDAY, as
      "YEAR-MONTH-DAY"; the Sunday after it is added by itself. Both days
      have both seatings. Past dates disappear on their own.
-     vaaluStart = start time that weekend, for example "4:45 PM". Until it
-     is filled in, visitors only see "Begins at sunset".                */
+     The times go into requests in booking mode (see WAITLIST_MODE). The
+     waitlist does not show them.                                       */
   UPCOMING_DATES: [ // [EDIT] check the weekends. The first one is a guess
     { date: "2027-01-09", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 4:45 PM]" },
     { date: "2027-01-23", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 5:05 PM]" },
@@ -59,7 +59,6 @@ window.SITE_CONFIG = {
     { date: "2027-03-06", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 5:50 PM]" },
     { date: "2027-03-20", shiramanTime: "8–11 AM", vaaluStart: "[e.g. 7:05 PM]" },   // times in brackets are about sunset in NJ
   ],
-  weekendsOnCards: 2,                   // how many weekends each card shows
   closeBookingDaysBefore: 1,            // 1 = no same-day requests. 0 = allow same-day
   timeZone: "America/New_York",
 
@@ -69,35 +68,33 @@ window.SITE_CONFIG = {
   ],
 
 
-  /* ---------------- 4. SEATING CARDS ----------------
+  /* ---------------- 4. SHIRAMAN AND VAALU SCENES ----------------
      "brunch" and "dinner" to the LEFT of the colons are labels the site
-     uses internally. Leave those as they are.
-     Own paintings: add images/sunrise.jpg or images/sunset.jpg and it shows
-     at the top of its card. pictureAlt describes it.                    */
+     uses internally. Leave those as they are.                           */
   seatings: {
     brunch: {
       name: "Shiraman", gujarati: "શિરામણ", english: "Brunch",
       line: "Cha and hot bhakri, with a few morning snacks.",
       ba: "{host} makes hot bhakri, right beside you.",
-      pictureAlt: "Painting of a sunrise",
+      time: "8–11 AM",
     },
     dinner: {
       name: "Vaalu", gujarati: "વાળુ", english: "Dinner",
       line: "Bajri no rotlo and shaak, with condiments, snacks and something sweet.",
       ba: "Bajri no rotlo, fresh off the chulo.",
       time: "Begins at sunset",
-      pictureAlt: "Painting of a sunset",
     },
   },
-  // On both cards
-  cards: {
-    food: "All vegetarian. Authentic Kathiawadi.",
-    seats: "8 seats. No rush, stay as long as the conversation goes.",
-    datesTitle: "Next dates",
-    noDates: "New dates coming soon.",
+  scenes: {
+    when: "Every other weekend, Saturday & Sunday.",
     button: "Save a Khatlo for",        // followed by Shiraman or Vaalu
-    pricing: "Pricing shared when we reach out.",
+    strip: "All vegetarian · Authentic Kathiawadi · 8 seats · No rush, stay as long as the conversation goes.",   // between the two scenes
   },
+
+  // Own picture instead of the drawn sky, for example "images/sunrise.jpg".
+  // Empty = drawn sky. The trees and string lights stay on top either way.
+  SHIRAMAN_IMAGE: "",
+  VAALU_IMAGE: "",
 
 
   /* ---------------- 5. EXPERIENCE, LITTLE GUESTS, DESSERT ---------------- */
@@ -149,6 +146,7 @@ window.SITE_CONFIG = {
     button: "Save Me a Khatlo",         // header and hero buttons
     heading: "Save Me a Khatlo",
     text: "8 seats per seating. Tell us when, and we'll reach out with details and pricing.",
+    pricing: "Pricing shared when we reach out.",
     note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
     eitherSeating: "Either",            // third choice under "Seating"
     datesInForm: 2,                     // how many upcoming dates the form offers

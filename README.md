@@ -27,18 +27,20 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 | File | What it is |
 |---|---|
-| `config.js` | All text, contact details, painting crops, form wording, sold-out seatings |
+| `config.js` | All text, contact details, pictures, form wording, sold-out seatings |
 | `index.html` | Page structure and the line art |
 | `styles.css` | Look. Colors, fonts and spacing are at the top, in block 1 |
 | `script.js` | Scroll light, waitlist, booking |
-| `images/` | Your paintings, their placeholders, and the gola machine |
+| `images/` | Tab icon and your own pictures |
 | `docs/artwork/` | The untouched original drawings |
 
 ### Drawings
 
 All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the divider, step icon and footer) and reused. `images/favicon.svg` is the browser tab icon.
 
-Own paintings are optional: add `images/sunrise.jpg` or `images/sunset.jpg` (landscape, about 1600 px wide, under 500 KB) and it shows at the top of the Shiraman or Vaalu card.
+The treeline (`#treeline`) is one drawing used in both the Shiraman and Vaalu scenes.
+
+Own pictures are optional: put the file in `images/` and its path in `SHIRAMAN_IMAGE` or `VAALU_IMAGE` in `config.js`. It replaces the drawn sky; the trees and string lights stay on top. About 1600 px wide, under 500 KB, with a calm upper half where the words go.
 
 `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs. The page no longer uses them.
 
@@ -52,7 +54,7 @@ White, off-white, beige, olive and sagwood brown are at the top of `styles.css`,
 
 ### Rename the seatings
 
-Each seating in `config.js` has a `gujarati`, `english` and spoken `name`. Cards show "વાળુ · Dinner"; buttons, form, email and WhatsApp use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
+Each seating in `config.js` has a `gujarati`, `english` and spoken `name`. The scenes show "વાળુ · Dinner"; buttons, form, email and WhatsApp use "Vaalu (Dinner)". Inside `config.js` the seatings are called `brunch` and `dinner`, so use those two words in `soldOut`.
 
 ### Waitlist or booking
 
@@ -76,9 +78,9 @@ If both seatings of a day are listed, the whole day shows as sold out.
 
 ### Dates
 
-`UPCOMING_DATES` in section 3 of `config.js` has one line per weekend. `date` is the Saturday; the Sunday is added by itself. The cards show the next two weekends, the form offers the next two dates plus "Flexible", and past dates disappear on their own. Add new lines before the list runs out.
+`UPCOMING_DATES` in section 3 of `config.js` has one line per weekend. `date` is the Saturday; the Sunday is added by itself. The form offers the next two dates plus "Flexible", and past dates disappear on their own. Add new lines before the list runs out.
 
-`vaaluStart` is the dinner start time for that weekend. While it is still a `[placeholder]`, visitors only see "Begins at sunset".
+`datesInForm` in section 7 sets how many dates the form offers. The times are used in booking mode only.
 
 `closeBookingDaysBefore: 1` stops same-day requests. Set it to `0` to allow them.
 
@@ -90,7 +92,7 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The background is one day: sunrise behind Shiraman, sunset behind Vaalu, then night with moon and stars at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
+The page is one day. Shiraman and Vaalu are full-height scenes with their own sky: the sun rises from behind the trees in the first, sets behind them in the second, and then the string lights come on (`initScenes` in `script.js`). Night with moon and stars follows at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
 
 ## Good to know
 

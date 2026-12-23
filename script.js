@@ -5,8 +5,8 @@
    CONTENTS
     1. Helpers
     2. Fill the page from config.js
-    3. Upcoming dates and seating cards
-    4. Header and the sky
+    3. Upcoming dates and seating buttons
+    4. Header, the sky, Shiraman and Vaalu scenes
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
     7. Fade-in, footer year
@@ -124,7 +124,7 @@
   }
 
 
-  /* ---------------- 3. UPCOMING DATES AND SEATING CARDS ----------------
+  /* ---------------- 3. UPCOMING DATES AND SEATING BUTTONS ----------------
      Dates are handled as plain calendar days ("2027-01-30") so a visitor
      in another time zone still sees the right day. */
   var DAY = 86400000;
@@ -169,46 +169,15 @@
 
   var weekends = upcomingWeekends();
 
-  function fillCard(key) {
-    var seating = config.seatings[key];
-    var shown = weekends.slice(0, config.weekendsOnCards);
-    var times = shown.length ? shown[0][0].times : {};
-    byId(key + '-time').textContent = seating.time || times.brunch || '';
-    byId(key + '-button').textContent = config.cards.button + ' ' + seating.name;
-    if (byId(key + '-painting')) { byId(key + '-painting').alt = seating.pictureAlt; }
-
-    if (!shown.length) { byId(key + '-dates').append(make('p', {}, config.cards.noDates)); }
-    var picked = false;
-    shown.forEach(function (days) {
-      byId(key + '-dates').append(make('div', { class: 'date-row' }, days.map(function (day) {
-        var input = make('input', { type: 'radio', name: key + '-date', id: key + '-' + day.id, value: day.id });
-        input.disabled = isSoldOut(day.id, key);
-        if (!input.disabled && !picked) { input.checked = picked = true; }   // the next open date
-        return make('div', { class: 'choice' }, [input, make('label', { for: input.id }, [
-          make('strong', {}, day.short),
-          key === 'dinner' && day.times.dinner ? make('small', {}, day.times.dinner) : null,
-          make('em', { class: 'choice__sold' }, 'Sold out')
-        ])]);
-      })));
-    });
-  }
-
-  // "Save a Khatlo for Vaalu": fills in the seating and date, then the link scrolls to the form
-  function initCards() {
-    fillCard('brunch');
-    fillCard('dinner');
+  // "Save a Khatlo for Vaalu": fills in the seating, then the link scrolls to the form
+  function initSeatingButtons() {
     document.querySelectorAll('.js-save').forEach(function (button) {
+      var key = button.dataset.seating;
+      button.textContent = config.scenes.button + ' ' + config.seatings[key].name;
       button.addEventListener('click', function () {
-        var key = button.dataset.seating;
-        var picked = document.querySelector('input[name="' + key + '-date"]:checked');
         if (!byId('booking-thanks').hidden) { startAgain(); }
-        if (WAITLIST) {
-          byId('prefer-' + key).checked = true;
-          pickDate(picked ? picked.value : 'flexible');
-        } else {
-          if (picked) { byId('date-' + picked.value).click(); }
-          if (!byId('seating-' + key).disabled) { byId('seating-' + key).click(); }
-        }
+        if (WAITLIST) { byId('prefer-' + key).checked = true; }
+        else if (!byId('seating-' + key).disabled) { byId('seating-' + key).click(); }
       });
     });
   }
@@ -231,9 +200,9 @@
     function target() {
       var y = window.scrollY;
       function centered(id) { var box = byId(id).getBoundingClientRect(); return box.top + y + box.height / 2 - window.innerHeight / 2; }
-      // Dawn in the hero, sunrise at Brunch, sunset at Dinner, night from Dessert on
-      var stops = [[0, 0.02], [centered('brunch') - window.innerHeight * 0.35, 0.05], [centered('brunch') + window.innerHeight * 0.15, 0.11],
-        [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [centered('dessert') - window.innerHeight * 0.3, 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
+      // Dawn until the Shiraman scene. The two scenes have their own sky. Night after them
+      var stops = [[0, 0.02], [centered('brunch'), 0.02],
+        [centered('dinner'), 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
       for (var i = 1; i < stops.length; i++) {
         if (y <= stops[i][0] || i === stops.length - 1) {
           var before = stops[i - 1];
@@ -271,6 +240,52 @@
     window.addEventListener('resize', request);
     window.addEventListener('load', request);
     request();
+  }
+
+
+  /* Shiraman: the sun comes up from behind the trees. Vaalu: it sinks behind them, and once
+     it is down the string lights come on one by one. Scrolling moves the sun, softly. */
+  function initScenes() {
+    [['brunch', config.SHIRAMAN_IMAGE], ['dinner', config.VAALU_IMAGE]].forEach(function (entry) {
+      var scene = byId(entry[0]);
+      if (!isPlaceholder(entry[1])) {
+        scene.classList.add('has-picture');
+        scene.style.setProperty('--picture', 'url("' + new URL(entry[1], document.baseURI).href + '")');
+      }
+      var sky = scene.querySelector('.scene__sky');
+      var sun = scene.querySelector('.scene__sun');
+      var trees = scene.querySelector('.scene__trees');
+      var rising = entry[0] === 'brunch';
+      var done = null;   // 0 = not started, 1 = sun in its final place
+      var running = false;
+      var last = 0;
+
+      function goal() {
+        if (reduceMotion.matches) { return 1; }
+        var start = 0.5;   // top of the scene, as a part of the screen height
+        return Math.min(1, Math.max(0, (start - scene.getBoundingClientRect().top / window.innerHeight) / (start - 0.12)));
+      }
+      function step(now) {
+        var target = goal();
+        var ease = 1 - Math.exp(-Math.min(50, now - last) / 750);   // the sun takes about 2 seconds to catch up
+        last = now;
+        done = done === null || reduceMotion.matches ? target : done + (target - done) * ease;
+        var height = sky.clientHeight;
+        var below = height + sun.offsetHeight * 0.6;
+        var from = rising ? below : height * 0.36;
+        var to = rising ? height - trees.clientHeight * 1.02 : below;
+        sun.style.transform = 'translate(-50%, -50%) translateY(' + (from + (to - from) * done).toFixed(1) + 'px)';
+        if (done > 0.3) { scene.classList.add('is-seen'); }          // birds, once
+        if (!rising) { scene.classList.toggle('is-lit', done > (scene.classList.contains('is-lit') ? 0.8 : 0.96)); }
+        running = Math.abs(target - done) > 0.0005;
+        if (running) { requestAnimationFrame(step); }
+      }
+      function request() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+      window.addEventListener('scroll', request, { passive: true });
+      window.addEventListener('resize', request);
+      window.addEventListener('load', request);
+      request();
+    });
   }
 
 
@@ -410,18 +425,17 @@
     return [].concat.apply([], weekends).find(function (day) { return day.id === id; });
   }
 
-  // Date chips: the next dates, then "Flexible". A later date picked on a card gets its own chip.
-  function pickDate(chosen) {
+  // Date chips: the next dates, then "Flexible"
+  function fillDateChips() {
     var days = [].concat.apply([], weekends)
       .filter(function (day) { return !(isSoldOut(day.id, 'brunch') && isSoldOut(day.id, 'dinner')); })
       .slice(0, config.waitlist.datesInForm);
-    if (chosen !== 'flexible' && !days.some(function (day) { return day.id === chosen; })) { days.push(findDay(chosen)); }
     var chips = days.map(function (day) { return [day.id, day.short]; }).concat([['flexible', config.waitlist.flexibleDate]]);
-    byId('when-options').replaceChildren.apply(byId('when-options'), chips.map(function (chip) {
+    chips.forEach(function (chip) {
       var input = make('input', { type: 'radio', name: 'when', id: 'when-' + chip[0], value: chip[0] });
-      input.checked = chip[0] === chosen;
-      return make('div', { class: 'choice' }, [input, make('label', { for: input.id }, chip[1])]);
-    }));
+      input.defaultChecked = chip[0] === 'flexible';
+      byId('when-options').append(make('div', { class: 'choice' }, [input, make('label', { for: input.id }, chip[1])]));
+    });
   }
 
   // − and + stop at their limits. Kids' ages are asked only when kids are coming
@@ -443,7 +457,7 @@
         refreshGuests();
       });
     });
-    pickDate('flexible');
+    fillDateChips();
     refreshGuests();
   }
 
@@ -595,7 +609,7 @@
 
   function startAgain() {
     form.reset();
-    if (WAITLIST) { pickDate('flexible'); refreshGuests(); byId('more-details').open = false; }
+    if (WAITLIST) { refreshGuests(); byId('more-details').open = false; }
     booking.day = booking.seating = null;
     pickedSeats().forEach(function (seat) { seat.setAttribute('aria-pressed', 'false'); });
     refreshSeatings();
@@ -629,7 +643,8 @@
   fillContact();
   initScroll();
   initBooking();
-  initCards();
+  initSeatingButtons();
+  initScenes();
   initGola();
   initFadeIn();
   byId('footer-year').textContent = new Date().getFullYear();

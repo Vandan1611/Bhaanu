@@ -6,10 +6,9 @@
     1. Helpers
     2. Fill the page from config.js
     3. Upcoming dates and seating buttons
-    4. Header, the sky, Shiraman and Vaalu scenes
+    4. Header, Shiraman and Vaalu scenes
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
-    7. Fade-in, footer year
    ================================================================== */
 (function () {
   'use strict';
@@ -168,160 +167,30 @@
   }
 
 
-  /* ---------------- 4. HEADER AND THE SKY ----------------
-     time = time of day: 0 sunrise, 0.5 noon, 1 sunset, 1.2 on is
-     night. Scrolling sets it and the sky glides after it. */
-  function initScroll() {
-    var root = document.documentElement;
-    var sky = byId('sky');
-    var sun = sky.querySelector('.sun');
-    var moon = sky.querySelector('.moon');
-    var layers = Array.from(sky.querySelectorAll('[data-sky]'));
-    var page = {};        // where things are on the page, measured once and not on every frame
-    var time = null;      // null = jump straight to the right place
-    var spot = null;      // where the sun is now: { x, y }
-    var running = false;
-    var last = 0;
+  /* ---------------- 4. HEADER, SHIRAMAN AND VAALU SCENES ---------------- */
+  // On phones the header slides in after the hero
+  function initHeader() {
+    var hero = byId('hero');
+    function update() { byId('site-header').classList.toggle('is-past-hero', hero.getBoundingClientRect().bottom < window.innerHeight * 0.4); }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
 
-    function limit(value) { return Math.min(1, Math.max(0, value)); }
-    function smooth(from, to, value) { var t = limit((value - from) / (to - from)); return t * t * (3 - 2 * t); }
-
-    function measure() {
-      // offsetTop ignores the small fade-in shift, so a line still fading in is measured right
-      function box(id) {
-        var element = byId(id), top = 0, left = 0;
-        for (var part = element; part; part = part.offsetParent) { top += part.offsetTop; left += part.offsetLeft; }
-        return { top: top, bottom: top + element.offsetHeight, left: left, right: left + element.offsetWidth, middle: top + element.offsetHeight / 2 };
-      }
-      page = {
-        width: window.innerWidth, height: window.innerHeight, sky: sky.clientHeight, end: root.scrollHeight,
-        radius: sky.querySelector('.sun__disc').offsetWidth / 2,
-        hero: box('hero'), brunch: box('brunch'), brunchWords: box('brunch-words'), strip: box('both-seatings'),
-        dinner: box('dinner'), dinnerWords: box('dinner-words'), dessert: box('dessert'), gola: box('gola').top
-      };
-      var half = page.height / 2, high = page.height;
-      // Dawn in the hero, sunrise at Shiraman, day, sunset at Vaalu, night from Dessert on
-      page.stops = [[0, 0.02], [page.brunch.middle - half - high * 0.35, 0.05], [page.brunch.middle - half + high * 0.15, 0.11],
-        [page.dinner.middle - half - high * 0.15, 0.94], [page.dinner.middle - half + high * 0.2, 0.97],
-        [Math.min(page.gola - high * 0.3, page.dessert.middle - half), 1.25], [page.end - high, 1.4]];
-    }
-
-    // Which time belongs to a scroll position
-    function timeAt(y) {
-      var stops = page.stops;
-      for (var i = 1; i < stops.length; i++) {
-        if (y <= stops[i][0] || i === stops.length - 1) {
-          var before = stops[i - 1];
-          return before[1] + (stops[i][1] - before[1]) * limit((y - before[0]) / Math.max(1, stops[i][0] - before[0]));
-        }
-      }
-    }
-
-    function show(element, opacity) {
-      var value = opacity.toFixed(3);
-      if (element.shown === value) { return; }
-      element.shown = value;
-      element.style.opacity = value;
-      element.style.visibility = opacity < 0.002 ? 'hidden' : 'visible';
-    }
-
-    function paint() {
-      var light = {
-        day: smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time)),
-        evening: smooth(0.5, 0.84, time),
-        night: smooth(0.98, 1.22, time)
-      };
-      light.clouds = 1 - 0.85 * light.night;
-      layers.forEach(function (layer) { show(layer, light[layer.dataset.sky]); });
-      var up = smooth(1.08, 1.3, time);
-      show(moon, up);
-      moon.style.transform = 'translate3d(0,' + (page.sky * (0.26 - 0.13 * up)).toFixed(1) + 'px,0)';
-      root.classList.toggle('is-night', light.night > 0.45);   // light text
-    }
-
-    // One sun for the whole page. It comes up from the hills at Shiraman, crosses the sky
-    // in between, and goes down behind the hills at Vaalu.
-    function sunAt(y) {
-      var high = page.height;
-      var from = page.brunch.top, to = page.dinner.top - high * 0.04;
-      var rest = Math.max(page.dinner.top, page.dinner.bottom - high);   // Vaalu fills the screen
-      var across = smooth(from, to, y);
-      if (reduceMotion.matches) { across = across < 0.5 ? 0 : 1; }       // no journey, only the two places
-      var rise = reduceMotion.matches ? 0 : 1 - smooth(from - high * 0.5, from, y);
-      var set = reduceMotion.matches ? 0 : smooth(rest + high * 0.08, rest + high * 0.42, y);
-      return {
-        x: page.width * (0.19 + 0.63 * across),
-        y: page.sky * (0.62 + 0.07 * across - 0.4 * Math.sin(Math.PI * across) + 0.3 * rise + 0.25 * set)
-      };
-    }
-
-    // Open sky between the sun and a block of words, in pixels. Below 0 they touch
-    function distance(box, y) {
-      if (box.left > spot.x + page.radius + 10 || box.right < spot.x - page.radius - 10) { return 999; }
-      return Math.max(box.top - y - spot.y, spot.y - (box.bottom - y)) - page.radius;
-    }
-
-    function moveSun(y, ease, passed) {
-      var goal = sunAt(y);
-      if (!spot) { spot = goal; }
-      spot.x += (goal.x - spot.x) * ease;
-      spot.y += (goal.y - spot.y) * ease;
-
-      // The sun is never behind words: Shiraman's stay above it, and the strip and
-      // Vaalu's words step aside while it passes, then come back
-      var light = 1 - smooth(1.0, 1.12, time);
-      var calm = true;
-      if (reduceMotion.matches) {
-        var first = goal.x < page.width / 2;
-        var clear = Math.min(distance(page.brunchWords, y), distance(page.strip, y), distance(page.dinnerWords, y));
-        light = clear > 2 && y > page.brunch.top - 40 && (first || y < page.dessert.top) ? light : 0;
-      } else {
-        if (distance(page.brunchWords, y) < 10) { spot.y = Math.max(spot.y, Math.min(page.sky * 0.92, page.brunchWords.bottom - y + page.radius + 10)); }
-        [['both-seatings', page.strip], ['dinner-words', page.dinnerWords]].forEach(function (entry) {
-          var element = byId(entry[0]);
-          var ahead = entry[1].top - y > spot.y;   // still coming up from below: make way early
-          var wanted = distance(entry[1], y) > (ahead ? page.height * 0.1 : 5) ? 1 : 0;
-          var now = element.light === undefined ? wanted : element.light;
-          now += (wanted - now) * (1 - Math.exp(-passed / (wanted ? 260 : 45)));   // gone fast, back softly
-          if (Math.abs(wanted - now) < 0.004) { now = wanted; } else { calm = false; }
-          element.light = now;
-          element.style.opacity = now.toFixed(3);
-        });
-      }
-      show(sun, light);
-      sun.style.transform = 'translate3d(' + spot.x.toFixed(1) + 'px,' + spot.y.toFixed(1) + 'px,0)';
-      return calm && Math.abs(goal.y - spot.y) < 0.2 && Math.abs(goal.x - spot.x) < 0.2;
-    }
-
-    function step(now) {
-      var y = window.scrollY;
-      var goal = timeAt(y);
-      var passed = Math.min(50, Math.max(0, now - last));
-      last = now;
-      var jump = time === null || reduceMotion.matches;
-      // Glide at the same pace on every phone, also on 120 Hz screens
-      time = jump ? goal : time + (goal - time) * (1 - Math.exp(-passed / 260));
-      paint();
-      var settled = moveSun(y, jump ? 1 : 1 - Math.exp(-passed / 300), passed);
-      running = !(settled && Math.abs(goal - time) < 0.0005);
-      if (running) { requestAnimationFrame(step); }
-    }
-
-    function request() {
-      byId('site-header').classList.toggle('is-past-hero', page.hero.bottom - window.scrollY < page.height * 0.4);
-      if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
-    }
-    function refresh() { measure(); request(); }
-
-    measure();
-    window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('load', refresh);
-    // The address bar of a phone changes the height while scrolling: not a reason to measure again
-    window.addEventListener('resize', function () {
-      if (window.innerWidth !== page.width || Math.abs(window.innerHeight - page.height) > 160) { refresh(); }
+  /* The sun of a scene rises or sets while that scene is on screen. .is-here starts the
+     CSS movement once the hills come into view. When the whole scene has left the screen
+     the sun goes back to its start, so it plays again on the next visit. */
+  function initSuns() {
+    if (!('IntersectionObserver' in window)) { return; }   // the sun just stands still
+    document.documentElement.classList.add('has-script');
+    document.querySelectorAll('.scene').forEach(function (scene) {
+      new IntersectionObserver(function (entries) {
+        if (entries[entries.length - 1].isIntersecting) { scene.classList.add('is-here'); }
+      }, { threshold: scene.id === 'brunch' ? 0.02 : 0.3 }).observe(scene.querySelector('.hills'));
+      new IntersectionObserver(function (entries) {
+        if (!entries[entries.length - 1].isIntersecting) { scene.classList.remove('is-here'); }
+      }).observe(scene);
     });
-    if ('ResizeObserver' in window) { new ResizeObserver(refresh).observe(document.body); }
-    request();
   }
 
 
@@ -666,31 +535,15 @@
   }
 
 
-  /* ---------------- 7. FADE-IN, FOOTER YEAR ---------------- */
-  function initFadeIn() {
-    if (reduceMotion.matches || !('IntersectionObserver' in window)) { return; }
-    document.documentElement.classList.add('has-fade');
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);   // fade once, then stop watching
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll('.fade-in').forEach(function (item) { observer.observe(item); });
-  }
-
-
   /* ---------------- START ---------------- */
   fillText();
   fillMemories();
   fillContact();
-  initScroll();
+  initHeader();
+  initSuns();
   initBooking();
   initSeatingButtons();
   initScenes();
   initGola();
-  initFadeIn();
   byId('footer-year').textContent = new Date().getFullYear();
 })();

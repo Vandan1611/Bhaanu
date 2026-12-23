@@ -5,14 +5,14 @@
    CONTENTS
     1. Design tokens  <- change colors, fonts, spacing here
     2. Reset and base
-    3. Shared pieces (sky, headings, buttons, line art)
+    3. Shared pieces (hills, sun, night, headings, buttons, line art)
     4. Header
     5. Hero
     6. Shiraman and Vaalu, little guests, dessert, memories
     7. Waitlist and booking
     8. Footer
     9. Wider screens
-   10. Fade-in and reduced motion
+   10. Reduced motion
    ================================================================== */
 
 
@@ -31,11 +31,11 @@
   --olive-dark: #585C41;      /* button hover, links on beige */
   --hairline: rgba(139, 106, 78, .38);
 
-  /* The sky behind everything, top to horizon. Light all day, night only at Dessert */
+  /* The skies, top to bottom. Each one starts in the color the section above ends in */
   --morning: linear-gradient(#FFFFFF, #FAF8F4 45%, #F6E8DA 76%);
-  --daylight: linear-gradient(#FFFFFF, #FAF8F4 75%);
-  --evening-light: linear-gradient(#E9E1D3, #F3D2B8 48%, #D9D6DE 82%);   /* dusk */
-  --night-sky: linear-gradient(#1D2536, #2B3650 45%, #4B4F66 76%);
+  --sunrise: linear-gradient(#E9E1D3, #FAF6EF 24%, #F8E6D5 66%);
+  --sunset: linear-gradient(#E9E1D3, #F6DCC4 38%, #F4C49D 72%);
+  --night-sky: linear-gradient(#C9A487, #94695C 5rem, #4A4358 10rem, #1D2536 16rem, #2B3650);
   --moonlight: #FAF6EA;       /* moon, stars, and text at night */
 
   /* Fonts */
@@ -74,39 +74,26 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 3. SHARED PIECES ---------------- */
-.sky { position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
-.sky > * { position: absolute; }
-.sky__light { inset: 0; }
-.sky__light--morning { background: var(--morning); }
-.sky__light--day { background: var(--daylight); }
-.sky__light--evening { background: var(--evening-light); }
-
-.sky__light--night { background: var(--night-sky); }
-
-/* script.js fades these in and out. will-change lets the phone's graphics chip do it */
-[data-sky] { opacity: 0; visibility: hidden; will-change: opacity; }
-.stars { inset: 0; fill: var(--moonlight); }
-.stars svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.twinkle { animation: twinkle 3.2s ease-in-out infinite alternate; will-change: opacity; }
-.twinkle--2 { animation-duration: 4.3s; animation-delay: -2s; }
-.moon { top: 0; right: clamp(.9rem, 3vw, 6rem); width: clamp(3rem, 9vmin, 5.25rem); fill: var(--moonlight); filter: drop-shadow(0 0 1.1rem rgba(250, 240, 210, .55)); opacity: 0; will-change: transform, opacity; }
-
-.sun { top: 0; left: 0; width: 0; height: 0; opacity: 0; will-change: transform, opacity; }
+.hills { position: absolute; bottom: 0; left: 0; width: 100%; max-width: none; height: 34%; --hill-back: #F4EFE6; --hill-middle: #EEE7DB; --hill-front: #E9E1D3; }
+.sun { position: absolute; width: 0; height: 0; }
 .sun span { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
-.sun__disc { width: clamp(5.5rem, 15vmin, 9rem); aspect-ratio: 1; background: radial-gradient(#FFFFFF 40%, #FDF1E4); }
-.sun__glow { width: clamp(26rem, 85vmin, 52rem); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(249, 228, 210, .95), rgba(249, 228, 210, .4) 45%, transparent); }
-.sun__glow--evening { background: radial-gradient(closest-side, rgba(255, 238, 222, .95), rgba(248, 218, 194, .5) 45%, transparent); }
+.sun__disc { width: 5.5rem; height: 5.5rem; background: radial-gradient(#FFFFFF 40%, #FDF1E4); }
+.sun__glow { width: 24rem; height: 24rem; background: radial-gradient(closest-side, rgba(255, 246, 236, .95), rgba(250, 222, 198, .55) 45%, rgba(250, 222, 198, 0)); }
 
-.cloud { width: 46rem; height: 7rem; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), transparent); animation: drift 70s ease-in-out infinite alternate; }
+.cloud { position: absolute; width: 46rem; height: 7rem; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); animation: drift 70s ease-in-out infinite alternate; }
 .cloud--1 { top: 20%; left: -12rem; }
 .cloud--2 { top: 42%; right: -16rem; animation-duration: 95s; animation-direction: alternate-reverse; }
 @keyframes drift { from { transform: translateX(-6vw); } to { transform: translateX(22vw); } }
 
-.hills { bottom: 0; left: 0; width: 100%; max-width: none; height: 34%; }
+.night { position: relative; isolation: isolate; overflow: hidden; background: var(--night-sky); }
+.night__sky { position: absolute; z-index: -1; inset: 12rem 0 0; }
+.night__sky > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--moonlight); }
+.twinkle { animation: twinkle 3.2s ease-in-out infinite alternate; }
+.twinkle--2 { animation-duration: 4.3s; animation-delay: -2s; }
+.moon { position: absolute; top: 1.5rem; right: clamp(1.25rem, 8vw, 9rem); width: clamp(3rem, 9vmin, 5.25rem); fill: var(--moonlight); filter: drop-shadow(0 0 1.1rem rgba(250, 240, 210, .55)); }
 /* Words that sit straight on the night sky. The shadow keeps stars out of the letters */
-.dessert, .memories { transition: color .35s; }
-.is-night .dessert, .is-night .memories { color: var(--moonlight); text-shadow: 0 0 .35rem #2B3348, 0 0 .35rem #2B3348, 0 0 .6rem #2B3348; }
-.is-night .memory, .is-night .gola__again { text-shadow: none; }
+.dessert, .memories { color: var(--moonlight); text-shadow: 0 0 .35rem #2B3348, 0 0 .35rem #2B3348, 0 0 .6rem #2B3348; }
+.memory, .gola__again { text-shadow: none; }
 
 .section { padding: var(--section-space) var(--gutter); }
 .section__inner { max-width: var(--content-width); margin: 0 auto; }
@@ -147,7 +134,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .divider { display: flex; align-items: center; justify-content: center; gap: 1.1rem; padding: 0 var(--gutter); }
 .divider::before, .divider::after { content: ""; width: min(5.5rem, 20vw); border-top: 1px solid var(--hairline); }
 .divider svg { width: 4.6rem; height: 3.1rem; }
-.divider--book { padding-top: 12rem; padding-bottom: 1rem; background: linear-gradient(transparent, #D9D6DE 5rem, #F3E2D4 8rem, var(--off-white) 11rem); }
+.divider--book { padding-top: 12rem; padding-bottom: 1rem; background: linear-gradient(#2B3650, #7C6670 3.5rem, #E5C2A6 7rem, var(--off-white) 11rem); }
 
 
 /* ---------------- 4. HEADER ---------------- */
@@ -175,8 +162,8 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 5. HERO ---------------- */
-.hero { position: relative; display: grid; align-content: center; justify-items: center; gap: clamp(1.25rem, 4svh, 2.5rem); min-height: 100svh; padding: clamp(6.5rem, 17svh, 10rem) var(--gutter) 2.5rem; text-align: center; }
-.hero .lights { top: 0; }
+.hero { position: relative; isolation: isolate; background: var(--morning); display: grid; align-content: center; justify-items: center; gap: clamp(1.25rem, 4svh, 2.5rem); min-height: 100svh; padding: 2.5rem var(--gutter); text-align: center; }
+.hero .hills { z-index: -1; }
 .hero__khatlo { width: min(100%, 58svh, 42rem); min-width: min(100%, 17rem); height: auto; }
 .steam { opacity: 0; animation: steam 3.9s ease-in-out var(--d) infinite; }
 @keyframes steam { 0% { opacity: 0; transform: translateY(9px); } 35%, 55% { opacity: .85; } 100% { opacity: 0; transform: translateY(-11px); } }
@@ -190,19 +177,42 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 6. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
-/* Two full-height scenes. The hills and the sun are the sky behind the page; the words stay
-   in the upper part, and script.js keeps the sun in the open space below or beside them */
-.scene { position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + clamp(1.75rem, 6svh, 4rem)) var(--gutter) 42svh; color: #3B3A30; text-align: center; }
-.scene--dinner { padding-top: calc(var(--header-height) + clamp(4.75rem, max(10.5svh, 17.5vw), 18rem)); }   /* room for the lights */
+/* Each scene fills the screen below the header: words in the upper half, sun and hills in
+   the lower half. The scenery belongs to its section and scrolls with it. script.js adds
+   .is-here while the lower half is on screen, and that starts the sunrise or sunset */
+.scene { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: start; justify-items: center; min-height: max(32rem, calc(100vh - var(--header-height))); min-height: max(32rem, calc(100svh - var(--header-height))); padding: clamp(1.25rem, 5svh, 4rem) 1rem 16rem; background: var(--sunrise); color: #3B3A30; text-align: center; }
+.scene--dinner { padding-top: clamp(3.6rem, 9svh, 7rem); background: var(--sunset); }   /* room for the lights */
+.scene__sky { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.scene .sun { top: 61%; left: 24%; }
+.scene--dinner .sun { top: 72%; left: 70%; }
+.scene--dinner .sun__disc { background: #E8854A; }
+.scene--dinner .sun__glow { background: radial-gradient(closest-side, #F2B184 24%, rgba(242, 177, 132, .55) 50%, rgba(242, 177, 132, 0)); }
+.scene--dinner .hills { --hill-back: #D9B79A; --hill-middle: #D1AE91; --hill-front: #C9A487; }
+@media (prefers-reduced-motion: no-preference) {
+  .has-script .scene--brunch:not(.is-here) .sun { transform: translateY(9svh); }   /* just peeking over the hills */
+  .has-script .scene--dinner:not(.is-here) .sun { transform: translateY(-3.5rem); }   /* still above them */
+  .scene.is-here .sun { transition: transform 2.6s cubic-bezier(.25, .4, .4, 1); }
+}
+@media (max-height: 620px) and (max-width: 40rem) {   /* small iPhones */
+  .scene { padding-top: 1rem; }
+  .scene--dinner { padding-top: 2.9rem; }
+  .scene .section__title { font-size: 1.65rem; }
+  .scene__words p, .scene__words .scene__line { font-size: 1rem; line-height: 1.3; }
+  .scene__words .scene__time { margin-top: .25rem; font-size: 1.3rem; }
+  .scene .button { min-height: 2.75rem; margin-top: .5rem; }
+}
+.scene.has-picture .scene__sky { display: none; }
 .scene.has-picture { background: linear-gradient(rgba(250, 243, 233, .76), rgba(250, 243, 233, .3)), var(--picture) center / cover; }   /* light veil keeps the words readable */
 .scene__words { max-width: 30rem; }
 .scene__words p { text-wrap: balance; }
-.scene__line { margin: .9rem 0 .4rem; font-size: 1.25rem; line-height: 1.45; }
-.scene__time { margin-top: .9rem; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.3; }
-.scene__when { margin-top: .15rem; font-size: 1rem; }
-.scene .button { margin-top: 1.25rem; }
+.scene .section__title { font-size: clamp(1.9rem, 5svh, 3.2rem); }
+.scene__words p { line-height: 1.4; }
+.scene__words .scene__line { margin: .4rem 0 .2rem; font-size: 1.125rem; }
+.scene__words .scene__time { margin-top: .4rem; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.3; }
+.scene__when { font-size: 1rem; }
+.scene .button { min-height: 2.9rem; margin-top: .75rem; }
 
-.strip { padding: clamp(9rem, 34svh, 19rem) .75rem 2.5rem; color: #3B3A30; font-size: clamp(.65rem, 3.2vw, 1.0625rem); line-height: 1.5; text-align: center; white-space: nowrap; }
+.strip { display: grid; place-items: center; height: 5rem; padding: 0 .75rem; background: var(--off-white); color: #3B3A30; font-size: clamp(.65rem, 3.2vw, 1.0625rem); line-height: 1.5; text-align: center; white-space: nowrap; }
 
 .little { padding: 1rem var(--gutter) 4rem; }
 .little__inner { display: grid; gap: 1rem; justify-items: center; max-width: 46rem; margin: 0 auto; padding: 1.75rem 1.4rem; background: var(--off-white); border-radius: var(--radius); text-align: center; }
@@ -214,15 +224,14 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .meal__line { max-width: 27rem; margin-top: 1rem; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
 
 /* Patio string lights, across the whole screen */
-.lights { position: absolute; top: 4.5rem; left: 0; width: 100%; height: clamp(9rem, 22vw, 19rem); overflow: hidden; }
+.lights { position: absolute; z-index: -1; top: min(-1rem, 8rem - 14.6vw); left: 0; width: 100%; height: max(6rem, 22vw); overflow: hidden; }
 .lights .wire { fill: none; stroke: var(--sagwood); stroke-width: 1.1; }
 .lights .cap { fill: var(--sagwood); }
 .lights .bulb { fill: var(--white); stroke: var(--sagwood); stroke-width: .7; }
 .lights .glow { animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
-.scene .lights { z-index: -1; top: calc(var(--header-height) - .75rem); }
 @keyframes twinkle { from { opacity: 1; } to { opacity: .3; } }
 
-.dessert { padding-top: clamp(9rem, 44svh, 24rem); }   /* open sky while the sun sets and night comes */
+.dessert { padding-top: 17rem; }   /* evening turns into night */
 .dessert__inner { display: grid; gap: 2.5rem; justify-items: center; text-align: center; }
 .gola { width: calc(100% + 1.5rem); max-width: 34rem; margin: 0 -.75rem; }
 .gola__stage { width: 100%; height: auto; }
@@ -238,7 +247,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .gola__dish { transform: translate(532px, 512px) scale(1.4); }
 .gola__flake, .gola__stream, .gola__bottle { opacity: 0; }
 .gola__flake { fill: var(--white); }
-.is-night .gola__spokes { stroke: #C9CDB4; transition: stroke .35s; }
+.gola__spokes { stroke: #C9CDB4; }
 .gola__stream { stroke-width: 3.5; }
 .gola__syrup { opacity: .82; }
 .art .gola__chocolate { stroke: #5B3B2C; stroke-width: 3; stroke-dasharray: 1 2; vector-effect: none; }
@@ -400,6 +409,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .book__card { margin-inline: 0; padding: 2.5rem; }
   .booking__buttons { grid-template-columns: 1fr 1fr; }
+  .scene--dinner { padding-top: 7.5rem; }
 }
 
 @media (min-width: 56rem) {
@@ -407,10 +417,11 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
   .site-header.is-past-hero { background: var(--white); border-color: var(--hairline); }
   .site-header:not(.is-past-hero) .brand, .site-header:not(.is-past-hero) .button { visibility: hidden; }
   .site-nav { display: flex; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
-  .hero { padding-top: calc(var(--header-height) + clamp(5rem, 13vw, 11rem)); gap: 1.5rem; }
-  .hero .lights { top: 3.5rem; }
+  .hero { padding-top: calc(var(--header-height) + 1rem); gap: 1.5rem; }
   .hero__khatlo { width: min(46svh, 34rem); }
-
+  .scene--dinner { padding-top: 9rem; }
+  .scene .sun__disc { width: 7rem; height: 7rem; }
+  .scene .sun__glow { width: 34rem; height: 34rem; }
 
   .dessert__inner { grid-template-columns: auto 20rem; justify-content: center; gap: 4rem; align-items: center; text-align: left; }
   .gola { width: 34rem; margin: 0; }
@@ -419,9 +430,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 }
 
 
-/* ---------------- 10. FADE-IN AND REDUCED MOTION ---------------- */
-.has-fade .fade-in { opacity: 0; transform: translateY(14px); transition: opacity 1s ease-out, transform 1s ease-out; }
-.has-fade .fade-in.is-visible { opacity: 1; transform: none; }
+/* ---------------- 10. REDUCED MOTION ---------------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .gola__again { display: none; }

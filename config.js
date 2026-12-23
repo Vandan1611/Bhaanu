@@ -92,7 +92,7 @@ window.SITE_CONFIG = {
   },
 
   // Own picture instead of the drawn sky, for example "images/sunrise.jpg".
-  // Empty = drawn sky. The string lights stay on top either way.
+  // Empty = drawn sky. The string lights at Vaalu stay on top either way.
   SHIRAMAN_IMAGE: "",
   VAALU_IMAGE: "",
 

@@ -510,7 +510,7 @@
   function sendRequest() {
     if (!checkForm()) { return; }
     if (isPlaceholder(config.web3formsKey)) {
-      setStatus('Online requests open soon. Nothing was sent.', true);
+      setStatus('Online requests open soon after launching.', true);
       return;
     }
     var details = requestDetails();

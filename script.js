@@ -510,7 +510,7 @@
   function sendRequest() {
     if (!checkForm()) { return; }
     if (isPlaceholder(config.web3formsKey)) {
-      setStatus('Online requests open soon after launching.', true);
+      setStatus('We\'re not open for bookings yet. Please check back soon!', true);
       return;
     }
     var details = requestDetails();

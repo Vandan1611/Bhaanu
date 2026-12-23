@@ -102,7 +102,7 @@ If both seatings of a day are listed, the whole day shows as sold out.
 
 ### Turn on the email button ("Save Me a Khatlo" / "Send Request")
 
-Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button says online requests open soon, and nothing is sent. The WhatsApp button under the form is for questions only (`contact` in `config.js`).
+Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button says bookings are not open yet, and nothing is sent. The WhatsApp button under the form is for questions only (`contact` in `config.js`).
 
 The site does not track live bookings. Every request needs a reply from you.
 

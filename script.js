@@ -763,7 +763,7 @@
 
   /* Butterflies at brunch. They fly on the screen, not on the page, so scrolling does not move
      them. Some fly in front of the hero picture, the others behind the rest of the page, and every
-     8 to 12 seconds a visitor passes. The picture is a strip of wing positions, head to the
+     30 to 45 seconds a visitor passes. The picture is a strip of wing positions, head to the
      left: BUTTERFLIES in config.js. */
   var butterflies = [];
   var butterfliesRunning = false;
@@ -772,10 +772,10 @@
   var butterflyShape = 0;         // width divided by height of one wing position
   var homes = [];                 // the two layers they live in
   var visitorLayer = null;
-  var visitorIn = 5;              // seconds until the next visitor
+  var visitorIn = 30;             // seconds until the next visitor
   var heroBottom = 0;
   var TURN = 1.8;                 // how fast they can turn, in radians per second
-  var MOST_VISIBLE = 4;
+  var MOST_VISIBLE = 2;
 
   function between(low, high) { return low + Math.random() * (high - low); }
 
@@ -788,8 +788,8 @@
     byId('hero').append(make('div', { class: 'butterflies-window', 'aria-hidden': 'true' }, [heroLayer]));   // cuts them off where the hero ends
     // residents: how many live there. from, to: the part of the screen they fly in
     homes = [
-      { layer: heroLayer, residents: 2, from: 0.12, to: 0.55 },
-      { layer: visitorLayer, residents: 3, from: 0.14, to: 0.8, edges: true, perches: function () {
+      { layer: heroLayer, residents: 1, from: 0.12, to: 0.55 },
+      { layer: visitorLayer, residents: 1, from: 0.14, to: 0.8, edges: true, perches: function () {
         var corners = [];
         [byId('menu-card'), document.querySelector('.book__card')].forEach(function (card) {
           var box = card.getBoundingClientRect();
@@ -985,7 +985,7 @@
     visitorIn -= seconds;
     if (visitorIn <= 0 && !isEvening() && heroBottom < window.innerHeight * 0.4) {
       if (butterflies.filter(function (fly) { return fly.visible; }).length < MOST_VISIBLE) { addVisitor(); }
-      visitorIn = between(8, 12);
+      visitorIn = between(30, 45);
     }
 
     if (isEvening() && !butterflies.length) { butterfliesRunning = false; return; }

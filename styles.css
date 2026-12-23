@@ -195,6 +195,15 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 [data-time="evening"] .fireflies { opacity: 1; }
 .firefly { position: absolute; top: 0; left: 0; width: 4px; height: 4px; background: #FFE08A; border-radius: 50%; box-shadow: 0 0 8px 3px rgba(255, 224, 138, .6); opacity: 0; }
 
+/* Butterflies: brunch only, on the page background. Sections without their own color let them show */
+.butterflies { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; transition: opacity .6s; }
+[data-time="evening"] .butterflies { opacity: 0; }
+.butterfly { position: absolute; top: 0; left: 0; will-change: transform; }
+.butterfly svg { width: 100%; height: auto; fill: none; stroke: #B8741A; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.butterfly__wings { fill: rgba(233, 162, 59, .3); transform-box: fill-box; transform-origin: center; animation: wing-flap .4s ease-in-out infinite; }
+.butterfly.is-resting .butterfly__wings, [data-time="evening"] .butterfly__wings { animation-play-state: paused; }
+@keyframes wing-flap { 50% { transform: scaleX(.35); } }
+
 .hero__title { font-family: var(--font-serif); font-size: clamp(3rem, 8.6svh, 5.5rem); font-weight: 400; line-height: 1; letter-spacing: .01em; }
 .hero__motto { margin-top: .4rem; font-family: var(--font-gujarati); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.3; }
 .hero__tagline { margin-top: .3rem; font-size: 1.125rem; line-height: 1.45; text-wrap: balance; }
@@ -234,7 +243,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 6. OUR STORY, PAST GATHERINGS ---------------- */
-.story { background: var(--off-white); }
 .story__title { padding: 1.75rem 1rem 1.1rem; text-align: center; }
 /* Two clips side by side, also on phones. Never so wide that they outgrow the screen */
 .story__clips { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: max(21.5rem, (var(--below-header) - 17rem) * 1.125); margin: 0 auto; padding: 0 .75rem 1.5rem; }
@@ -253,7 +261,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .strip__times .strip__mark { display: none; }   /* | and · only when it is one line */
 #strip-facts { color: var(--ink-soft); font-size: clamp(.75rem, 3.5vw, 1rem); }
 
-.gatherings { padding-block: 3.5rem 2.5rem; background: var(--off-white); }
+.gatherings { padding-block: 3.5rem 2.5rem; }
 .gatherings .section__title { padding: 0 var(--gutter); text-align: center; }
 /* The reel: swipe sideways, the next frame always peeks in */
 .reel { display: flex; gap: .9rem; margin-top: 1.75rem; padding: 0 9vw 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -270,7 +278,8 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- TODAY'S BHAANU, THE MENU ---------------- */
-.menu { position: relative; isolation: isolate; padding: 3.5rem 1.5rem 3rem; overflow: hidden; background: linear-gradient(var(--off-white), var(--tint) 35%, var(--tint) 70%, var(--off-white)); text-align: center; }
+.menu { position: relative; padding: 3.5rem 1.5rem 3rem; overflow: hidden; text-align: center; }
+.menu::before { content: ""; position: absolute; z-index: -2; inset: 0; background: linear-gradient(var(--off-white), var(--tint) 35%, var(--tint) 70%, var(--off-white)); }   /* below the butterflies */
 .menu__title { font-family: var(--font-gujarati); font-size: clamp(2.6rem, 11vw, 3.8rem); font-weight: 400; line-height: 1.2; }
 .menu__english { color: var(--accent-text); font-size: 1rem; }
 .menu__wrap { position: relative; max-width: 480px; margin: 1.75rem auto 0; }
@@ -307,7 +316,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 7. WAITLIST, BOOKING, QUESTIONS ---------------- */
-.book { min-height: var(--below-header); padding-block: 4rem 3rem; background: var(--off-white); }
+.book { min-height: var(--below-header); padding-block: 4rem 3rem; }
 .book__inner { display: grid; gap: 2.25rem; }
 .book__card { min-width: 0; margin: 0 calc(var(--gutter) * -1 + .75rem); padding: 1.25rem; background: var(--white); box-shadow: var(--card-shadow); color: var(--ink); border-radius: var(--radius); }
 
@@ -412,7 +421,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* Questions: + opens, − closes */
-.faq { padding-block: 2.5rem 4rem; background: var(--off-white); }
+.faq { padding-block: 2.5rem 4rem; }
 .faq__inner { max-width: 42rem; margin: 0 auto; }
 .faq .section__title { font-size: clamp(1.8rem, 7vw, 2.6rem); text-align: center; }
 .faq__list { display: grid; gap: .6rem; margin-top: 1.5rem; }

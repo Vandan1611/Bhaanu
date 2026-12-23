@@ -10,7 +10,7 @@
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
     7. Thank-you gola
-    8. Brunch and dinner bar, hero lights, fireflies
+    8. Brunch and dinner bar, hero lights, fireflies, butterflies
     9. Today's bhaanu, the menu
    ================================================================== */
 (function () {
@@ -621,6 +621,7 @@
         show();
         preselectSeating();
         refreshFireflies();
+        refreshButterflies();
       });
     });
     show();
@@ -759,6 +760,77 @@
   }
 
 
+  // Butterflies at brunch: they cross the page background, behind everything else
+  var butterflies = [];
+  var butterfliesRunning = false;
+  var lastFlutter = 0;
+
+  function between(low, high) { return low + Math.random() * (high - low); }
+
+  // A new crossing from one side to the other, in 15 to 25 seconds
+  function newCrossing(fly, wait) {
+    fly.time = -wait;
+    fly.length = between(15, 25);
+    fly.fromLeft = Math.random() < 0.5;
+    fly.startY = between(0.1, 0.85);
+    fly.endY = between(0.1, 0.85);
+    fly.wave = between(0.03, 0.07);
+    fly.phase = between(0, 6.28);
+    fly.restAt = Math.random() < 0.6 ? between(0.25, 0.75) : 2;   // 2 = no rest this time
+    fly.rest = between(1, 2.2);
+  }
+
+  function initButterflies() {
+    if (reduceMotion.matches) { return; }
+    var layer = make('div', { class: 'butterflies', 'aria-hidden': 'true' });
+    for (var count = 0; count < 4; count++) {
+      var element = make('i', { class: 'butterfly', style: 'width:' + Math.round(between(18, 28)) + 'px' });
+      element.innerHTML = '<svg viewBox="0 0 28 24" focusable="false"><g class="butterfly__wings" style="animation-delay:-' + between(0, 0.4).toFixed(2) + 's"><path d="M14 10C11 3 3 0 1.5 4C0 9 6 13 14 12ZM14 10C17 3 25 0 26.5 4C28 9 22 13 14 12ZM14 12C8 12 4 15 6 19.5C8 23 13 19 14 13ZM14 12C20 12 24 15 22 19.5C20 23 15 19 14 13Z"/></g><path d="M14 8V18M14 8C13.5 5.5 12.5 4 11 3M14 8C14.5 5.5 15.5 4 17 3"/></svg>';
+      var fly = { element: element };
+      newCrossing(fly, 0);
+      fly.time = fly.length * between(0, 0.7);   // already on their way when the page opens
+      butterflies.push(fly);
+      layer.append(element);
+    }
+    document.body.append(layer);
+    document.addEventListener('visibilitychange', refreshButterflies);
+    refreshButterflies();
+  }
+
+  function refreshButterflies() {
+    var run = !isEvening() && !document.hidden && !reduceMotion.matches && butterflies.length > 0;
+    if (run && !butterfliesRunning) { lastFlutter = performance.now(); requestAnimationFrame(moveButterflies); }
+    butterfliesRunning = run;
+  }
+
+  function moveButterflies(now) {
+    if (!butterfliesRunning) { return; }
+    var seconds = Math.min(0.05, Math.max(0, (now - lastFlutter) / 1000));
+    lastFlutter = now;
+    var width = window.innerWidth;
+    var height = window.innerHeight;
+    butterflies.forEach(function (fly) {
+      function place(part) {
+        var along = -40 + part * (width + 80);
+        return {
+          x: fly.fromLeft ? along : width - along,
+          y: height * (fly.startY + (fly.endY - fly.startY) * part + fly.wave * (Math.sin(part * 11 + fly.phase) + 0.5 * Math.sin(part * 23 + fly.phase)))
+        };
+      }
+      var resting = fly.time / fly.length >= fly.restAt && fly.rest > 0;
+      if (resting) { fly.rest -= seconds; } else { fly.time += seconds; }
+      fly.element.classList.toggle('is-resting', resting);
+      if (fly.time > fly.length) { newCrossing(fly, between(0, 4)); }
+      var part = Math.max(0, fly.time / fly.length);
+      var here = place(part);
+      var next = place(part + 0.01);
+      var heading = Math.atan2(next.y - here.y, next.x - here.x) * 180 / Math.PI + 90;
+      fly.element.style.transform = 'translate3d(' + here.x.toFixed(1) + 'px,' + here.y.toFixed(1) + 'px,0) rotate(' + heading.toFixed(1) + 'deg)';
+    });
+    requestAnimationFrame(moveButterflies);
+  }
+
+
   /* ---------------- 9. TODAY'S BHAANU, THE MENU ----------------
      Both menus are on the card. styles.css shows the one of the current mode. */
   function initMenu() {
@@ -808,5 +880,6 @@
   initMenu();
   initHeroLights();
   initFireflies();
+  initButterflies();
   byId('footer-year').textContent = new Date().getFullYear();
 })();

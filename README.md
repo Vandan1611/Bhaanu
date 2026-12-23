@@ -36,7 +36,7 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 ### Drawings
 
-All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the divider and footer) and reused. `images/favicon.svg` is the browser tab icon.
+All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the footer) and reused. `images/favicon.svg` is the browser tab icon.
 
 Own pictures are optional: put the file in `images/` and its path in `SHIRAMAN_IMAGE` or `VAALU_IMAGE` in `config.js`. It replaces the drawn sky; the string lights at Vaalu stay on top. About 1600 px wide, under 500 KB, with a calm upper half where the words go.
 
@@ -90,11 +90,11 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The page is one day with one sun. Shiraman and Vaalu each fill one screen: words in the upper half, sun and hills in the lower half. The sky behind both (`.stage`) stays in place while the words scroll over it. Scrolling down moves the sun along one arc, up at Shiraman and down at Vaalu. Scrolling up does not turn it back; a new day starts at the top of the page. The arc is in `initSun` in `script.js`. The code never changes the words. Night with moon and stars is the background of Dessert and Little Guests. Colors are `--morning`, `--sunrise`, `--sunset` and `--night-sky` at the top of `styles.css`; hill and sun colors are in blocks 3 and 6.
+The hero, Shiraman, Vaalu and Dessert each fill one screen, and scrolling settles on them (`scroll-snap` in `styles.css`). One sky (`.stage`) stays behind Shiraman and Vaalu while the words scroll over it. One sun crosses it on one curve: up behind the left hills, down behind the right hills. `initSun` in `script.js` times it from where the words are, so it is never behind them. Dessert is a soft dusk. Colors are `--morning`, `--sunrise`, `--sunset` and `--dusk` at the top of `styles.css`; hill and sun colors are in blocks 3 and 6.
 
 ## Good to know
 
-- **Moving parts.** Steam, string lights, clouds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 6 of `styles.css`.
+- **Moving parts.** Steam, string lights, clouds, birds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 6 of `styles.css`.
 - **Reduced motion.** Visitors with that setting see everything still, with the dish gola finished, and the sun in two fixed places.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 

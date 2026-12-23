@@ -81,6 +81,19 @@
     });
   }
 
+  // The line under the Shiraman button: two short lines on phones, one line on wider screens
+  function fillStrip() {
+    var parts = display(config.scenes.strip).split(' · '), half = Math.ceil(parts.length / 2);
+    byId('both-seatings').replaceChildren(make('span', { class: 'strip__half' }, parts.slice(0, half).join(' · ')),
+      make('span', { class: 'strip__dot' }, ' · '), make('span', { class: 'strip__half' }, parts.slice(half).join(' · ')));
+  }
+
+  function fillQuestions() {
+    config.FAQ.forEach(function (entry) {
+      byId('faq-list').append(make('details', { class: 'faq__item' }, [make('summary', {}, display(entry.question)), make('p', {}, display(entry.answer))]));
+    });
+  }
+
   // Only real photos count. None yet = the section and its menu link stay hidden
   function fillMemories() {
     var photos = config.MEMORIES.filter(function (memory) { return !isPlaceholder(memory.photo); });
@@ -177,57 +190,82 @@
     update();
   }
 
-  /* One sun for both scenes, on one arc from left to right: up from the hills at Shiraman,
-     highest in between, down behind the hills at Vaalu. Scrolling down moves it. Scrolling
-     up does not turn it back: it waits where it is. Only back at the top of the page, with
-     both scenes out of sight, does a new day start. It never touches the words. */
+  /* One sun for both scenes, on one curve (half an ellipse) in the sky behind them: up from
+     behind the left hills at Shiraman, over, and down behind the right hills at Vaalu.
+     Scrolling moves it. angle = place on the curve, 0 left end, 90 top, 180 right end.
+     The timing comes from where the words are: it crosses in the open sky between Shiraman's
+     words and Vaalu's, then comes down on the right of Vaalu's words, never behind them. */
   function initSun() {
     var day = byId('day'), stage = byId('stage'), sun = stage.querySelector('.sun');
     var evening = stage.querySelectorAll('.js-evening');   // sky and hills
-    var warm = stage.querySelectorAll('.js-warm');         // the sun turns gold first, so it always stands out
-    var size, start, far = null, now = null, running = false, last = 0;
+    var warm = stage.querySelectorAll('.js-warm');         // yellow to orange-gold
+    var curve, start, vaalu, points, queued = false;
+
+    // The string lights come on one by one, left to right
+    var lights = document.querySelector('.lights');
+    Array.from(lights.querySelectorAll('.glow')).map(function (glow) { return glow.parentNode; }).sort(function (a, b) {
+      return a.getAttribute('transform').match(/[-\d.]+/)[0] - b.getAttribute('transform').match(/[-\d.]+/)[0];
+    }).forEach(function (bulb, i) { bulb.style.setProperty('--n', i); });
+
+    function rad(angle) { return angle * Math.PI / 180; }
+    function left(angle) { return curve.middle - curve.wide * Math.cos(rad(angle)); }
+    function top(angle) { return curve.base - curve.tall * Math.sin(rad(angle)); }
 
     function measure() {
-      size = { width: stage.offsetWidth, height: stage.offsetHeight, vaalu: byId('dinner').offsetTop };
-      start = day.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top);
+      var sky = stage.getBoundingClientRect(), origin = day.getBoundingClientRect().top;
+      var hills = stage.querySelector('.hills').getBoundingClientRect();
+      var radius = stage.querySelector('.sun__disc').offsetWidth / 2, gap = radius + 8;
+      var horizon = hills.top - sky.top, high = horizon / 0.78;
+      var line = document.querySelector('#dinner-words .scene__line').getBoundingClientRect();
+      var title = byId('dinner-title').getBoundingClientRect().top - origin;
+      var words = byId('brunch-words').getBoundingClientRect().bottom - origin;
+      var hillLeft = horizon + 0.31 * hills.height, hillRight = horizon + 0.26 * hills.height;
+
+      start = origin + window.scrollY - parseFloat(getComputedStyle(stage).top);
+      vaalu = byId('dinner').offsetTop;
+      curve = { middle: sky.width / 2, wide: Math.min(0.42 * sky.width, sky.width / 2 - radius - 2), base: hillLeft + radius + 6 };
+      curve.tall = curve.base - 0.5 * high - radius;   // a low curve: the sun stays in the lower half
+
+      var up = 42;                                                     // risen, when Shiraman fills the screen
+      while (up > 12 && top(up) < words + gap) { up -= 1; }             // below Shiraman's words
+      var down = 180 - Math.asin(Math.max(0.05, (curve.base - hillRight) / curve.tall)) * 180 / Math.PI;   // half set, when Vaalu fills the screen
+      var past = Math.acos(Math.max(-0.95, -(line.right - sky.left + gap - curve.middle) / curve.wide)) * 180 / Math.PI;   // just right of Vaalu's words
+      var pastAt = Math.min(vaalu * (past - up) / (down - up), title - gap - top(past));
+      points = [[-0.35 * high, 0], [0, up], [pastAt, past], [vaalu, down], [vaalu + 0.25 * high, 180]];
     }
 
-    function fade(layers, part) {
-      var t = Math.min(1, Math.max(0, part));
-      layers.forEach(function (layer) { layer.style.opacity = (t * t * (3 - 2 * t)).toFixed(3); });
+    // A smooth, always forward line through the points: scroll distance to angle
+    function slope(i) {
+      if (i === 0 || i === points.length - 1) { return 0; }
+      var a = (points[i][1] - points[i - 1][1]) / (points[i][0] - points[i - 1][0]);
+      var b = (points[i + 1][1] - points[i][1]) / (points[i + 1][0] - points[i][0]);
+      return Math.min((a + b) / 2, 3 * Math.min(a, b));   // even pace, never backwards
+    }
+    function angleAt(y) {
+      var i = 1;
+      while (i < points.length - 1 && y > points[i][0]) { i++; }
+      var a = points[i - 1], b = points[i], wide = b[0] - a[0], t = Math.min(1, Math.max(0, (y - a[0]) / wide));
+      return a[1] * (1 + 2 * t) * (1 - t) * (1 - t) + b[1] * t * t * (3 - 2 * t) + wide * t * (1 - t) * (slope(i - 1) * (1 - t) - slope(i) * t);
     }
 
-    // y = pixels scrolled since Shiraman filled the screen
-    function draw(y) {
-      if (reduceMotion.matches) { y = y < size.vaalu / 2 ? 0 : size.vaalu; }   // two still pictures
-      var from = -0.27 * size.height, to = size.vaalu + 0.2 * size.height;
-      var part = Math.min(1, Math.max(0, (y - from) / (to - from)));           // 0 sunrise, 0.5 noon, 1 sunset
-      var left = size.width * (0.14 + 0.76 * part);
-      var top = size.height * (0.86 - 0.56 * Math.sin(Math.PI * part));
-      sun.style.transform = 'translate3d(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px,0)';
-      fade(warm, (y / size.height - 0.04) / 0.34);
-      fade(evening, (y / size.height - 0.38) / 0.47);
+    function draw() {
+      queued = false;
+      var y = window.scrollY - start;
+      if (reduceMotion.matches) { y = y < vaalu / 2 ? 0 : vaalu; }   // two still pictures
+      var angle = angleAt(y), part = Math.min(1, Math.max(0, y / vaalu));
+      sun.style.transform = 'translate3d(' + left(angle).toFixed(1) + 'px,' + top(angle).toFixed(1) + 'px,0)';
+      warm.forEach(function (layer) { layer.style.opacity = part.toFixed(3); });
+      lights.classList.toggle('is-lit', y > vaalu * (lights.classList.contains('is-lit') ? 0.6 : 0.88));   // as the sun goes down
+      evening.forEach(function (layer) { layer.style.opacity = (part * part * (3 - 2 * part)).toFixed(3); });
     }
-
-    function step(time) {
-      var y = Math.min(size.vaalu + size.height, window.scrollY - start);
-      var passed = Math.min(50, Math.max(0, time - last));
-      last = time;
-      if (far === null || y < -0.95 * size.height) { far = now = y; }   // first look, or a new day
-      far = Math.max(far, y);
-      now = reduceMotion.matches ? far : now + (far - now) * (1 - Math.exp(-passed / 90));
-      if (far - now < 0.3) { now = far; }
-      draw(now);
-      running = now !== far;
-      if (running) { requestAnimationFrame(step); }
-    }
-    function request() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+    function request() { if (!queued) { queued = true; requestAnimationFrame(draw); } }
     function refresh() { measure(); request(); }
 
     refresh();
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('load', refresh);
     window.addEventListener('resize', refresh);
+    if (document.fonts) { document.fonts.ready.then(refresh); }
     if ('ResizeObserver' in window) { new ResizeObserver(refresh).observe(document.body); }
   }
 
@@ -575,6 +613,8 @@
 
   /* ---------------- START ---------------- */
   fillText();
+  fillStrip();
+  fillQuestions();
   fillMemories();
   fillContact();
   initHeader();

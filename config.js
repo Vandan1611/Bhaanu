@@ -21,9 +21,10 @@
     2. Contact
     3. Upcoming dates and times
     4. Shiraman and Vaalu scenes
-    5. Dessert, little guests
+    5. Dessert
     6. Memories
     7. Waitlist and booking
+    8. Questions
    ================================================================== */
 window.SITE_CONFIG = {
 
@@ -88,7 +89,7 @@ window.SITE_CONFIG = {
   scenes: {
     when: "Every other weekend, Saturday & Sunday.",
     button: "Save a Khatlo for",        // followed by Shiraman or Vaalu
-    strip: "Four khatlas · Two guests each · All vegetarian · No rush",   // between the two scenes
+    strip: "Four khatlas · Two guests each · All vegetarian · No rush",   // under the Shiraman button
   },
 
   // Own picture instead of the drawn sky, for example "images/sunrise.jpg".
@@ -97,12 +98,7 @@ window.SITE_CONFIG = {
   VAALU_IMAGE: "",
 
 
-  /* ---------------- 5. DESSERT, LITTLE GUESTS ---------------- */
-  littleGuests: {
-    heading: "Little Guests",
-    text: "Kids of all ages are welcome. A cradle, baby gear and toys are here if you need them, and kids' activities are available if you ask a day ahead.",
-  },
-
+  /* ---------------- 5. DESSERT ---------------- */
   dessert: {
     heading: "Dessert",
     line: "Dish Gola, shaved fresh on our classic green gola machine.",
@@ -134,8 +130,6 @@ window.SITE_CONFIG = {
     button: "Save Me a Khatlo",         // header and hero buttons
     heading: "Save Me a Khatlo",
     text: "8 seats per seating. Tell us when, and we'll reach out with details and pricing.",
-    pricing: "Pricing shared when we reach out.",
-    note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
     eitherSeating: "Either",            // third choice under "Seating"
     datesInForm: 2,                     // how many upcoming dates the form offers
     flexibleDate: "Flexible",           // last choice under "Date"
@@ -154,7 +148,6 @@ window.SITE_CONFIG = {
     button: "Book a Khatlo",
     heading: "Book a Khatlo",
     text: "Only 8 seats per seating, every other weekend. Pick your date and seating, and we'll confirm your khatlo.",
-    note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
     seatHint: "Each khatlo seats two, one on each side of the board.",
     confirmText: "This is a request, not a live booking. We'll confirm your seats.",
     sendButton: "Send Request",
@@ -165,4 +158,21 @@ window.SITE_CONFIG = {
     againButton: "Make another request",
   },
   web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
+
+
+  /* ---------------- 8. QUESTIONS (below the form) ----------------
+     One block per question. Add, remove or reorder them freely.     */
+  faq: { heading: "Good to Know" },
+  FAQ: [
+    { question: "Can I bring kids?",
+      answer: "Kids of all ages are welcome. A cradle, baby gear and toys are here if you need them, and kids' activities are available if you ask a day ahead." },
+    { question: "What if it rains?",
+      answer: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table." },
+    { question: "Is everything vegetarian?",
+      answer: "Yes, all vegetarian, authentic Kathiawadi. Tell us about allergies in the form." },
+    { question: "How much does it cost?",
+      answer: "We share pricing when we reach out." },
+    { question: "Where is it?",
+      answer: "{town}. The exact address is shared after booking." },
+  ],
 };

@@ -165,7 +165,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 /* Two clips side by side, also on phones. Never so wide that they outgrow the screen */
 .story__clips { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: max(21.5rem, (var(--below-header) - 17rem) * 1.125); margin: 0 auto; padding: 0 .75rem 1.5rem; }
 .clip { position: relative; min-width: 0; }
-.clip__note { position: absolute; inset: 7% .5rem auto; font-family: var(--font-serif); font-size: clamp(1.2rem, 5.2vw, 1.9rem); line-height: 1.2; text-align: center; text-wrap: balance; max-width: 7.5em; margin: 0 auto; text-shadow: 0 0 .3em var(--off-white), 0 0 .6em var(--off-white), 0 0 1em var(--off-white); }
+.clip__note { position: absolute; inset: .6rem .25rem auto; font-family: var(--font-serif); font-size: clamp(.7rem, 3.3vw, 1.15rem); line-height: 1.2; text-align: center; text-wrap: balance; text-shadow: 0 0 .3em var(--off-white), 0 0 .6em var(--off-white), 0 0 1em var(--off-white); }
 .story__clips .media { aspect-ratio: 9 / 16; border: 1px solid var(--beige); border-radius: var(--radius); opacity: var(--picture-opacity); }
 .media.media--empty { display: grid; place-items: center; background: #F1EBE0; }
 .media--empty .art { width: 4.6rem; height: 3.1rem; }

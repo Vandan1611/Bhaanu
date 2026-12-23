@@ -103,6 +103,8 @@ window.SITE_CONFIG = {
       { gujarati: "ભાખરી", english: "Bhakri", image: "" },
       { gujarati: "અથાણું", english: "Athanu", image: "" },
       { gujarati: "લોચો", english: "Locho", image: "" },
+      { gujarati: "બટાકા પૌંઆ", english: "Bateka poha", image: "" },
+      { gujarati: "સેવ ખમણી", english: "Sev khamni", image: "" },
     ],
   },
   menu: {
@@ -114,10 +116,9 @@ window.SITE_CONFIG = {
 
 
   /* ---------------- BUTTERFLIES (brunch only) ----------------
-     Pictures seen from above, head up, wings open, body exactly in the middle,
-     transparent PNG, about 300 px wide. One is enough, up to 4 different ones.
-     monarch.png is a stand-in. Empty list = no butterflies.             */
-  BUTTERFLIES: ["images/butterflies/monarch.png"],
+     One transparent PNG with the wing positions side by side, all the same
+     size, head to the left. frames = how many positions. image: "" = none.  */
+  BUTTERFLIES: { image: "images/butterflies/butterfly-frames.png", frames: 8 },
 
 
   /* ---------------- 5. OUR STORY ----------------

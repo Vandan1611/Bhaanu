@@ -145,13 +145,15 @@ section[id], .clip { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 5. HERO ---------------- */
-.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: var(--screen); padding: 6rem var(--gutter) clamp(2.5rem, 9svh, 5rem); color: #fff; text-align: center; }
-.hero__media { position: absolute; z-index: -1; inset: 0; }
-.hero__media::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(rgba(30, 22, 14, 0), rgba(30, 22, 14, .5) 45%, rgba(30, 22, 14, .82)); }   /* keeps the words readable */
-.hero__title { font-family: var(--font-serif); font-size: clamp(3.4rem, 10svh, 5.5rem); font-weight: 400; line-height: 1; letter-spacing: .01em; }
-.hero__motto { margin-top: .6rem; font-family: var(--font-gujarati); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.3; }
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: var(--screen); padding: 6rem var(--gutter) clamp(1.5rem, 4.5svh, 3rem); background: #2A2519; color: #fff; text-align: center; }
+/* On phones the picture ends above the button and fades into the dark, so faces stay clear of the words */
+.hero__media { position: absolute; z-index: -1; inset: 0 0 21%; background: none; }
+.hero__media img, .hero__media video { object-position: 50% 84%; }
+.hero__media::after { content: ""; position: absolute; inset: 62% 0 -1px; background: linear-gradient(rgba(42, 37, 25, 0), rgba(42, 37, 25, .62) 52%, #2A2519); }
+.hero__title { font-family: var(--font-serif); font-size: clamp(3rem, 8.6svh, 5.5rem); font-weight: 400; line-height: 1; letter-spacing: .01em; }
+.hero__motto { margin-top: .4rem; font-family: var(--font-gujarati); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.3; }
 .hero__tagline { margin-top: .3rem; font-size: 1.125rem; line-height: 1.45; text-wrap: balance; }
-.hero__button { margin-top: clamp(1.1rem, 3svh, 1.75rem); }
+.hero__button { margin-top: clamp(.8rem, 2svh, 1.5rem); }
 
 
 /* ---------------- 6. OUR STORY, PAST GATHERINGS ---------------- */
@@ -310,6 +312,10 @@ section[id], .clip { scroll-margin-top: calc(var(--header-height) - 1px); }
   .site-header:not(.is-past-hero) .brand, .site-header:not(.is-past-hero) .button { visibility: hidden; }
   .site-header:not(.is-past-hero) .site-nav a { color: #fff; }
   .site-nav { display: flex; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
+  .hero { padding-bottom: 3.5rem; }
+  .hero__media { inset: 0; }
+  .hero__media img, .hero__media video { object-position: 50% 50%; }
+  .hero__media::after { inset: 40% 0 0; background: linear-gradient(rgba(42, 37, 25, 0), rgba(42, 37, 25, .55) 45%, rgba(42, 37, 25, .88)); }
   .hero__media::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(30, 22, 14, .55), rgba(30, 22, 14, 0)); }   /* behind the menu */
 
   /* The three clips side by side */

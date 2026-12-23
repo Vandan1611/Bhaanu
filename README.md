@@ -55,14 +55,14 @@ With [ffmpeg](https://ffmpeg.org) (or use the free app HandBrake with "Fast 720p
 
 ```bash
 ffmpeg -i original.mov -t 10 -an -vf "scale=720:-2,fps=30" -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 27 -movflags +faststart videos/hero.mp4
-ffmpeg -ss 1 -i videos/hero.mp4 -frames:v 1 -q:v 4 images/hero.jpg
+ffmpeg -ss 1 -i videos/hero.mp4 -frames:v 1 -q:v 4 images/hero-poster.jpg
 ```
 
 Videos have no sound, load only when they are about a screen away and pause off screen. In Low Power Mode an iPhone shows the poster until the first tap.
 
 Ask guests before you publish pictures of them.
 
-`hero-placeholder.jpg` is the khatlo drawing, there until you have your own. `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
+`hero.jpg` is the painted scene in the hero until the video is ready. `hero-placeholder.jpg` is a spare: the khatlo drawing. `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
 
 ### Colors
 

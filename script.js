@@ -837,7 +837,7 @@
     element.style.width = size + 'px';
     element.style.height = size / butterflyShape + 'px';
     element.style.margin = -size / butterflyShape / 2 + 'px 0 0 ' + -size / 2 + 'px';
-    element.style.opacity = 1 - 0.45 * far;
+    element.style.opacity = 0.6 - 0.25 * far;
     layer.append(element);
     var fly = { home: home, element: element, picture: picture, depth: depth, state: 'fly', clock: between(0, 50), flap: Math.random(), facing: 1, tilt: 0, free: 1, restIn: between(5, 12), nextGlide: between(1, 4) };
     butterflies.push(fly);

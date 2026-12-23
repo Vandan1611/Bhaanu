@@ -373,6 +373,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .field > label span, .field__hint { color: var(--ink-soft); font-weight: 400; }
 .field > input, .field textarea, .field select { display: block; width: 100%; min-height: 3rem; padding: .6rem .8rem; background: var(--white); border: 1px solid var(--sagwood); border-radius: var(--radius); }
 .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.field-pair .field:first-child { grid-column: 1 / -1; }
 .stepper { display: grid; grid-template-columns: 2.75rem 1fr 2.75rem; align-items: center; min-height: 2.75rem; background: var(--white); border: 1px solid var(--sagwood); border-radius: var(--radius); text-align: center; }
 .stepper output { font-weight: 600; }
 .stepper button { min-height: 2.75rem; padding: 0; background: none; border: 0; color: var(--accent-text); font-size: 1.5rem; line-height: 1; cursor: pointer; touch-action: manipulation; }

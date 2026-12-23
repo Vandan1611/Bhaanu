@@ -346,8 +346,6 @@
     }
   };
 
-  function kidsCount() { return Number(byId('field-kids').value); }
-
   function findDay(id) {
     return [].concat.apply([], weekends).find(function (day) { return day.id === id; });
   }
@@ -369,19 +367,50 @@
     });
   }
 
-  // "2 khatlas left" under each date, from SEATS_LEFT, for the seating that is picked
+  /* SEATS. The Google Sheet knows how many are left; the numbers in SEATS_LEFT are
+     only examples until it is connected. null = not known. */
+  var SEATS = KHATLAS * 2;
+  var sheetConnected = !isPlaceholder(config.BOOKING_SHEET_URL);
+  var liveSeats = null;
+
+  function seatsLeft(dayId, seating) {
+    if (isSoldOut(dayId, seating)) { return 0; }
+    var day = (sheetConnected ? liveSeats || {} : config.SEATS_LEFT || {})[dayId] || {};
+    var left = sheetConnected ? day[seating] : seating === 'brunch' ? day.shiraman : day.vaalu;
+    if (typeof left !== 'number' || isNaN(left)) { return liveSeats ? SEATS : null; }   // no bookings yet
+    return Math.max(0, Math.min(SEATS, left));
+  }
+
+  function loadSeats() {
+    if (!sheetConnected) { return; }
+    fetch(config.BOOKING_SHEET_URL).then(function (response) { return response.json(); }).then(function (result) {
+      if (!result.left) { throw new Error('No seat numbers'); }
+      liveSeats = result.left;
+      refreshSeatsLeft();
+    }).catch(function (error) { console.error('Seats left:', error); });   // the sheet checks again when the form is sent
+  }
+
+  function pickedOf(name) { return form.querySelector('input[name="' + name + '"]:checked').value; }
+
+  // Seats left for the date and seating that are picked. null = "Flexible", "Either" or not known
+  function pickedSeatsLeft() {
+    return pickedOf('when') === 'flexible' || pickedOf('preferred') === 'either' ? null : seatsLeft(pickedOf('when'), pickedOf('preferred'));
+  }
+
+  // "5 seats left" under each date, for the seating that is picked
   function refreshSeatsLeft() {
-    var picked = form.querySelector('input[name="preferred"]:checked').value;
+    var picked = pickedOf('preferred');
     document.querySelectorAll('.seats-left').forEach(function (line) {
-      var day = (config.SEATS_LEFT || {})[line.dataset.day] || {};
-      var counts = (picked === 'brunch' ? [day.shiraman] : picked === 'dinner' ? [day.vaalu] : [day.shiraman, day.vaalu])
-        .filter(function (count) { return typeof count === 'number' && !isNaN(count); });
-      var left = Math.max(0, Math.min(KHATLAS, Math.max.apply(null, counts)));
+      var counts = (picked === 'either' ? ['brunch', 'dinner'] : [picked])
+        .map(function (seating) { return seatsLeft(line.dataset.day, seating); })
+        .filter(function (count) { return count !== null; });
+      var left = Math.max.apply(null, counts);
       line.hidden = !counts.length;
-      line.textContent = left === 0 ? 'Full · we\'ll add you to the waitlist' : left === 1 ? 'Last khatlo!' : left + ' khatlas left';
+      line.textContent = left === 0 ? 'Full · we\'ll add you to the waitlist' : left === 1 ? 'Last seat!' : left + ' seats left';
       line.classList.toggle('is-last', left === 1);
       line.parentElement.querySelector('.choice__full').hidden = !counts.length || left > 0;
     });
+    refreshGuests();
   }
 
   // Morning preselects Shiraman, evening Vaalu, until the visitor picks a seating
@@ -392,14 +421,27 @@
     refreshSeatsLeft();
   }
 
-  // − and + stop at their limits. Kids' ages are asked only when kids are coming
+  // Under 5s do not take a seat
+  function seatsNeeded() { return Number(valueOf('adults')) + Number(valueOf('kids')); }
+
+  // The most seats one group can ask for. A full seating is for the waitlist, so any size is fine
+  function mostSeats() { return pickedSeatsLeft() || SEATS; }
+
+  function guestsProblem() {
+    var most = mostSeats();
+    return seatsNeeded() <= most ? '' : 'Only ' + plural(most, 'seat') + ' left for this seating. Please choose fewer guests, or another date.';
+  }
+
+  // − and + stop at their limits
   function refreshGuests() {
+    var full = seatsNeeded() >= mostSeats();
     form.querySelectorAll('.stepper').forEach(function (stepper) {
-      var count = Number(stepper.querySelector('output').value);
+      var output = stepper.querySelector('output');
+      var count = Number(output.value);
       stepper.querySelector('[data-add="-1"]').disabled = count <= Number(stepper.dataset.min);
-      stepper.querySelector('[data-add="1"]').disabled = count >= Number(stepper.dataset.max);
+      stepper.querySelector('[data-add="1"]').disabled = count >= Number(stepper.dataset.max) || (full && output.id !== 'field-little');
     });
-    byId('ages-field').hidden = !kidsCount();
+    showError('guests', guestsProblem());
   }
 
   function initWaitlistFields() {
@@ -412,11 +454,12 @@
       });
     });
     fillDateChips();
-    refreshGuests();
     form.querySelectorAll('input[name="preferred"]').forEach(function (input) {
       input.addEventListener('change', function () { seatingPicked = true; refreshSeatsLeft(); });
     });
+    form.querySelectorAll('input[name="when"]').forEach(function (input) { input.addEventListener('change', refreshGuests); });
     preselectSeating();
+    loadSeats();
   }
 
   function valueOf(name) { return byId('field-' + name).value.trim(); }
@@ -445,6 +488,8 @@
       check('date', booking.day ? '' : 'Please pick a date.', form.querySelector('input[name="date"]:not(:disabled)'));
       check('seating', booking.seating ? '' : 'Please pick ' + config.seatings.brunch.name + ' or ' + config.seatings.dinner.name + '.', form.querySelector('input[name="seating"]:not(:disabled)'));
       check('seats', pickedSeats().length ? '' : 'Please tap at least one seat.', form.querySelector('.seat'));
+    } else {
+      check('guests', guestsProblem(), form.querySelector('.stepper [data-add="-1"]:not(:disabled)'));
     }
     Object.keys(FIELD_CHECKS).forEach(function (name) { check(name, FIELD_CHECKS[name](valueOf(name)), byId('field-' + name)); });
 
@@ -455,46 +500,6 @@
       (problems[0].closest('.field, .step') || problems[0]).scrollIntoView({ block: 'start' });
     }
     return !problems.length;
-  }
-
-  // Waitlist: "Shiraman (Brunch)", "Vaalu (Dinner)" or "Either"
-  function preferredSeating() {
-    var value = form.querySelector('input[name="preferred"]:checked').value;
-    return value === 'either' ? config.waitlist.eitherSeating : fullName(value);
-  }
-
-  // What is being sent. The details go to email.
-  function requestDetails() {
-    var details = WAITLIST ? waitlistDetails() : bookingDetails();
-    details.Name = valueOf('name');
-    details.Phone = valueOf('phone');
-    details.Email = valueOf('email') || 'Not given';
-    details['Dietary notes or allergies'] = valueOf('dietary') || 'None';
-    details.Message = valueOf('message') || 'None';
-    return details;
-  }
-
-  function preferredDate() {
-    var value = form.querySelector('input[name="when"]:checked').value;
-    return value === 'flexible' ? config.waitlist.flexibleDate : findDay(value).full;
-  }
-
-  function waitlistDetails() {
-    var kids = kidsCount();
-    return {
-      Seating: preferredSeating(),
-      'Preferred date': preferredDate(),
-      Adults: valueOf('adults'),
-      Kids: kids ? kids + ' (ages: ' + (valueOf('ages') || 'not given') + ')' : 'None',
-      'Cradle / baby gear': byId('field-cradle').checked ? 'Yes, please' : 'No',
-      "Kids' activity": byId('field-activity').checked ? 'Yes, please' : 'No'
-    };
-  }
-
-  // "2 adults, 1 kid"
-  function partySize() {
-    var kids = kidsCount();
-    return plural(Number(valueOf('adults')), 'adult') + (kids ? ', ' + plural(kids, 'kid') : '');
   }
 
   function bookingDetails() {
@@ -509,49 +514,81 @@
 
   function sendRequest() {
     if (!checkForm()) { return; }
-    if (isPlaceholder(config.web3formsKey)) {
+    if (isPlaceholder(WAITLIST ? config.BOOKING_SHEET_URL : config.web3formsKey)) {
       setStatus('We\'re not open for bookings yet. Please check back soon!', true);
       return;
     }
-    var details = requestDetails();
-    var count = Number(details.Guests);
     var button = byId('send-request');
-    var data = {
-      access_key: config.web3formsKey,
-      subject: WAITLIST
-        ? 'New ' + config.name + ' waitlist – ' + preferredSeating() + ' – ' + preferredDate() + ' – ' + partySize()
-        : 'New booking request – ' + details.Date + ' – ' + fullName(booking.seating) + ' – ' + plural(count, 'seat'),
-      from_name: config.name,
-      botcheck: byId('field-botcheck').checked
-    };
-    // Web3Forms replies to the address in the lowercase "email" field
-    Object.keys(details).forEach(function (key) { data[key === 'Email' || key === 'Name' ? key.toLowerCase() : key] = details[key]; });
-    if (!valueOf('email')) { delete data.email; data['Email address'] = details.Email; }   // no address to reply to
-
     button.disabled = true;
     button.textContent = 'Sending…';
     setStatus('');
 
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (response) {
-      return response.json().then(function (result) {
-        if (!response.ok || !result.success) { throw new Error(result.message || 'Request failed'); }
-      });
-    }).then(function () {
+    (WAITLIST ? sendToSheet() : sendByEmail()).then(function (sent) {
+      if (!sent) { return; }
       form.hidden = true;
       byId('booking-thanks').hidden = false;
       if (reduceMotion.matches) { showFilledGola(); }
       byId('booking-thanks').focus({ preventScroll: true });
       byId('booking-thanks').scrollIntoView({ block: 'start' });
     }).catch(function (error) {
-      console.error('Web3Forms:', error);
+      console.error('Request:', error);
       setStatus('That did not go through. Please try again, or message us on WhatsApp.', true);
     }).then(function () {
       button.disabled = false;
       button.textContent = config.active.sendButton;
+    });
+  }
+
+  function postJson(address, type, data) {
+    return fetch(address, { method: 'POST', headers: { 'Content-Type': type, Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (response) { return response.json(); });
+  }
+
+  /* Waitlist mode: the Google Sheet holds the seats, or puts the guest on the waitlist.
+     Trying again with the same answers sends the same id, so the sheet never books twice. */
+  var lastRequest = { answers: '', id: '' };
+  function sendToSheet() {
+    var data = {
+      date: pickedOf('when'), seating: pickedOf('preferred'), full: pickedSeatsLeft() === 0,
+      adults: Number(valueOf('adults')), kids: Number(valueOf('kids')), little: Number(valueOf('little')),
+      name: valueOf('name'), phone: valueOf('phone'), email: valueOf('email'),
+      cradle: byId('field-cradle').checked, activity: byId('field-activity').checked,
+      dietary: valueOf('dietary'), message: valueOf('message'), botcheck: byId('field-botcheck').checked
+    };
+    var answers = JSON.stringify(data);
+    if (answers !== lastRequest.answers) { lastRequest = { answers: answers, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 10) }; }
+    data.id = lastRequest.id;
+    // text/plain: Google does not answer the extra question browsers ask before sending JSON
+    return postJson(config.BOOKING_SHEET_URL, 'text/plain;charset=utf-8', data).then(function (result) {
+      if (result.left) { liveSeats = result.left; refreshSeatsLeft(); }
+      if (result.status === 'Taken') {
+        setStatus('Someone just took those seats. The numbers above are up to date now, please choose again.', true);
+        return false;
+      }
+      if (result.status !== 'Booked' && result.status !== 'Waitlist') { throw new Error(result.error || 'Request failed'); }
+      if (result.status === 'Waitlist') {
+        byId('thanks-title').textContent = display(config.waitlist.waitlistedTitle);
+        byId('thanks-text').textContent = display(config.waitlist.waitlistedText);
+      }
+      return true;
+    });
+  }
+
+  // Booking mode: an email through Web3Forms
+  function sendByEmail() {
+    var details = bookingDetails();
+    var data = {
+      access_key: config.web3formsKey,
+      subject: 'New booking request – ' + details.Date + ' – ' + details.Seating + ' – ' + plural(Number(details.Guests), 'seat'),
+      from_name: config.name,
+      botcheck: byId('field-botcheck').checked,
+      name: valueOf('name'), Phone: valueOf('phone'), email: valueOf('email'),   // replies go to "email"
+      'Dietary notes or allergies': valueOf('dietary') || 'None', Message: valueOf('message') || 'None'
+    };
+    Object.keys(details).forEach(function (key) { data[key] = details[key]; });
+    return postJson('https://api.web3forms.com/submit', 'application/json', data).then(function (result) {
+      if (!result.success) { throw new Error(result.message || 'Request failed'); }
+      return true;
     });
   }
 

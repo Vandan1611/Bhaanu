@@ -163,11 +163,15 @@ window.SITE_CONFIG = {
      Buttons, heading, form and messages all switch with it.          */
   WAITLIST_MODE: true,
 
-  // Khatlas still free per date (0 to 4), shown under the dates in the form.
-  // 0 = "Full". A date that is not listed shows nothing.
+  // The Google Sheet that keeps the bookings. How to make it: README.md, "Bookings
+  // in a Google Sheet". Until the link is here, nobody can send the form.
+  BOOKING_SHEET_URL: "[BOOKING_SHEET_URL]",
+
+  // Example seats left (0 to 8), shown under the dates ONLY until the sheet is
+  // connected. After that the real numbers come from the sheet.
   SEATS_LEFT: {
-    "2027-01-09": { shiraman: 4, vaalu: 2 },
-    "2027-01-10": { shiraman: 4, vaalu: 4 },
+    "2027-01-09": { shiraman: 8, vaalu: 4 },
+    "2027-01-10": { shiraman: 8, vaalu: 8 },
   },
 
   // Used while WAITLIST_MODE is true
@@ -180,10 +184,13 @@ window.SITE_CONFIG = {
     eitherSeating: "Either",            // third choice under "Seating"
     datesInForm: 2,                     // how many upcoming dates the form offers
     flexibleDate: "Flexible",           // last choice under "Date"
-    moreDetails: "Add details (optional)", // opens email, kids' ages, cradle, dietary notes, message
+    moreDetails: "Add details (optional)", // opens email, cradle, dietary notes, message
     sendButton: "Save Me a Khatlo",
     thankYouTitle: "Your khatlo is saved. {host} will see you soon.",
     thankYouText: "We'll reach out on WhatsApp with details.",
+    waitlistedTitle: "You're on the waitlist.",   // instead, when no seats are held: full, "Either" or "Flexible"
+    waitlistedText: "We'll reach out on WhatsApp when we have seats for you.",
+    guestNote: "Under 5s sit on a lap or in our cradle, so they don't need a seat. You may share a khatlo with another guest.",
   },
 
   // Used while WAITLIST_MODE is false
@@ -205,7 +212,7 @@ window.SITE_CONFIG = {
     button: "Ask us on WhatsApp",
     greeting: "Hello! I have a question about {name}.",
   },
-  web3formsKey: "[WEB3FORMS_KEY]",      // free key from https://web3forms.com
+  web3formsKey: "[WEB3FORMS_KEY]",      // only for WAITLIST_MODE: false. Free key from https://web3forms.com
 
 
   /* ---------------- 8. QUESTIONS (below the form) ----------------

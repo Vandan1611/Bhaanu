@@ -31,6 +31,7 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | `index.html` | Page structure and the line art |
 | `styles.css` | Look. Colors, fonts and spacing are at the top, in block 1 |
 | `script.js` | Videos, waitlist, booking |
+| `google-sheet/bookings.gs` | Script for the Google Sheet that keeps the bookings |
 | `images/`, `videos/` | Tab icon, your own pictures and clips |
 | `docs/artwork/` | The untouched original drawings |
 
@@ -100,24 +101,43 @@ If both seatings of a day are listed, the whole day shows as sold out.
 
 `closeBookingDaysBefore: 1` stops same-day requests. Set it to `0` to allow them.
 
-### Turn on the email button ("Save Me a Khatlo" / "Send Request")
+### Bookings in a Google Sheet
 
-Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button says bookings are not open yet, and nothing is sent. The WhatsApp button under the form is for questions only (`contact` in `config.js`).
+The sheet keeps every request, holds the seats and tells the website how many are left. Until it is connected, the form says "We're not open for bookings yet" and nothing is sent. Set it up once, signed in to the Google account that should own the bookings:
 
-The site does not track live bookings. Every request needs a reply from you.
+1. Make a new sheet at [sheets.new](https://sheets.new). In File > Settings, set the time zone to New York.
+2. Open Extensions > Apps Script. Delete what is there, paste everything from `google-sheet/bookings.gs` and save. Optional: fill in `ADULT_PRICE` at the top.
+3. Choose `setUp` next to Run, press Run and allow access. Google warns that the app is not verified: it is your own script, so choose Advanced and continue. The sheet now has a "Bookings" tab.
+4. Press Deploy > New deployment, type **Web app**. Execute as: **Me**. Who has access: **Anyone**. Press Deploy and copy the web app link (it ends in `/exec`).
+5. Paste the link into `BOOKING_SHEET_URL` in section 7 of `config.js`.
+6. Send one test request, check the row and the email, then set the row to "Cancelled".
+
+If you change the script later: Deploy > Manage deployments > edit > New version. The link stays the same.
+
+How it works:
+
+- A request for one date and one seating is **Booked** and holds its seats right away. "Either", "Flexible" and full seatings go on the **Waitlist** and hold none.
+- Set Status to **Cancelled** to free the seats. Set a waitlisted row to **Booked**, with a real date and seating, to hold them.
+- Booked by phone? Add a row with Status, Date, Seating, Adults and Kids 5-12.
+- Adults and kids from 5 to 12 take a seat; under 5s do not. "Meals to charge" counts kids as half.
+- The website can read only the number of seats left. Keep the sheet itself private.
+
+The WhatsApp button under the form is for questions only (`contact` in `config.js`).
+
+With `WAITLIST_MODE: false` the form does not use the sheet. It sends an email through [web3forms.com](https://web3forms.com) and needs a free key in `web3formsKey`.
 
 ## Good to know
 
 - **Scrolling** settles on each section on phones (`scroll-snap` in `styles.css`). It is a gentle pull, not a lock.
 - **Reduced motion.** Visitors with that setting see posters only; videos are not downloaded.
-- **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
+- **Outside requests.** Google Fonts on load, the Google Sheet for seats left and requests, WhatsApp when that button is tapped.
 
 ## Before launch
 
 - [ ] Weekends in `UPCOMING_DATES` checked, dinner start times filled in
 - [ ] No `[` placeholders or `[EDIT]` marks left in `config.js`
 - [ ] Real WhatsApp number (the current one is for testing)
-- [ ] Web3Forms key added, and one test request received
+- [ ] Google Sheet connected, and one test request received
 - [ ] Real hero video and story clips in place of the painted ones, with posters
 - [ ] Town added to `config.js`
 - [ ] Gujarati words checked by a reader

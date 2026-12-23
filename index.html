@@ -185,11 +185,17 @@
               <p id="when-label" class="field__label">Date</p>
               <div id="when-options" class="chips"><!-- from UPCOMING_DATES --></div>
             </div>
-            <div class="field-pair" data-mode="waitlist" role="group" aria-label="Guests">
-              <div class="field"><label for="field-adults">Adults</label>
-                <div class="stepper" data-min="1" data-max="8"><button type="button" data-add="-1" aria-label="Fewer adults">−</button><output id="field-adults" aria-live="polite">2</output><button type="button" data-add="1" aria-label="More adults">+</button></div></div>
-              <div class="field"><label for="field-kids">Kids</label>
-                <div class="stepper" data-min="0" data-max="8"><button type="button" data-add="-1" aria-label="Fewer kids">−</button><output id="field-kids" aria-live="polite">0</output><button type="button" data-add="1" aria-label="More kids">+</button></div></div>
+            <div data-mode="waitlist" role="group" aria-label="Guests" class="guests">
+              <div class="field-pair">
+                <div class="field"><label for="field-adults">Adults (13+)</label>
+                  <div class="stepper" data-min="1" data-max="8"><button type="button" data-add="-1" aria-label="Fewer adults">−</button><output id="field-adults" aria-live="polite">2</output><button type="button" data-add="1" aria-label="More adults">+</button></div></div>
+                <div class="field"><label for="field-kids">Kids 5–12</label>
+                  <div class="stepper" data-min="0" data-max="7"><button type="button" data-add="-1" aria-label="Fewer kids from 5 to 12">−</button><output id="field-kids" aria-live="polite">0</output><button type="button" data-add="1" aria-label="More kids from 5 to 12">+</button></div></div>
+                <div class="field"><label for="field-little">Under 5</label>
+                  <div class="stepper" data-min="0" data-max="4"><button type="button" data-add="-1" aria-label="Fewer kids under 5">−</button><output id="field-little" aria-live="polite">0</output><button type="button" data-add="1" aria-label="More kids under 5">+</button></div></div>
+              </div>
+              <p id="error-guests" class="error" role="status" hidden></p>
+              <p class="field__hint" data-text="waitlist.guestNote"></p>
             </div>
 
             <!-- Booking only: follows the seat map -->
@@ -199,7 +205,6 @@
             <details id="more-details" class="more">
               <summary data-text="waitlist.moreDetails">Add details (optional)</summary>
               <div class="field"><label for="field-email">Email</label><input id="field-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="error-email"><p id="error-email" class="error" hidden></p></div>
-              <div id="ages-field" class="field" data-mode="waitlist"><label for="field-ages">Kids' ages</label><input id="field-ages" name="ages" type="text" placeholder="For example 2 and 6"></div>
               <div class="field checks" data-mode="waitlist">
                 <label for="field-cradle"><input id="field-cradle" name="cradle" type="checkbox"><span>Need a cradle / baby gear</span></label>
                 <label for="field-activity"><input id="field-activity" name="activity" type="checkbox"><span>Kids' activity (request a day ahead)</span></label>

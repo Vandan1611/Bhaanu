@@ -75,7 +75,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 3. SHARED PIECES ---------------- */
-.sky { --sun-x: 19; --sun-y: 58; --day: 0; --evening: 0; --night: 0; --moon: 0; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.sky { --sun-x: 19; --sun-y: 70; --sun: 1; --day: 0; --evening: 0; --night: 0; --moon: 0; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
 .sky > * { position: absolute; }
 .sky__light { inset: 0; }
 .sky__light--morning { background: var(--morning); }
@@ -88,7 +88,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .moon { top: 0; right: clamp(.9rem, 3vw, 6rem); width: clamp(3rem, 9vmin, 5.25rem); fill: var(--moonlight); filter: drop-shadow(0 0 1.1rem rgba(250, 240, 210, .55)); opacity: var(--moon); transform: translateY(calc(26vh - 13vh * var(--moon))); }
 
 /* --sun-x and --sun-y are percent of the screen */
-.sun { opacity: calc(1 - var(--evening)); top: 0; left: 0; width: 0; height: 0; transform: translate(calc(var(--sun-x) * 1vw), calc(var(--sun-y) * 1vh)); will-change: transform; }
+.sun { opacity: var(--sun); top: 0; left: 0; width: 0; height: 0; transform: translate(calc(var(--sun-x) * 1vw), calc(var(--sun-y) * 1vh)); will-change: transform; }
 .sun span { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
 .sun__disc { width: clamp(5.5rem, 15vmin, 9rem); aspect-ratio: 1; background: radial-gradient(#FFFFFF 40%, #FDF1E4); }
 .sun__glow { width: clamp(26rem, 85vmin, 52rem); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(249, 228, 210, .95), rgba(249, 228, 210, .4) 45%, transparent); }
@@ -143,7 +143,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .f { fill: var(--white); }
 .w { stroke-width: .7; }
 /* Small khatlo between two sections */
-.divider--dawn { padding-block: 1rem 6rem; background: linear-gradient(transparent, #DCE3E6); }
 .divider { display: flex; align-items: center; justify-content: center; gap: 1.1rem; padding: 0 var(--gutter); }
 .divider::before, .divider::after { content: ""; width: min(5.5rem, 20vw); border-top: 1px solid var(--hairline); }
 .divider svg { width: 4.6rem; height: 3.1rem; }
@@ -199,21 +198,11 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 7. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
-/* Two full-height scenes with one drawn treeline */
-.scene { --trees: clamp(8.5rem, 23svh, 15rem); position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + clamp(1.75rem, 6svh, 4rem)) var(--gutter) calc(var(--trees) + 4.5rem); overflow: hidden; background: var(--scene-sky); color: #3B3A30; text-align: center; }
-.scene--brunch { --scene-sky: linear-gradient(#DCE3E6, #F6E7D6 48%, #F3D2B8 82%); --leaf: #F4DDC8; }
-.scene--dinner { --scene-sky: linear-gradient(#F3D2B8, #EEB58E 50%, #E8B4A6 82%); --leaf: #E9B9A3; padding-top: calc(var(--header-height) + clamp(5.5rem, max(15svh, 17.5vw), 18rem)); }   /* room for the lights */
+/* Two full-height scenes. The hills and the sun are the sky behind the page; the words stay
+   in the upper part, and script.js keeps the sun in the open space below or beside them */
+.scene { position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + clamp(1.75rem, 6svh, 4rem)) var(--gutter) 42svh; color: #3B3A30; text-align: center; }
+.scene--dinner { padding-top: calc(var(--header-height) + clamp(5rem, max(12svh, 17.5vw), 18rem)); }   /* room for the lights */
 .scene.has-picture { background: linear-gradient(rgba(250, 243, 233, .76), rgba(250, 243, 233, .3)), var(--picture) center / cover; }   /* light veil keeps the words readable */
-.has-picture .scene__sky, .has-picture .scene__birds { display: none; }
-.scene__sky { position: absolute; z-index: -3; inset: 0 0 calc(var(--trees) * .09); overflow: hidden; }   /* ends at the ground, so the sun sets behind it */
-.scene__sun { position: absolute; top: 0; left: 74%; width: clamp(4.75rem, 13vmin, 7.5rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(#FFF1DA, #F9D5A8 55%, #F5C79A 72%); transform: translateY(-20rem); will-change: transform; }
-.scene__sun::before { content: ""; position: absolute; z-index: -1; inset: -170%; border-radius: 50%; background: radial-gradient(closest-side, rgba(250, 214, 172, .85), rgba(250, 214, 172, .35) 45%, transparent); }
-.scene--dinner .scene__sun { left: 26%; }
-.scene__trees { position: absolute; z-index: -1; bottom: 0; left: 0; width: 100%; height: var(--trees); stroke-width: .9; }
-.t { fill: var(--leaf); }
-.scene__birds { position: absolute; z-index: -2; bottom: calc(var(--trees) + 3.25rem); left: 0; width: 6.5rem; opacity: 0; }
-.is-seen .scene__birds { animation: birds 17s linear .6s both; }
-@keyframes birds { 0% { opacity: 0; transform: translate(-7rem, 1rem); } 8%, 90% { opacity: .6; } 50% { transform: translate(48vw, -.25rem); } 100% { opacity: 0; transform: translate(102vw, -1.5rem); } }
 .scene__words { max-width: 30rem; }
 .scene__words p { text-wrap: balance; }
 .scene__line { margin: .9rem 0 .4rem; font-size: 1.25rem; line-height: 1.45; }
@@ -221,7 +210,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .scene__when { margin-top: .15rem; font-size: 1rem; }
 .scene .button { margin-top: 1.25rem; }
 
-.strip { padding: 1.4rem var(--gutter); background: linear-gradient(#F4DDC8, #F3D2B8); color: #3B3A30; line-height: 1.5; text-align: center; text-wrap: balance; }
+.strip { padding: 1.5rem var(--gutter); color: #3B3A30; line-height: 1.5; text-align: center; text-wrap: balance; }
 
 .little { padding: 1rem var(--gutter) 2rem; }
 .little__inner { display: grid; gap: 1rem; justify-items: center; max-width: 46rem; margin: 0 auto; padding: 1.75rem 1.4rem; background: var(--off-white); border-radius: var(--radius); text-align: center; }
@@ -239,11 +228,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .lights .bulb { fill: var(--white); stroke: var(--sagwood); stroke-width: .7; }
 .lights .glow { animation: twinkle var(--t) ease-in-out var(--d) infinite alternate; }
 .scene .lights { z-index: -1; top: calc(var(--header-height) - .75rem); }
-.scene .glow { opacity: 0; animation: none; }                       /* off until the sun is down */
-.scene .bulb { transition: fill .8s calc(var(--i) * .13s); }
-.is-lit .bulb { fill: #FFF0C9; }
-.is-lit .glow { opacity: 1; animation: light-on .9s ease-out calc(var(--i) * .13s) backwards, twinkle var(--t) ease-in-out calc(var(--i) * .13s + .9s) infinite alternate; }
-@keyframes light-on { from { opacity: 0; } }
 @keyframes twinkle { from { opacity: 1; } to { opacity: .3; } }
 
 .dessert__inner { display: grid; gap: 2.5rem; justify-items: center; text-align: center; }
@@ -450,5 +434,4 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .gola__again { display: none; }
-  .scene__birds { left: 12%; opacity: .6; }
 }

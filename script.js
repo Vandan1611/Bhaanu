@@ -192,6 +192,7 @@
     var root = document.documentElement;
     var time = window.scrollY < 10 ? -0.1 : null;   // the sun rises on arrival. null = jump straight there
     var running = false;
+    var disc = document.querySelector('.sun__disc');
 
     function limit(value) { return Math.min(1, Math.max(0, value)); }
     function smooth(from, to, value) { var t = limit((value - from) / (to - from)); return t * t * (3 - 2 * t); }
@@ -200,9 +201,9 @@
     function target() {
       var y = window.scrollY;
       function centered(id) { var box = byId(id).getBoundingClientRect(); return box.top + y + box.height / 2 - window.innerHeight / 2; }
-      // Dawn until the Shiraman scene. The two scenes have their own sky. Night after them
-      var stops = [[0, 0.02], [centered('brunch'), 0.02],
-        [centered('dinner'), 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
+      // Dawn in the hero, sunrise at Brunch, sunset at Dinner, night from Dessert on
+      var stops = [[0, 0.02], [centered('brunch') - window.innerHeight * 0.35, 0.05], [centered('brunch') + window.innerHeight * 0.15, 0.11],
+        [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [centered('dessert') - window.innerHeight * 0.3, 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
       for (var i = 1; i < stops.length; i++) {
         if (y <= stops[i][0] || i === stops.length - 1) {
           var before = stops[i - 1];
@@ -212,9 +213,6 @@
     }
 
     function paint() {
-      var shown = reduceMotion.matches ? (time < 0.5 ? 0.08 : 0.95) : time;   // sun stays put with reduced motion
-      style.setProperty('--sun-x', (12 + 74 * shown).toFixed(2));
-      style.setProperty('--sun-y', (76 - 58 * Math.sin(Math.PI * shown)).toFixed(2));
       style.setProperty('--day', (smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time))).toFixed(3));
       var night = smooth(1.02, 1.17, time);
       style.setProperty('--night', night.toFixed(3));
@@ -223,11 +221,54 @@
       style.setProperty('--evening', smooth(0.5, 0.84, time).toFixed(3));
     }
 
+    /* The sun is always in open sky: under the words of a scene, above whatever comes next.
+       Shiraman: it comes up from the hills. Vaalu: it goes down behind them. */
+    function placeSun() {
+      var high = window.innerHeight;
+      var wide = window.innerWidth;
+      var radius = disc.offsetWidth / 2;
+      var gap = radius + 14;
+      function rect(id) { return byId(id).getBoundingClientRect(); }
+      function meets(box, x) { return box.left < x + gap && box.right > x - gap; }   // desktop: the sun may sit beside the words
+      var brunch = rect('brunch');
+      var dinner = rect('dinner');
+      var words, x, y, visible;
+
+      if (brunch.top > high * 0.75) {                        // hero: low behind the hills, gone before the next text
+        x = Math.min(0.13 * wide, rect('hero-book-button').left - radius - 8);
+        y = (0.76 - 0.03 * smooth(-0.1, 0.02, time)) * high;
+        visible = 1 - smooth(0.08, 0.3, window.scrollY / high);
+      } else if (dinner.top > high * 0.75) {
+        x = 0.19 * wide;
+        words = rect('brunch-words');
+        var next = rect('both-seatings');
+        y = 0.62 * high;
+        if (meets(words, x)) { y = Math.max(y, words.bottom + gap); } else { y += Math.max(0, brunch.top) * 0.6; }
+        if (meets(next, x)) { y = Math.min(y, next.top - gap); }
+        visible = smooth(0.12, 0.3, y / high) * (1 - smooth(0.4, 0.7, brunch.top / high));
+        visible *= 1 - smooth(0.6, 0.85, -brunch.top / high);
+      } else {
+        x = 0.82 * wide;
+        words = rect('dinner-words');
+        var past = Math.min(0, high - dinner.height) - dinner.top;   // scrolled beyond the resting view
+        var sunset = limit(past / (high * 0.24));
+        y = (0.66 + 0.24 * sunset) * high;
+        if (meets(words, x)) { y = Math.max(y, words.bottom + gap); }
+        visible = (1 - smooth(0.76, 0.88, y / high)) * (1 - smooth(0.25, 0.6, dinner.top / high));
+        visible *= limit((rect('little-guests').top - y - radius) / 40);   // gone before the next card
+      }
+      if (reduceMotion.matches) { visible = visible > 0.5 ? 1 : 0; }
+      style.setProperty('--sun-x', (100 * x / wide).toFixed(2));
+      style.setProperty('--sun-y', (100 * y / high).toFixed(2));
+      style.setProperty('--sun', visible.toFixed(3));
+    }
+
     function step() {
       var goal = target();
       if (time === null || reduceMotion.matches) { time = goal; }
       else { time += (goal - time) * (window.scrollY < 10 ? 0.018 : 0.07); }
       paint();
+      placeSun();
       running = Math.abs(goal - time) > 0.0005;
       if (running) { requestAnimationFrame(step); }
     }
@@ -243,48 +284,12 @@
   }
 
 
-  /* Shiraman: the sun comes up from behind the trees. Vaalu: it sinks behind them, and once
-     it is down the string lights come on one by one. Scrolling moves the sun, softly. */
+  // Own pictures from config.js instead of the drawn sky
   function initScenes() {
     [['brunch', config.SHIRAMAN_IMAGE], ['dinner', config.VAALU_IMAGE]].forEach(function (entry) {
-      var scene = byId(entry[0]);
-      if (!isPlaceholder(entry[1])) {
-        scene.classList.add('has-picture');
-        scene.style.setProperty('--picture', 'url("' + new URL(entry[1], document.baseURI).href + '")');
-      }
-      var sky = scene.querySelector('.scene__sky');
-      var sun = scene.querySelector('.scene__sun');
-      var trees = scene.querySelector('.scene__trees');
-      var rising = entry[0] === 'brunch';
-      var done = null;   // 0 = not started, 1 = sun in its final place
-      var running = false;
-      var last = 0;
-
-      function goal() {
-        if (reduceMotion.matches) { return 1; }
-        var start = 0.5;   // top of the scene, as a part of the screen height
-        return Math.min(1, Math.max(0, (start - scene.getBoundingClientRect().top / window.innerHeight) / (start - 0.12)));
-      }
-      function step(now) {
-        var target = goal();
-        var ease = 1 - Math.exp(-Math.min(50, now - last) / 750);   // the sun takes about 2 seconds to catch up
-        last = now;
-        done = done === null || reduceMotion.matches ? target : done + (target - done) * ease;
-        var height = sky.clientHeight;
-        var below = height + sun.offsetHeight * 0.6;
-        var from = rising ? below : height * 0.36;
-        var to = rising ? height - trees.clientHeight * 1.02 : below;
-        sun.style.transform = 'translate(-50%, -50%) translateY(' + (from + (to - from) * done).toFixed(1) + 'px)';
-        if (done > 0.3) { scene.classList.add('is-seen'); }          // birds, once
-        if (!rising) { scene.classList.toggle('is-lit', done > (scene.classList.contains('is-lit') ? 0.8 : 0.96)); }
-        running = Math.abs(target - done) > 0.0005;
-        if (running) { requestAnimationFrame(step); }
-      }
-      function request() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
-      window.addEventListener('scroll', request, { passive: true });
-      window.addEventListener('resize', request);
-      window.addEventListener('load', request);
-      request();
+      if (isPlaceholder(entry[1])) { return; }
+      byId(entry[0]).classList.add('has-picture');
+      byId(entry[0]).style.setProperty('--picture', 'url("' + new URL(entry[1], document.baseURI).href + '")');
     });
   }
 

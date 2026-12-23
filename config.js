@@ -117,7 +117,7 @@ window.SITE_CONFIG = {
 
   /* ---------------- BUTTERFLIES (brunch only) ----------------
      One transparent PNG with the wing positions side by side, all the same
-     size, head to the left. frames = how many positions. image: "" = none.  */
+     size, head to the left, with the soft shadow already in the picture. frames = how many positions. image: "" = none.  */
   BUTTERFLIES: { image: "images/butterflies/butterfly-frames.png", frames: 8 },
 
 

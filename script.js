@@ -829,7 +829,7 @@
   function addButterfly(home, layer) {
     var depth = between(0.7, 1.3);
     var far = Math.max(0, (1 - depth) / 0.3);
-    var size = (window.innerWidth >= 900 ? between(60, 80) : between(40, 60)) * depth;
+    var size = (window.innerWidth >= 900 ? between(48, 64) : between(32, 48)) * depth;
     var picture = make('i', { class: 'butterfly__picture' });
     picture.style.backgroundImage = 'url("' + config.BUTTERFLIES.image + '")';
     picture.style.backgroundSize = config.BUTTERFLIES.frames * 100 + '% 100%';
@@ -838,7 +838,6 @@
     element.style.height = size / butterflyShape + 'px';
     element.style.margin = -size / butterflyShape / 2 + 'px 0 0 ' + -size / 2 + 'px';
     element.style.opacity = 1 - 0.45 * far;
-    element.style.filter = 'drop-shadow(0 7px 5px rgba(60, 40, 15, .28))';
     layer.append(element);
     var fly = { home: home, element: element, picture: picture, depth: depth, state: 'fly', clock: between(0, 50), flap: Math.random(), facing: 1, tilt: 0, free: 1, restIn: between(5, 12), nextGlide: between(1, 4) };
     butterflies.push(fly);

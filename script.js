@@ -80,7 +80,6 @@
     document.querySelectorAll('[data-label]').forEach(function (element) {
       element.replaceChildren.apply(element, labelParts(lookup(element.getAttribute('data-label'))));
     });
-    document.title = config.name + ' — ' + display(config.tagline);
   }
 
   function drawing(id) {
@@ -205,7 +204,7 @@
         if (!byId('booking-thanks').hidden) { startAgain(); }
         if (WAITLIST) {
           byId('prefer-' + key).checked = true;
-          byId('field-date').value = picked ? picked.value : 'flexible';
+          pickDate(picked ? picked.value : 'flexible');
         } else {
           if (picked) { byId('date-' + picked.value).click(); }
           if (!byId('seating-' + key).disabled) { byId('seating-' + key).click(); }
@@ -387,7 +386,7 @@
     byId('send-whatsapp').addEventListener('click', sendWhatsApp);
     byId('book-again').addEventListener('click', startAgain);
     form.reset();
-    if (WAITLIST) { initWaitlistFields(); }
+    if (WAITLIST) { initWaitlistFields(); } else { byId('more-details').open = true; }
     refreshBooking();
   }
 
@@ -400,28 +399,52 @@
       return value.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a full phone number with area code.';
     },
     email: function (value) {
-      if (!value) { return 'Please enter your email.'; }
+      if (!value) { return WAITLIST ? '' : 'Please enter your email.'; }   // optional on the waitlist
       return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : 'Please check your email, for example name@example.com.';
     }
   };
 
-  if (WAITLIST) {
-    FIELD_CHECKS.adults = function (value) { return value ? '' : 'Please choose the number of adults.'; };
-    FIELD_CHECKS.ages = function (value) { return value || !kidsCount() ? '' : "Please add the kids' ages."; };
-  }
-
   function kidsCount() { return Number(byId('field-kids').value); }
 
-  // Waitlist form: list of dates, and the ages field only when kids are coming
-  function showAges() { byId('ages-field').hidden = !kidsCount(); showError('ages', ''); }
-  function initWaitlistFields() {
-    var select = byId('field-date');
-    select.append(make('option', { value: 'flexible' }, config.waitlist.flexibleDate));
-    weekends.forEach(function (days) {
-      days.forEach(function (day) { select.append(make('option', { value: day.id }, day.full)); });
+  function findDay(id) {
+    return [].concat.apply([], weekends).find(function (day) { return day.id === id; });
+  }
+
+  // Date chips: the next dates, then "Flexible". A later date picked on a card gets its own chip.
+  function pickDate(chosen) {
+    var days = [].concat.apply([], weekends)
+      .filter(function (day) { return !(isSoldOut(day.id, 'brunch') && isSoldOut(day.id, 'dinner')); })
+      .slice(0, config.waitlist.datesInForm);
+    if (chosen !== 'flexible' && !days.some(function (day) { return day.id === chosen; })) { days.push(findDay(chosen)); }
+    var chips = days.map(function (day) { return [day.id, day.short]; }).concat([['flexible', config.waitlist.flexibleDate]]);
+    byId('when-options').replaceChildren.apply(byId('when-options'), chips.map(function (chip) {
+      var input = make('input', { type: 'radio', name: 'when', id: 'when-' + chip[0], value: chip[0] });
+      input.checked = chip[0] === chosen;
+      return make('div', { class: 'choice' }, [input, make('label', { for: input.id }, chip[1])]);
+    }));
+  }
+
+  // − and + stop at their limits. Kids' ages are asked only when kids are coming
+  function refreshGuests() {
+    form.querySelectorAll('.stepper').forEach(function (stepper) {
+      var count = Number(stepper.querySelector('output').value);
+      stepper.querySelector('[data-add="-1"]').disabled = count <= Number(stepper.dataset.min);
+      stepper.querySelector('[data-add="1"]').disabled = count >= Number(stepper.dataset.max);
     });
-    byId('field-kids').addEventListener('change', showAges);
-    showAges();
+    byId('ages-field').hidden = !kidsCount();
+  }
+
+  function initWaitlistFields() {
+    byId('details-title').classList.add('visually-hidden');   // the heading above says enough
+    form.querySelectorAll('.stepper button').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var output = button.parentElement.querySelector('output');
+        output.value = Number(output.value) + Number(button.dataset.add);
+        refreshGuests();
+      });
+    });
+    pickDate('flexible');
+    refreshGuests();
   }
 
   function valueOf(name) { return byId('field-' + name).value.trim(); }
@@ -455,6 +478,7 @@
 
     setStatus(problems.length ? 'A few details are missing. Please check the notes above.' : '', true);
     if (problems[0]) {
+      if (problems[0].closest('details')) { byId('more-details').open = true; }
       problems[0].focus({ preventScroll: true });
       (problems[0].closest('.field, .step') || problems[0]).scrollIntoView({ block: 'start' });
     }
@@ -472,13 +496,16 @@
     var details = WAITLIST ? waitlistDetails() : bookingDetails();
     details.Name = valueOf('name');
     details.Phone = valueOf('phone');
-    details.Email = valueOf('email');
+    details.Email = valueOf('email') || 'Not given';
     details['Dietary notes or allergies'] = valueOf('dietary') || 'None';
     details.Message = valueOf('message') || 'None';
     return details;
   }
 
-  function preferredDate() { return byId('field-date').selectedOptions[0].textContent; }
+  function preferredDate() {
+    var value = form.querySelector('input[name="when"]:checked').value;
+    return value === 'flexible' ? config.waitlist.flexibleDate : findDay(value).full;
+  }
 
   function waitlistDetails() {
     var kids = kidsCount();
@@ -486,7 +513,7 @@
       Seating: preferredSeating(),
       'Preferred date': preferredDate(),
       Adults: valueOf('adults'),
-      Kids: kids ? kids + ' (ages: ' + valueOf('ages') + ')' : 'None',
+      Kids: kids ? kids + ' (ages: ' + (valueOf('ages') || 'not given') + ')' : 'None',
       'Cradle / baby gear': byId('field-cradle').checked ? 'Yes, please' : 'No',
       "Kids' activity": byId('field-activity').checked ? 'Yes, please' : 'No'
     };
@@ -527,6 +554,7 @@
     };
     // Web3Forms replies to the address in the lowercase "email" field
     Object.keys(details).forEach(function (key) { data[key === 'Email' || key === 'Name' ? key.toLowerCase() : key] = details[key]; });
+    if (!valueOf('email')) { delete data.email; data['Email address'] = details.Email; }   // no address to reply to
 
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -567,7 +595,7 @@
 
   function startAgain() {
     form.reset();
-    if (WAITLIST) { showAges(); }
+    if (WAITLIST) { pickDate('flexible'); refreshGuests(); byId('more-details').open = false; }
     booking.day = booking.seating = null;
     pickedSeats().forEach(function (seat) { seat.setAttribute('aria-pressed', 'false'); });
     refreshSeatings();

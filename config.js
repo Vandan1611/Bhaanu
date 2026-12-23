@@ -30,9 +30,10 @@ window.SITE_CONFIG = {
   /* ---------------- 1. BRAND ---------------- */
   name: "Bhaanu",                       // also change it in <title> at the top of index.html
   nameGujarati: "ભાણું",                // shown with the name in the hero and footer
-  tagline: "Pull up a khatlo. {host}'s on the chulo.",
+  taglineGujarati: "વસુધૈવ કુટુમ્બકમ્",   // hero, under the name
+  tagline: "The world is one family.",  // also in <title> and description at the top of index.html
   claim: "New Jersey's first Kathiawadi Gujarati supper club",   // in Experience and in the footer
-  host: "Ba",
+  host: "Baa",
   town: "[TOWN], NJ",
   welcome: "ભલે પધાર્યા",               // Gujarati greeting in the footer
   addressNote: "exact address after booking",
@@ -77,13 +78,13 @@ window.SITE_CONFIG = {
     brunch: {
       name: "Shiraman", gujarati: "શિરામણ", english: "Brunch",
       line: "Cha and hot bhakri, with a few morning snacks.",
-      ba: "{host} makes hot bhakri beside you.",
+      ba: "{host} makes hot bhakri, right beside you.",
       pictureAlt: "Painting of a sunrise",
     },
     dinner: {
       name: "Vaalu", gujarati: "વાળુ", english: "Dinner",
       line: "Bajri no rotlo and shaak, with condiments, snacks and something sweet.",
-      ba: "Bajri no rotlo, straight off {host}'s chulo.",
+      ba: "Bajri no rotlo, fresh off the chulo.",
       time: "Begins at sunset",
       pictureAlt: "Painting of a sunset",
     },
@@ -103,11 +104,12 @@ window.SITE_CONFIG = {
   experience: {
     heading: "One Day at Our Home",     // [EDIT]
     text: "A meal the way it's shared in Kathiawad: on woven cots, with flatbread made fresh in front of you.", // [EDIT]
-    // icon: "porch", "khatlo" or "stove"
+    // icon: "porch", "khatlo", "stove" or "gola"
     steps: [
-      { icon: "porch", title: "Front Porch", text: "A warm welcome, with a glass of spiced buttermilk or hot tea." }, // [EDIT]
+      { icon: "porch", title: "Aavo, Beso", text: "Shoes off at the porch, a warm welcome, and straight to your khatlo." },
       { icon: "khatlo", title: "Woven Cots", text: "Four cots, two guests each, facing each other across a wooden board." }, // [EDIT]
-      { icon: "stove", title: "Live Kitchen", text: "{host} makes flatbread by hand beside you and serves it hot." }, // [EDIT]
+      { icon: "stove", title: "Fresh off the Chulo", text: "{host} rolls every rotlo by hand and serves it hot, right beside you." },
+      { icon: "gola", title: "Dish Gola", text: "Shaved fresh to end the evening." },
     ],
   },
 
@@ -146,12 +148,14 @@ window.SITE_CONFIG = {
     navLabel: "Waitlist",
     button: "Save Me a Khatlo",         // header and hero buttons
     heading: "Save Me a Khatlo",
-    text: "Only 8 seats per seating. Tell us when you'd like to come, and we'll reach out with details and pricing.",
+    text: "8 seats per seating. Tell us when, and we'll reach out with details and pricing.",
     note: "Rain or shine. If the weather doesn't cooperate, we move indoors to our family dining table.",
     eitherSeating: "Either",            // third choice under "Seating"
-    flexibleDate: "Flexible",           // first choice under "Preferred date"
-    sendButton: "Join the Waitlist",
-    whatsappButton: "Join on WhatsApp",
+    datesInForm: 2,                     // how many upcoming dates the form offers
+    flexibleDate: "Flexible",           // last choice under "Date"
+    moreDetails: "Add details (optional)", // opens email, kids' ages, cradle, dietary notes, message
+    sendButton: "Save Me a Khatlo",
+    whatsappButton: "Send on WhatsApp",
     whatsappGreeting: "Hello! Please add me to the {name} waitlist.",
     thankYouTitle: "You're on the list!",
     thankYouText: "We'll reach out before the next {name} weekend.",

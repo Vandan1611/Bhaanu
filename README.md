@@ -76,13 +76,13 @@ If both seatings of a day are listed, the whole day shows as sold out.
 
 ### Dates
 
-`UPCOMING_DATES` in section 3 of `config.js` has one line per weekend. `date` is the Saturday; the Sunday is added by itself. The cards show the next two weekends, the form lists all of them, and past dates disappear on their own. Add new lines before the list runs out.
+`UPCOMING_DATES` in section 3 of `config.js` has one line per weekend. `date` is the Saturday; the Sunday is added by itself. The cards show the next two weekends, the form offers the next two dates plus "Flexible", and past dates disappear on their own. Add new lines before the list runs out.
 
 `vaaluStart` is the dinner start time for that weekend. While it is still a `[placeholder]`, visitors only see "Begins at sunset".
 
 `closeBookingDaysBefore: 1` stops same-day requests. Set it to `0` to allow them.
 
-### Turn on the email button ("Join the Waitlist" / "Send Request")
+### Turn on the email button ("Save Me a Khatlo" / "Send Request")
 
 Get a free access key at [web3forms.com](https://web3forms.com) and paste it into `web3formsKey`. Requests arrive at the email address linked to that key. Until then the button asks guests to use WhatsApp.
 

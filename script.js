@@ -127,7 +127,10 @@
   function fillStory() {
     config.STORY_CLIPS.forEach(function (clip) {
       var empty = isPlaceholder(clip.video) && isPlaceholder(clip.poster);
-      byId('story-clips').append(empty ? emptyFrame() : media(clip.poster, clip.video, display(clip.alt || '')));
+      byId('story-clips').append(make('div', { class: 'clip' }, [
+        empty ? emptyFrame() : media(clip.poster, clip.video, display(clip.alt || '')),
+        config.story.clipNote ? make('p', { class: 'clip__note' }, config.story.clipNote) : null
+      ]));
     });
     // "શિરામણ · Brunch 8–11 AM | વાળુ · Dinner at sunset · Every other weekend"
     function seating(key) {

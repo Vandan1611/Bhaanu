@@ -85,6 +85,7 @@ window.SITE_CONFIG = {
   ],
   story: {
     heading: "Our Story",
+    clipNote: "Real video coming soon",   // written on both clips. "" = no text
     when: "Every other weekend",        // last part of the strip under the clips
     facts: "Four khatlas · Two guests each · All vegetarian · No rush",
   },

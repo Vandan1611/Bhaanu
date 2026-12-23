@@ -308,12 +308,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .menu__steam path:nth-child(4) { animation-delay: 3.8s; }
 @keyframes steam-rise { 0% { opacity: 0; transform: translateY(12px); } 45% { opacity: .4; } 100% { opacity: 0; transform: translateY(-12px); } }
 .menu .firefly { background: #FFD65C; box-shadow: 0 0 9px 4px rgba(255, 205, 80, .6); }   /* stronger on the light background */
-/* Phones: title and all dishes on one screen */
-@media (max-width: 900px) {
-  .menu__wrap { margin-top: 1rem; }
-  .menu__card { padding-block: 1.5rem; }
-  .menu__list li + li::before { margin-block: .25rem; }
-}
 /* Photo of a dish */
 .menu-photo { width: min(20rem, 84vw); margin: auto; padding: .75rem .75rem 1rem; background: var(--white); border: 0; border-radius: var(--radius); box-shadow: var(--card-shadow); color: var(--ink); text-align: center; }
 .menu-photo::backdrop { background: rgba(40, 32, 24, .5); }

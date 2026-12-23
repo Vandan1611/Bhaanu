@@ -399,6 +399,7 @@
 
   // "5 seats left" under each date, for the seating that is picked
   function refreshSeatsLeft() {
+    preselectDate();
     var picked = pickedOf('preferred');
     document.querySelectorAll('.seats-left').forEach(function (line) {
       var counts = (picked === 'either' ? ['brunch', 'dinner'] : [picked])
@@ -411,6 +412,17 @@
       line.parentElement.querySelector('.choice__full').hidden = !counts.length || left > 0;
     });
     refreshGuests();
+  }
+
+  // The form starts on the next date with seats, until the visitor picks a date
+  var datePicked = false;
+  function preselectDate() {
+    if (datePicked) { return; }
+    var dates = Array.from(form.querySelectorAll('input[name="when"]'));   // "Flexible" is the last one
+    var seatings = pickedOf('preferred') === 'either' ? ['brunch', 'dinner'] : [pickedOf('preferred')];
+    dates.find(function (input) {
+      return input.value === 'flexible' || seatings.some(function (seating) { return seatsLeft(input.value, seating) !== 0; });
+    }).checked = true;
   }
 
   // Morning preselects Shiraman, evening Vaalu, until the visitor picks a seating
@@ -457,7 +469,7 @@
     form.querySelectorAll('input[name="preferred"]').forEach(function (input) {
       input.addEventListener('change', function () { seatingPicked = true; refreshSeatsLeft(); });
     });
-    form.querySelectorAll('input[name="when"]').forEach(function (input) { input.addEventListener('change', refreshGuests); });
+    form.querySelectorAll('input[name="when"]').forEach(function (input) { input.addEventListener('change', function () { datePicked = true; refreshGuests(); }); });
     preselectSeating();
     loadSeats();
   }

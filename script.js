@@ -177,38 +177,19 @@
     update();
   }
 
-  /* One sun for both scenes. It comes up from the hills as Shiraman scrolls in, climbs with
-     the page to noon, comes down on the right side and sets behind the hills at Vaalu.
-     Scrolling moves it and it glides a little, so it never jumps. It only moves the sun and
-     warms the sky: it never touches the words. */
+  /* One sun for both scenes, on one arc from left to right: up from the hills at Shiraman,
+     highest in between, down behind the hills at Vaalu. Scrolling down moves it. Scrolling
+     up does not turn it back: it waits where it is. Only back at the top of the page, with
+     both scenes out of sight, does a new day start. It never touches the words. */
   function initSun() {
     var day = byId('day'), stage = byId('stage'), sun = stage.querySelector('.sun');
     var evening = stage.querySelectorAll('.js-evening');   // sky and hills
     var warm = stage.querySelectorAll('.js-warm');         // the sun turns gold first, so it always stands out
-    var path, size, start, now = null, running = false, last = 0;
+    var size, start, far = null, now = null, running = false, last = 0;
 
     function measure() {
-      var high = stage.offsetHeight, vaalu = byId('dinner').offsetTop;
-      size = { width: stage.offsetWidth, height: high, vaalu: vaalu };
+      size = { width: stage.offsetWidth, height: stage.offsetHeight, vaalu: byId('dinner').offsetTop };
       start = day.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top);
-      // [scroll distance since Shiraman filled the screen, left 0-1, top 0-1]
-      path = [[-0.5 * high, 0.2, 0.84], [-0.06 * high, 0.2, 0.61], [0.3 * high, 0.21, 0.61], [0.62 * high, 0.52, 0.31],
-        [0.8 * high, 0.84, 0.2], [vaalu - 0.12 * high, 0.88, 0.5], [vaalu, 0.8, 0.665], [vaalu + 0.36 * high, 0.76, 0.86]];
-    }
-
-    // Smooth curve through the points of the path (k = 1 left, 2 top)
-    function slope(i, k) {
-      if (i === 0 || i === path.length - 1) { return 0; }
-      var a = (path[i][k] - path[i - 1][k]) / (path[i][0] - path[i - 1][0]);
-      var b = (path[i + 1][k] - path[i][k]) / (path[i + 1][0] - path[i][0]);
-      return a * b <= 0 ? 0 : 2 * a * b / (a + b);
-    }
-    function along(y, k) {
-      var i = 1;
-      while (i < path.length - 1 && y > path[i][0]) { i++; }
-      var a = path[i - 1], b = path[i], wide = b[0] - a[0], t = Math.min(1, Math.max(0, (y - a[0]) / wide));
-      return a[k] * (1 + 2 * t) * (1 - t) * (1 - t) + b[k] * t * t * (3 - 2 * t) +
-        wide * t * (1 - t) * (slope(i - 1, k) * (1 - t) - slope(i, k) * t);
     }
 
     function fade(layers, part) {
@@ -216,21 +197,28 @@
       layers.forEach(function (layer) { layer.style.opacity = (t * t * (3 - 2 * t)).toFixed(3); });
     }
 
+    // y = pixels scrolled since Shiraman filled the screen
     function draw(y) {
       if (reduceMotion.matches) { y = y < size.vaalu / 2 ? 0 : size.vaalu; }   // two still pictures
-      sun.style.transform = 'translate3d(' + (along(y, 1) * size.width).toFixed(1) + 'px,' + (along(y, 2) * size.height).toFixed(1) + 'px,0)';
+      var from = -0.27 * size.height, to = size.vaalu + 0.2 * size.height;
+      var part = Math.min(1, Math.max(0, (y - from) / (to - from)));           // 0 sunrise, 0.5 noon, 1 sunset
+      var left = size.width * (0.14 + 0.76 * part);
+      var top = size.height * (0.86 - 0.56 * Math.sin(Math.PI * part));
+      sun.style.transform = 'translate3d(' + left.toFixed(1) + 'px,' + top.toFixed(1) + 'px,0)';
       fade(warm, (y / size.height - 0.04) / 0.34);
       fade(evening, (y / size.height - 0.38) / 0.47);
     }
 
     function step(time) {
-      var goal = Math.min(size.vaalu + size.height, Math.max(-size.height, window.scrollY - start));
+      var y = Math.min(size.vaalu + size.height, window.scrollY - start);
       var passed = Math.min(50, Math.max(0, time - last));
       last = time;
-      now = now === null || reduceMotion.matches ? goal : now + (goal - now) * (1 - Math.exp(-passed / 60));
-      if (Math.abs(goal - now) < 0.3) { now = goal; }
+      if (far === null || y < -0.95 * size.height) { far = now = y; }   // first look, or a new day
+      far = Math.max(far, y);
+      now = reduceMotion.matches ? far : now + (far - now) * (1 - Math.exp(-passed / 90));
+      if (far - now < 0.3) { now = far; }
       draw(now);
-      running = now !== goal;
+      running = now !== far;
       if (running) { requestAnimationFrame(step); }
     }
     function request() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
@@ -239,18 +227,8 @@
     refresh();
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('load', refresh);
-    if ('ResizeObserver' in window) { new ResizeObserver(refresh).observe(document.body); }
     window.addEventListener('resize', refresh);
-  }
-
-  // The cooking drawings play only while they are on screen
-  function initCooking() {
-    document.querySelectorAll('.cook').forEach(function (drawing) {
-      if (!('IntersectionObserver' in window)) { drawing.classList.add('is-on'); return; }
-      new IntersectionObserver(function (entries) {
-        drawing.classList.toggle('is-on', entries[entries.length - 1].isIntersecting);
-      }).observe(drawing);
-    });
+    if ('ResizeObserver' in window) { new ResizeObserver(refresh).observe(document.body); }
   }
 
 
@@ -601,7 +579,6 @@
   fillContact();
   initHeader();
   initSun();
-  initCooking();
   initBooking();
   initSeatingButtons();
   initScenes();

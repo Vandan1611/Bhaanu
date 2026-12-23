@@ -90,12 +90,12 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The page is one day with one sun. Shiraman and Vaalu each fill one screen: words in the upper half, sun, hills and a small cooking drawing in the lower half. The sky behind both (`.stage`) stays in place while the words scroll over it. The sun comes up at Shiraman, crosses while scrolling and sets at Vaalu; its route is the `path` list in `initSun` in `script.js`. The code never changes the words. Night with moon and stars is the background of Dessert and Little Guests. Colors are `--morning`, `--sunrise`, `--sunset` and `--night-sky` at the top of `styles.css`; hill and sun colors are in blocks 3 and 6. The cooking drawings loop with CSS (`cook-` in block 6), only while on screen.
+The page is one day with one sun. Shiraman and Vaalu each fill one screen: words in the upper half, sun and hills in the lower half. The sky behind both (`.stage`) stays in place while the words scroll over it. Scrolling down moves the sun along one arc, up at Shiraman and down at Vaalu. Scrolling up does not turn it back; a new day starts at the top of the page. The arc is in `initSun` in `script.js`. The code never changes the words. Night with moon and stars is the background of Dessert and Little Guests. Colors are `--morning`, `--sunrise`, `--sunset` and `--night-sky` at the top of `styles.css`; hill and sun colors are in blocks 3 and 6.
 
 ## Good to know
 
 - **Moving parts.** Steam, string lights, clouds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 6 of `styles.css`.
-- **Reduced motion.** Visitors with that setting see everything still, with the dish gola and cooking drawings finished, and the sun in two fixed places.
+- **Reduced motion.** Visitors with that setting see everything still, with the dish gola finished, and the sun in two fixed places.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 
 ## Before launch

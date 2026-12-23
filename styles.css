@@ -177,8 +177,8 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 6. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
-/* Each scene fills the screen below the header: words in the upper half; the sun, the hills
-   and a small cooking drawing in the lower half. .stage is the sky behind both scenes */
+/* Each scene fills the screen below the header: words in the upper half, sun and
+   hills in the lower half. .stage is the sky behind both scenes */
 .day { --scene-height: max(32rem, calc(100vh - var(--header-height))); position: relative; isolation: isolate; }
 .day__sky { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .stage { position: sticky; top: var(--header-height); height: var(--scene-height); overflow: hidden; background: var(--sunrise); pointer-events: none; }
@@ -200,75 +200,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
   .scene .button { min-height: 2.75rem; margin-top: .5rem; }
 }
 .scene.has-picture { background: linear-gradient(rgba(250, 243, 233, .76), rgba(250, 243, 233, .3)), var(--picture) center / cover; }   /* light veil keeps the words readable */
-
-/* Cooking drawings. The plain styles are the finished picture (also for reduced motion);
-   the animations loop, and only while the drawing is on screen (.is-on from script.js) */
-.cook { position: absolute; z-index: -1; bottom: 19%; width: min(60%, 26rem, 46vh); height: auto; }
-.cook--brunch { right: max(.6rem, 14vw - 3rem); }
-.cook--dinner { left: max(.25rem, 14vw - 3rem); }
-.cook__mouth { fill: #EAD3BB; }
-.cook__flame { fill: #F2B184; stroke: #C9743F; }
-.cook__flame--2 { fill: #FBE7C8; stroke: none; }
-.cook__clay { fill: #E2BFA0; }
-.cook__cha { fill: #D3A277; }
-.cook__foam { fill: #F4DFC6; transform: scale(.94, .5); }
-.cook__bubbles circle { fill: #FBF1E4; opacity: 0; }
-.cook__steam { opacity: .7; }
-.cook__bread { fill: #F6E6CB; }
-.cook__bajri { fill: #E3D0AE; }
-.cook__spots ellipse { fill: #A9805C; stroke: none; }
-.cook__bangle { stroke: #C9743F; }
-.cook__bhakri { transform: translate(101px, -28px); }
-.cook__velan { transform: translate(0, 1px) rotate(-5deg); }
-.cook__rotlo { transform: translate(158px, 13px); }
-.cook__puff { transform: scaleY(.62); }
-.cook__palm { transform: translate(-6px, 16px); }
-.cook__tap { transform: translate(-4px, -20px) rotate(-8deg); }
-.cook__ghee { fill: #F6D98F; opacity: 0; }
-.cook__melt { fill: #F6D98F; stroke: #C99A4A; }
-@media (prefers-reduced-motion: no-preference) {
-  .cook { --t: 10s; }
-  .cook * { animation-play-state: paused; }
-  .cook.is-on * { animation-play-state: running; }
-  .cook__flame { animation: cook-flame .9s ease-in-out infinite alternate; }
-  .cook__flame--2 { animation-duration: .7s; }
-  .cook__steam path { animation: cook-steam 3.4s ease-in-out infinite; }
-  .cook__steam path:nth-child(2) { animation-delay: -1.1s; }
-  .cook__steam path:nth-child(3) { animation-delay: -2.2s; }
-  .cook__bubbles circle { animation: cook-bubble 1.8s ease-out var(--d) infinite; }
-  .cook__foam { animation: cook-foam var(--t) ease-in-out infinite; }
-  .cook__velan { animation: cook-velan var(--t) ease-in-out infinite; }
-  .cook__bhakri { animation: cook-bhakri var(--t) ease-in-out infinite; }
-  .cook__dough { animation: cook-dough var(--t) ease-in-out infinite; }
-  .cook__spots { animation: cook-spots var(--t) linear infinite; }
-  .cook--dinner { --t: 11s; }
-  .cook--dinner .cook__spots { animation-name: cook-rotlo-spots; }
-  .cook__tap { animation: cook-tap var(--t) ease-in-out infinite; }
-  .cook__palm { animation: cook-palm var(--t) ease-in-out infinite; }
-  .cook__rotlo { animation: cook-rotlo var(--t) ease-in-out infinite; }
-  .cook__pat { animation: cook-pat var(--t) ease-in-out infinite; }
-  .cook__puff { animation: cook-puff var(--t) ease-in-out infinite; }
-  .cook__flip { animation: cook-flip var(--t) ease-in-out infinite; }
-  .cook__ghee { animation: cook-ghee var(--t) ease-in infinite; }
-  .cook__melt { animation: cook-melt var(--t) ease-out infinite; }
-}
-@keyframes cook-flame { from { transform: scale(1, .82); } to { transform: scale(.9, 1.1); } }
-@keyframes cook-steam { 0% { opacity: 0; transform: translateY(8px); } 45% { opacity: 1; } 100% { opacity: 0; transform: translateY(-9px); } }
-@keyframes cook-bubble { 0% { opacity: 0; transform: translateY(4px); } 25%, 65% { opacity: 1; } 100% { opacity: 0; transform: translateY(-13px); } }
-@keyframes cook-foam { 0%, 28%, 82%, 100% { transform: scale(.9, .22); } 14% { transform: scale(.92, .32); } 52% { transform: scale(1.03, 1.05); } 57% { transform: scale(1.08, 1.22); } 61% { transform: scale(1.05, 1.12); } 72% { transform: scale(.94, .5); } }
-@keyframes cook-velan { 0%, 10%, 20%, 30%, 40% { transform: translateY(-7px); } 5%, 15%, 25%, 35% { transform: translateY(8px); } 46%, 54% { transform: translate(2px, -30px) rotate(-7deg); } 62%, 88% { transform: translate(0, 1px) rotate(-5deg); } 95%, 100% { transform: translateY(-7px); } }
-@keyframes cook-bhakri { 0%, 47% { opacity: 1; transform: none; } 53% { transform: translate(50px, -52px) rotate(-7deg); } 59%, 90% { opacity: 1; transform: translate(101px, -28px); } 94% { opacity: 0; transform: translate(101px, -28px); } 94.1% { opacity: 0; transform: none; } 98%, 100% { opacity: 1; transform: none; } }
-@keyframes cook-dough { 0%, 94% { transform: scale(.36, .5); } 94.1%, 100% { transform: scale(.36, .5); } 10% { transform: scale(.55, .65); } 20% { transform: scale(.74, .8); } 30% { transform: scale(.9, .92); } 40%, 93.9% { transform: none; } }
-@keyframes cook-spots { 0%, 62%, 94.1%, 100% { opacity: 0; } 76%, 94% { opacity: 1; } }
-@keyframes cook-tap { 0%, 4%, 8%, 12%, 16%, 20%, 24%, 28%, 32% { transform: translateY(-15px); } 2%, 6%, 10%, 14%, 18%, 22%, 26%, 30% { transform: translateY(-1px); } 38%, 90% { transform: translate(6px, -24px) rotate(-8deg); } 97%, 100% { transform: translateY(-15px); } }
-@keyframes cook-palm { 0%, 4%, 8%, 12%, 16%, 20%, 24%, 28%, 32% { transform: translateY(3px); } 2%, 6%, 10%, 14%, 18%, 22%, 26%, 30% { transform: none; } 36% { transform: translate(8px, -3px); } 44%, 90% { transform: translate(-6px, 14px); } 97%, 100% { transform: translateY(3px); } }
-@keyframes cook-rotlo { 0%, 33% { opacity: 1; transform: none; } 39% { transform: translate(84px, -30px) rotate(6deg); } 45%, 92% { opacity: 1; transform: translate(158px, 13px); } 95% { opacity: 0; transform: translate(158px, 13px); } 95.1% { opacity: 0; transform: none; } 98.5%, 100% { opacity: 1; transform: none; } }
-@keyframes cook-pat { 0%, 95.1%, 100% { transform: scale(.45, 1.25); } 8% { transform: scale(.6, 1.15); } 16% { transform: scale(.75, 1.08); } 24% { transform: scale(.9, 1); } 31%, 95% { transform: none; } }
-@keyframes cook-puff { 0%, 47%, 95.1%, 100% { transform: scaleY(0); } 57%, 60% { transform: scaleY(1.08); } 68%, 95% { transform: scaleY(.62); } }
-@keyframes cook-flip { 0%, 60% { transform: none; } 64% { transform: translateY(-36px) scaleY(.08); } 64.1% { transform: translateY(-36px) scaleY(-.08); } 66.5% { transform: translateY(-24px) scaleY(-.9); } 66.6% { transform: translateY(-24px) scaleY(.9); } 70%, 100% { transform: none; } }
-@keyframes cook-rotlo-spots { 0%, 66.4%, 95.1%, 100% { opacity: 0; } 66.5%, 95% { opacity: 1; } }
-@keyframes cook-ghee { 0%, 71% { opacity: 0; transform: translateY(-34px); } 73% { opacity: 1; } 76%, 78% { opacity: 1; transform: none; } 85% { opacity: 0; transform: scale(1.2, .2); } 100% { opacity: 0; } }
-@keyframes cook-melt { 0%, 77% { opacity: 0; transform: scale(.25); } 80% { opacity: 1; } 87%, 95% { opacity: 1; transform: none; } 95.1%, 100% { opacity: 0; } }
 
 .scene__words { max-width: 30rem; }
 .scene__words p { text-wrap: balance; }

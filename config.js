@@ -70,8 +70,8 @@ window.SITE_CONFIG = {
 
 
   /* ---------------- 4. PAINTINGS ----------------
-     Add your files as images/sunrise.jpg and images/sunset.jpg. Soft
-     placeholders show until they are there. Landscape works best, about
+     Add your files as images/sunrise.jpg and images/sunset.jpg. They then
+     show in Brunch and Dinner, and the sunrise in the window. Landscape works best, about
      2000 px wide, under 500 KB.
      alt   = a few words describing the painting.
      focus = which part stays visible when a painting is cropped: across,

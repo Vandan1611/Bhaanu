@@ -6,7 +6,7 @@
     1. Helpers
     2. Fill the page from config.js
     3. Schedule (last Saturday and last Sunday of each month)
-    4. Header and the light of the day
+    4. Header and the sky
     5. Booking: dates, seating, seat map (not shown in waitlist mode)
     6. Waitlist and booking: checks and sending
     7. Fade-in, footer year
@@ -165,32 +165,59 @@
   var weekends = WAITLIST ? [] : upcomingWeekends();   // the waitlist shows no dates
 
 
-  /* ---------------- 4. HEADER AND THE LIGHT OF THE DAY ----------------
-     --evening goes from 0 (morning, top of the page) to 1 (from Dinner on). */
+  /* ---------------- 4. HEADER AND THE SKY ----------------
+     time = time of day: 0 sunrise, 0.5 noon, 1 sunset. Scrolling sets it
+     and the sky glides after it. */
   function initScroll() {
-    var page = document.documentElement;
-    var ticking = false;
+    var style = byId('sky').style;
+    var root = document.documentElement;
+    var time = root.classList.contains('window-closed') ? -0.1 : null;   // null = jump straight there
+    var running = false;
 
-    // 0 at start, 1 at end
-    function between(start, end, value) { return Math.min(1, Math.max(0, (value - start) / (end - start))); }
+    function limit(value) { return Math.min(1, Math.max(0, value)); }
+    function smooth(from, to, value) { var t = limit((value - from) / (to - from)); return t * t * (3 - 2 * t); }
 
-    function read() {
-      ticking = false;
-      var middle = window.innerHeight / 2;
-      var heroBottom = byId('hero').getBoundingClientRect().bottom;
-      var brunch = byId('brunch-painting').getBoundingClientRect();
-      var dinner = byId('dinner-painting').getBoundingClientRect();
-      // Morning lasts through Brunch (a hint of warmth), then turns to evening by Dinner
-      var evening = middle < brunch.bottom
-        ? 0.25 * between(heroBottom, brunch.bottom, middle)
-        : 0.25 + 0.75 * between(brunch.bottom, dinner.top + dinner.height / 2, middle);
-      page.style.setProperty('--evening', evening.toFixed(3));
-      byId('site-header').classList.toggle('is-past-hero', heroBottom < window.innerHeight * 0.4);
+    // Which time belongs to the current scroll position: [page position, time]
+    function target() {
+      var y = window.scrollY;
+      function centered(id) { var box = byId(id).getBoundingClientRect(); return box.top + y + box.height / 2 - window.innerHeight / 2; }
+// Dawn in the hero, sunrise at Brunch, sunset at Dinner, last light at the end
+      var stops = [[0, 0.02], [centered('brunch') - window.innerHeight * 0.35, 0.05], [centered('brunch') + window.innerHeight * 0.15, 0.11],
+        [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [root.scrollHeight - window.innerHeight, 1.02]];
+      for (var i = 1; i < stops.length; i++) {
+        if (y <= stops[i][0] || i === stops.length - 1) {
+          var before = stops[i - 1];
+          return before[1] + (stops[i][1] - before[1]) * limit((y - before[0]) / Math.max(1, stops[i][0] - before[0]));
+        }
+      }
     }
-    function request() { if (!ticking) { ticking = true; requestAnimationFrame(read); } }
+
+    function paint() {
+      var shown = reduceMotion.matches ? (time < 0.5 ? 0.08 : 0.95) : time;   // sun stays put with reduced motion
+      style.setProperty('--sun-x', (12 + 74 * shown).toFixed(2));
+      style.setProperty('--sun-y', (76 - 58 * Math.sin(Math.PI * shown)).toFixed(2));
+      style.setProperty('--day', (smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time))).toFixed(3));
+      style.setProperty('--evening', smooth(0.5, 0.84, time).toFixed(3));
+    }
+
+    function step() {
+      var goal = target();
+      if (time === null || reduceMotion.matches) { time = goal; }
+      // Shutters still closed: wait. Otherwise move a little closer each frame
+      else if (!root.classList.contains('window-closed')) { time += (goal - time) * (window.scrollY < 10 ? 0.018 : 0.07); }
+      paint();
+      running = root.classList.contains('window-closed') || Math.abs(goal - time) > 0.0005;
+      if (running) { requestAnimationFrame(step); }
+    }
+
+    function request() {
+      byId('site-header').classList.toggle('is-past-hero', byId('hero').getBoundingClientRect().bottom < window.innerHeight * 0.4);
+      if (!running) { running = true; requestAnimationFrame(step); }
+    }
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request);
-    request();   // next frame, so the page is not measured while it is still being filled
+    window.addEventListener('load', request);
+    request();
   }
 
 

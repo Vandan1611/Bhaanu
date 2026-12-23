@@ -36,7 +36,7 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 ### The paintings
 
-Save your two paintings with exactly these names. They replace the soft placeholders by themselves.
+Save your two paintings with exactly these names. The window shows a soft placeholder until then; Brunch and Dinner show just the animated sky.
 
 | File | Shows in | Size |
 |---|---|---|
@@ -51,7 +51,7 @@ The window is tall and narrow, so it shows only a slice of the sunrise. Choose w
 
 ### Colors
 
-White, off-white, beige, olive and sagwood brown are at the top of `styles.css`, with a few darker olive shades for readable text. The background goes from cool morning to warm evening while scrolling (`--morning` and `--evening-light`).
+White, off-white, beige, olive and sagwood brown are at the top of `styles.css`, with a few darker olive shades for readable text. 
 
 ### Rename the seatings
 
@@ -89,10 +89,14 @@ Get a free access key at [web3forms.com](https://web3forms.com) and paste it int
 
 The site does not track live bookings. Every request needs a reply from you.
 
+## The sky
+
+The background of the whole page is one day: first light in the hero, sunrise at Brunch, sunset at Dinner, last light in the footer. Scrolling moves the sun. Colors are `--morning`, `--daylight` and `--evening-light` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
+
 ## Good to know
 
 - **The window opens once per browser session.** To watch it again, open the page in a new tab. Timing is in block 5 of `styles.css` (`.window-play` rules).
-- **Reduced motion.** Visitors with that setting see the window already open, with nothing swaying or twinkling.
+- **Reduced motion.** Visitors with that setting see the window already open and a still sun; only the sky color changes.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 
 ## Before launch

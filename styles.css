@@ -5,7 +5,7 @@
    CONTENTS
     1. Design tokens  <- change colors, fonts, spacing here
     2. Reset and base
-    3. Shared pieces (light of the day, headings, buttons, line art)
+    3. Shared pieces (sky, headings, buttons, line art)
     4. Header
     5. Hero: the jharokha opens
     6. Experience
@@ -22,7 +22,7 @@
   /* The palette */
   --white: #FFFFFF;
   --off-white: #FAF8F4;
-  --beige: #E9E1D3;           /* form card, footer */
+  --beige: #E9E1D3;           /* form card */
   --olive: #6F7354;           /* the accent: buttons, small labels, links */
   --sagwood: #8B6A4E;         /* thin lines and line art only */
 
@@ -32,9 +32,10 @@
   --olive-dark: #585C41;      /* button hover, links on beige */
   --hairline: rgba(139, 106, 78, .38);
 
-  /* Light of the day, behind everything */
-  --morning: linear-gradient(#F3F7F9, #FFFFFF 70%);
-  --evening-light: linear-gradient(#FEF9F0, #FDF4E3);
+  /* The sky behind everything, top to horizon */
+  --morning: linear-gradient(#E9F0F2, #FAF1E4 42%, #FBDFC6 74%);
+  --daylight: linear-gradient(#EAF2F4, #FBFAF5 75%);
+  --evening-light: linear-gradient(#EFE3D6, #F9E3C2 45%, #F7CFA0 76%);
 
   /* Fonts */
   --font-serif: "Marcellus", "Rasa", "Palatino Linotype", Palatino, Georgia, serif;
@@ -47,8 +48,6 @@
   --content-width: 68rem;
   --radius: 4px;
   --header-height: 4rem;
-
-  --evening: 0;               /* set by script.js while scrolling */
 }
 
 
@@ -74,9 +73,27 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 3. SHARED PIECES ---------------- */
-.sky { position: fixed; z-index: -1; inset: 0; pointer-events: none; }
-.sky--morning { background: var(--morning); }
-.sky--evening { background: var(--evening-light); opacity: var(--evening); }
+.sky { --sun-x: 19; --sun-y: 58; --day: 0; --evening: 0; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.sky > * { position: absolute; }
+.sky__light { inset: 0; }
+.sky__light--morning { background: var(--morning); }
+.sky__light--day { background: var(--daylight); opacity: var(--day); }
+.sky__light--evening { background: var(--evening-light); opacity: var(--evening); }
+
+/* --sun-x and --sun-y are percent of the screen */
+.sun { top: 0; left: 0; width: 0; height: 0; transform: translate(calc(var(--sun-x) * 1vw), calc(var(--sun-y) * 1vh)); will-change: transform; }
+.sun span { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.sun__disc { width: clamp(5.5rem, 15vmin, 9rem); aspect-ratio: 1; background: radial-gradient(#FFFDF6 40%, #FFF3D9); }
+.sun__glow { width: clamp(26rem, 85vmin, 52rem); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(255, 246, 222, .95), rgba(255, 240, 210, .45) 40%, transparent); }
+.sun__glow--evening { background: radial-gradient(closest-side, rgba(255, 226, 165, .95), rgba(255, 208, 140, .45) 42%, transparent); opacity: var(--evening); }
+
+.cloud { width: 46rem; height: 7rem; background: radial-gradient(closest-side, rgba(255, 255, 255, .8), transparent); animation: drift 70s ease-in-out infinite alternate; }
+.cloud--1 { top: 20%; left: -12rem; }
+.cloud--2 { top: 42%; right: -16rem; animation-duration: 95s; animation-direction: alternate-reverse; }
+@keyframes drift { from { transform: translateX(-6vw); } to { transform: translateX(22vw); } }
+
+.hills { bottom: 0; left: 0; width: 100%; max-width: none; height: 34%; }
+.hills--evening { opacity: var(--evening); }
 
 .section { padding: var(--section-space) var(--gutter); }
 .section__inner { max-width: var(--content-width); margin: 0 auto; }
@@ -181,7 +198,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 6. EXPERIENCE ---------------- */
-.claim { margin-bottom: 1rem; color: var(--olive); font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.claim { margin-bottom: 1rem; color: var(--ink); font-weight: 500; line-height: 1.4; text-wrap: balance; }
 .steps { display: grid; gap: 1.5rem; margin-top: 3rem; }
 .steps li { padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
 .steps h3 { font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; line-height: 1.25; }
@@ -189,16 +206,17 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 7. BRUNCH, DINNER, DESSERT ---------------- */
-.meal { display: grid; gap: 2rem; padding: var(--section-space) 0 0; }
-.meal + .meal { padding-top: calc(var(--section-space) * 1.1); }
-.meal__picture { position: relative; }
-/* The paintings melt into the page at the edges */
-.meal__picture img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 14% 82%, transparent); mask-image: linear-gradient(transparent, #000 14% 82%, transparent); }
-.meal__text { padding: 0 var(--gutter); }
+.meal { position: relative; display: grid; align-content: center; gap: 2rem; min-height: 100svh; padding: var(--section-space) var(--gutter); }
+/* Paintings: shown once images/sunrise.jpg and images/sunset.jpg exist */
+.meal__picture { padding: .6rem; background: var(--white); border: 1px solid var(--sagwood); }
+.meal__picture img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; }
+.no-painting .meal__picture { display: none; }
+.no-painting { align-content: start; justify-items: center; padding-top: 25svh; text-align: center; }   /* words above the sun */
+.meal--flip.no-painting { padding-top: calc(clamp(9rem, 26vw, 24rem) * .8 + 6rem); }
 .meal__line { max-width: 27rem; margin-top: 1rem; font-size: 1.25rem; line-height: 1.55; text-wrap: pretty; }
 
-/* Patio string lights */
-.lights { position: absolute; inset: 0 0 auto; width: 100%; height: 42%; overflow: hidden; }
+/* Patio string lights, across the whole screen */
+.lights { position: absolute; top: 4.5rem; left: 0; width: 100%; height: clamp(9rem, 26vw, 24rem); overflow: hidden; }
 .lights .wire { fill: none; stroke: var(--sagwood); stroke-width: 1.4; }
 .lights .cap { fill: var(--sagwood); }
 .lights .bulb { fill: #FFFCF0; stroke: var(--sagwood); stroke-width: .7; }
@@ -213,7 +231,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 /* ---------------- 8. WAITLIST AND BOOKING ---------------- */
 .book { padding-top: 1rem; }
 .book__inner { display: grid; gap: 2.25rem; }
-.book__note { max-width: 34rem; margin-top: .9rem; color: var(--ink-soft); text-wrap: pretty; }
+.book__note { max-width: 34rem; margin-top: .9rem; text-wrap: pretty; }
 .book__card { min-width: 0; margin: 0 calc(var(--gutter) * -1 + .75rem); padding: 1.75rem 1.25rem; background: var(--beige); border-radius: var(--radius); }
 
 .booking { display: grid; gap: 3rem; }
@@ -280,15 +298,14 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 9. FOOTER ---------------- */
-.site-footer { padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter) 2rem; background: var(--beige); text-align: center; }
+.site-footer { padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter) 2rem; text-align: center; }
 .site-footer__inner { display: grid; justify-items: center; gap: .35rem; }
 .site-footer p { text-wrap: balance; }
 .site-footer__welcome { font-family: var(--font-gujarati); font-size: clamp(2.6rem, 11vw, 4rem); line-height: 1.3; }
 .site-footer__name { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.3; }
 .contact-list { display: grid; gap: .1rem; margin-top: 1.5rem; }
-.contact-list span { color: var(--ink-soft); }
 .contact-list a { display: inline-block; padding: .4rem .2rem; color: var(--ink); }
-.site-footer__legal { margin-top: 1.5rem; color: var(--ink-soft); }
+.site-footer__legal { margin-top: 1.5rem; }
 
 
 /* ---------------- 10. WIDER SCREENS ---------------- */
@@ -310,16 +327,12 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
   .steps { grid-template-columns: repeat(4, 1fr); margin-top: 4rem; }
 
-  /* Painting to one edge of the screen, words beside it */
-  .meal { grid-template-columns: 62fr 38fr; gap: 0; align-items: center; }
-  .meal .section__title { font-size: clamp(2.1rem, 3.6vw, 3.4rem); white-space: nowrap; }
+  /* Painting beside the words */
+  .meal:not(.no-painting) { grid-template-columns: 7fr 5fr; gap: 4rem; align-items: center; }
+  .meal--flip:not(.no-painting) { grid-template-columns: 5fr 7fr; }
   .meal--flip .meal__picture { order: 2; }
-  .meal--flip { grid-template-columns: 38fr 62fr; }
-  .meal__picture img { aspect-ratio: auto; height: min(42rem, 48vw); -webkit-mask-image: linear-gradient(transparent, #000 12% 88%, transparent), linear-gradient(90deg, #000 76%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 12% 88%, transparent), linear-gradient(90deg, #000 76%, transparent); mask-composite: intersect; }
-  .meal--flip .meal__picture img { -webkit-mask-image: linear-gradient(transparent, #000 12% 88%, transparent), linear-gradient(-90deg, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 12% 88%, transparent), linear-gradient(-90deg, #000 76%, transparent); }
-  .meal__text { padding: 0 var(--gutter) 0 2rem; }
-  .meal--flip .meal__text { justify-self: end; padding: 0 2rem 0 var(--gutter); }
-  .lights { -webkit-mask-image: linear-gradient(-90deg, #000 80%, transparent); mask-image: linear-gradient(-90deg, #000 80%, transparent); }
+  .meal__picture img { max-height: 64svh; }
+  .no-painting .section__title { font-size: 4.2rem; }
 
   .dessert__inner { grid-template-columns: auto 24rem; justify-content: center; gap: 6rem; align-items: center; text-align: left; }
   .dessert__machine { width: 20rem; }

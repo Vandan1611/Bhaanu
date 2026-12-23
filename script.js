@@ -833,7 +833,7 @@
     home.count = butterflies.filter(function (fly) { return fly.home === home; }).length;
   }
 
-  // depth 0.7 = far: small, pale, soft, scrolls slower. 1.3 = near: large, scrolls faster
+  // depth 0.7 = far: small, pale, scrolls slower. 1.3 = near: large, scrolls faster
   function addButterfly(home, layer) {
     var depth = between(0.7, 1.3);
     var far = Math.max(0, (1 - depth) / 0.3);
@@ -845,8 +845,8 @@
     element.style.width = size + 'px';
     element.style.height = size / butterflyShape + 'px';
     element.style.margin = -size / butterflyShape / 2 + 'px 0 0 ' + -size / 2 + 'px';
-    element.style.opacity = 1 - 0.2 * far;
-    element.style.filter = 'drop-shadow(0 7px 5px rgba(60, 40, 15, .28))' + (far ? ' blur(' + (0.8 * far).toFixed(2) + 'px)' : '');
+    element.style.opacity = 1 - 0.45 * far;
+    element.style.filter = 'drop-shadow(0 7px 5px rgba(60, 40, 15, .28))';
     layer.append(element);
     var fly = { home: home, element: element, picture: picture, depth: depth, state: 'fly', clock: between(0, 50), flap: Math.random(), facing: 1, tilt: 0, free: 1, excited: 0, dart: 0, restIn: between(5, 12), nextGlide: between(1, 4) };
     butterflies.push(fly);

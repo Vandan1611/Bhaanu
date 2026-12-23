@@ -86,7 +86,8 @@ window.SITE_CONFIG = {
 
   /* ---------------- TODAY'S BHAANU, THE MENU ----------------
      One line per dish. image = "" is fine. With a photo, for example
-     "images/rotlo-top.jpg", tapping the dish shows it.                 */
+     "images/rotlo-top.jpg", tapping the dish shows it.
+     sameLine: true puts a dish beside the one above it.                */
   MENU: {
     dinner: [
       { gujarati: "બાજરી રોટલા", english: "Bajri rotla", image: "" },
@@ -94,7 +95,7 @@ window.SITE_CONFIG = {
       { gujarati: "ખીચડી કઢી", english: "Khichdi & kadhi", image: "" },
       { gujarati: "છાશ", english: "Chhaas", image: "" },
       { gujarati: "ડુંગળી મરચાં", english: "Onion & chilli", image: "" },
-      { gujarati: "પાપડ", english: "Papad", image: "" },
+      { gujarati: "પાપડ", english: "Papad", image: "", sameLine: true },
       { gujarati: "ફરસાણ", english: "Farsan", image: "" },
       { gujarati: "મીઠાઈ", english: "Mithai", image: "" },
     ],
@@ -103,8 +104,8 @@ window.SITE_CONFIG = {
       { gujarati: "ભાખરી", english: "Bhakri", image: "" },
       { gujarati: "અથાણું", english: "Athanu", image: "" },
       { gujarati: "લોચો", english: "Locho", image: "" },
+      { gujarati: "સેવ ખમણી", english: "Sev khamni", image: "", sameLine: true },
       { gujarati: "બટાકા પૌંઆ", english: "Bateka poha", image: "" },
-      { gujarati: "સેવ ખમણી", english: "Sev khamni", image: "" },
     ],
   },
   menu: {

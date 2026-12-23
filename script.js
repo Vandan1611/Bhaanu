@@ -1004,14 +1004,19 @@
       popup.showModal();
     }
     ['brunch', 'dinner'].forEach(function (key) {
-      card.append(make('ul', { class: 'menu__list menu__list--' + key }, config.MENU[key].map(function (dish, index) {
+      var lines = [];
+      config.MENU[key].forEach(function (dish) {
         var words = [make('span', { class: 'menu__gu', lang: 'gu' }, dish.gujarati), make('span', { class: 'menu__en' }, dish.english)];
         var tappable = !isPlaceholder(dish.image) && popup.showModal;
         if (tappable) {
           words = [make('button', { type: 'button', class: 'menu__dish' }, words)];
           words[0].addEventListener('click', function () { openPhoto(dish); });
         }
-        return make('li', { style: '--place: ' + index }, words);
+        var item = make('div', {}, words);
+        if (dish.sameLine && lines.length) { lines[lines.length - 1].push(item); } else { lines.push([item]); }
+      });
+      card.append(make('ul', { class: 'menu__list menu__list--' + key }, lines.map(function (items, index) {
+        return make('li', { style: '--place: ' + index }, [make('div', { class: 'menu__line' }, items)]);
       })));
     });
     byId('menu-photo-close').addEventListener('click', function () { popup.close(); });

@@ -106,8 +106,8 @@ window.SITE_CONFIG = {
     ],
   },
   menu: {
-    title: "આજનું ભાણું",
-    english: "Today's Bhaanu",
+    title: "ભાણું",
+    english: "What we serve",
     note: "Menu changes with the season.",
   },
   timeBarNote: "Two ways to visit. Tap to see each.",   // under the Brunch / Dinner switch

@@ -20,6 +20,7 @@
 :root {
   /* The palette */
   --white: #FFFFFF;
+  --picture-opacity: .7;        /* hero and story clips: 1 = full colour, lower = softer */
   --off-white: #FAF8F4;
   --beige: #E9E1D3;           /* form card */
   --olive: #6F7354;           /* the accent: buttons, small labels, links */
@@ -147,7 +148,9 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 /* ---------------- 5. HERO ---------------- */
 .hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: var(--screen); padding: 6rem var(--gutter) clamp(1.5rem, 4.5svh, 3rem); background: #2A2519; color: #fff; text-align: center; }
 /* On phones the picture ends above the button and fades into the dark, so faces stay clear of the words */
-.hero__media { position: absolute; z-index: -1; inset: 0 0 21%; background: none; }
+.hero__media { position: absolute; z-index: -1; inset: 0 0 21%; background: var(--off-white); }
+.hero__media img, .hero__media video.is-playing { opacity: var(--picture-opacity); }
+.hero__media:has(video.is-playing) img { opacity: 0; }   /* the soft video must not show the picture through */
 .hero__media img, .hero__media video { object-position: 50% 84%; }
 .hero__media::after { content: ""; position: absolute; inset: 62% 0 -1px; background: linear-gradient(rgba(42, 37, 25, 0), rgba(42, 37, 25, .62) 52%, #2A2519); }
 .hero__title { font-family: var(--font-serif); font-size: clamp(3rem, 8.6svh, 5.5rem); font-weight: 400; line-height: 1; letter-spacing: .01em; }
@@ -161,7 +164,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .story__title { padding: 1.75rem 1rem 1.1rem; text-align: center; }
 /* Two clips side by side, also on phones. Never so wide that they outgrow the screen */
 .story__clips { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: max(21.5rem, (var(--below-header) - 17rem) * 1.125); margin: 0 auto; padding: 0 .75rem 1.5rem; }
-.story__clips .media { aspect-ratio: 9 / 16; border: 1px solid var(--beige); border-radius: var(--radius); }
+.story__clips .media { aspect-ratio: 9 / 16; border: 1px solid var(--beige); border-radius: var(--radius); opacity: var(--picture-opacity); }
 .media.media--empty { display: grid; place-items: center; background: #F1EBE0; }
 .media--empty .art { width: 4.6rem; height: 3.1rem; }
 

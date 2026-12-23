@@ -760,73 +760,159 @@
   }
 
 
-  // Butterflies at brunch: they cross the page background, behind everything else
+  /* Butterflies at brunch: they cross the page background behind everything else, and now and
+     then rest on a card corner or a section edge. Pictures: BUTTERFLIES in config.js. One
+     picture is shown twice, as left and right wing, and each half folds toward the body. */
   var butterflies = [];
   var butterfliesRunning = false;
   var lastFlutter = 0;
+  var TURN = 1.8;   // how fast they can turn, in radians per second
 
   function between(low, high) { return low + Math.random() * (high - low); }
 
-  // A new crossing from one side to the other, in 15 to 25 seconds
+  // In from one side, out at the other, in 15 to 25 seconds
   function newCrossing(fly, wait) {
-    fly.time = -wait;
-    fly.length = between(15, 25);
-    fly.fromLeft = Math.random() < 0.5;
-    fly.startY = between(0.1, 0.85);
-    fly.endY = between(0.1, 0.85);
-    fly.wave = between(0.03, 0.07);
-    fly.phase = between(0, 6.28);
-    fly.restAt = Math.random() < 0.6 ? between(0.25, 0.75) : 2;   // 2 = no rest this time
-    fly.rest = between(1, 2.2);
+    var fromLeft = Math.random() < 0.5;
+    var width = window.innerWidth;
+    fly.state = 'fly';
+    fly.wait = wait;
+    fly.x = fromLeft ? -60 : width + 60;
+    fly.y = window.innerHeight * between(0.12, 0.85);
+    fly.angle = fromLeft ? 0 : Math.PI;
+    fly.goal = { x: fromLeft ? width + 200 : -200, y: window.innerHeight * between(0.12, 0.85) };
+    fly.speed = 1.15 * (width + 120) / between(15, 25);
+    fly.restIn = Math.random() < 0.6 ? between(4, 10) : Infinity;   // seconds until it looks for a place to rest
+  }
+
+  // A resting place that is on screen now: a card corner or a section edge
+  function findPerch() {
+    var places = [];
+    function add(element, partX, top) {
+      if (!element) { return; }
+      var perch = function () {
+        var box = element.getBoundingClientRect();
+        return { x: box.left + box.width * partX, y: (top ? box.top : box.bottom) + (top ? -6 : 6) };
+      };
+      var spot = perch();
+      if (spot.y > 90 && spot.y < window.innerHeight - 100) { places.push(perch); }
+    }
+    [byId('menu-card'), document.querySelector('.book__card')].forEach(function (card) { [0, 1].forEach(function (side) { add(card, side, true); add(card, side, false); }); });
+    [document.querySelector('.strip'), byId('site-footer')].forEach(function (section) { add(section, between(0.12, 0.88), true); });
+    return places[Math.floor(Math.random() * places.length)];
+  }
+
+  function leaveScreen(fly) {
+    if (fly.wait > 0) { fly.state = 'gone'; }
+    if (fly.state === 'gone') { return; }
+    fly.state = 'leave';
+    fly.goal = { x: fly.x < window.innerWidth / 2 ? -300 : window.innerWidth + 300, y: fly.y - 120 };
+    fly.speed = Math.max(220, window.innerWidth / 3);
   }
 
   function initButterflies() {
-    if (reduceMotion.matches) { return; }
+    var pictures = (config.BUTTERFLIES || []).filter(function (picture) { return !isPlaceholder(picture); });
+    if (reduceMotion.matches || !pictures.length) { return; }
+    var wide = window.innerWidth >= 900;
     var layer = make('div', { class: 'butterflies', 'aria-hidden': 'true' });
-    for (var count = 0; count < 4; count++) {
-      var element = make('i', { class: 'butterfly', style: 'width:' + Math.round(between(18, 28)) + 'px' });
-      element.innerHTML = '<svg viewBox="0 0 28 24" focusable="false"><g class="butterfly__wings" style="animation-delay:-' + between(0, 0.4).toFixed(2) + 's"><path d="M14 10C11 3 3 0 1.5 4C0 9 6 13 14 12ZM14 10C17 3 25 0 26.5 4C28 9 22 13 14 12ZM14 12C8 12 4 15 6 19.5C8 23 13 19 14 13ZM14 12C20 12 24 15 22 19.5C20 23 15 19 14 13Z"/></g><path d="M14 8V18M14 8C13.5 5.5 12.5 4 11 3M14 8C14.5 5.5 15.5 4 17 3"/></svg>';
-      var fly = { element: element };
+    for (var count = 0; count < (wide ? 4 : 3); count++) {
+      var size = Math.round(wide ? between(60, 80) : between(40, 60));
+      var picture = pictures[count % pictures.length];
+      var wings = [make('i', { class: 'butterfly__wing' }), make('i', { class: 'butterfly__wing butterfly__wing--right' })];
+      wings.forEach(function (wing) { wing.style.backgroundImage = 'url("' + picture + '")'; });
+      var body = make('div', { class: 'butterfly__body' }, wings);
+      var fly = { body: body, wings: wings, element: make('div', { class: 'butterfly', style: 'width:' + size + 'px;height:' + size + 'px;margin:' + -size / 2 + 'px' }, [body]), clock: between(0, 50), flap: 0, open: 1, glide: 0, nextGlide: between(1, 4) };
       newCrossing(fly, 0);
-      fly.time = fly.length * between(0, 0.7);   // already on their way when the page opens
+      fly.x = window.innerWidth * between(0.05, 0.95);   // already on their way when the page opens
+      if (isEvening()) { fly.state = 'gone'; fly.x = -300; }
       butterflies.push(fly);
-      layer.append(element);
+      layer.append(fly.element);
     }
     document.body.append(layer);
     document.addEventListener('visibilitychange', refreshButterflies);
     refreshButterflies();
   }
 
+  // Dinner: they fly off, and the loop ends when the last one is gone. Brunch: they come back
   function refreshButterflies() {
-    var run = !isEvening() && !document.hidden && !reduceMotion.matches && butterflies.length > 0;
+    butterflies.forEach(function (fly, index) {
+      if (isEvening()) { if (fly.state !== 'leave') { leaveScreen(fly); } }
+      else if (fly.state === 'gone') { newCrossing(fly, index * 1.2); }
+      else if (fly.state === 'leave') { fly.state = 'fly'; fly.speed = 1.15 * (window.innerWidth + 120) / 20; fly.restIn = Infinity; }
+    });
+    var run = !document.hidden && butterflies.some(function (fly) { return fly.state !== 'gone'; });
     if (run && !butterfliesRunning) { lastFlutter = performance.now(); requestAnimationFrame(moveButterflies); }
     butterfliesRunning = run;
+  }
+
+  function turnToward(fly, wanted, most) {
+    var difference = Math.atan2(Math.sin(wanted - fly.angle), Math.cos(wanted - fly.angle));
+    fly.angle += Math.max(-most, Math.min(most, difference));
+  }
+
+  function moveButterfly(fly, seconds) {
+    fly.clock += seconds;
+    if (fly.wait > 0) { fly.wait -= seconds; return; }
+    var spot;
+
+    if (fly.state === 'fly' || fly.state === 'leave' || fly.state === 'approach') {
+      if (fly.state === 'approach') { fly.goal = fly.perch(); }
+      var away = { x: fly.goal.x - fly.x, y: fly.goal.y - fly.y };
+      var wander = fly.state === 'fly' ? 0.75 * Math.sin(fly.clock * 0.6) + 0.45 * Math.sin(fly.clock * 1.45 + 2) : 0.25 * Math.sin(fly.clock * 1.6);
+      turnToward(fly, Math.atan2(away.y, away.x) + wander, TURN * seconds * (fly.state === 'leave' ? 2 : 1));
+      fly.x += Math.cos(fly.angle) * fly.speed * seconds;
+      fly.y += Math.sin(fly.angle) * fly.speed * seconds;
+      if (fly.state === 'approach' && Math.sqrt(away.x * away.x + away.y * away.y) < 25 + 1.3 * fly.speed / TURN) { fly.state = 'settle'; fly.left = 1.4; }
+      if (fly.state === 'fly') {
+        fly.restIn -= seconds;
+        if (fly.restIn <= 0) {
+          fly.restIn = Infinity;
+          fly.perch = findPerch();
+          if (fly.perch) { fly.after = fly.goal; fly.state = 'approach'; }
+        }
+      }
+      if (fly.x < -70 || fly.x > window.innerWidth + 70) {
+        if (fly.state === 'leave') { fly.state = 'gone'; } else { newCrossing(fly, between(0, 3)); }
+      }
+    } else if (fly.state === 'settle' || fly.state === 'rest') {
+      spot = fly.perch();
+      var pull = fly.state === 'rest' ? 1 : Math.min(1, seconds * 4);   // resting: moves along when the page scrolls
+      fly.x += (spot.x - fly.x) * pull;
+      fly.y += (spot.y - fly.y) * pull;
+      turnToward(fly, -Math.PI / 2, seconds * 1.6);
+      fly.left -= seconds;
+      if (fly.left <= 0) {
+        if (fly.state === 'settle') { fly.state = 'rest'; fly.left = between(3, 6); fly.flap = 0; }
+        else { fly.state = 'fly'; fly.goal = fly.after; }
+      }
+    }
+
+    // Scrolled far away while resting: start again from the side
+    if (fly.y < -250 || fly.y > window.innerHeight + 250) { if (fly.state === 'leave') { fly.state = 'gone'; } else { newCrossing(fly, between(0, 2)); } }
+
+    // Wings: quick flaps with short glides. At rest they open and close slowly
+    var flying = fly.state !== 'rest';
+    fly.nextGlide -= seconds;
+    if (fly.nextGlide <= 0) { fly.glide = between(0.4, 0.9); fly.nextGlide = fly.glide + between(1.5, 4); }
+    fly.glide -= seconds;
+    if (flying && fly.glide > 0 && fly.state === 'fly') { fly.open += (0.95 - fly.open) * Math.min(1, seconds * 14); fly.flap = 0; }
+    else {
+      fly.flap += seconds * 2 * Math.PI / (flying ? 0.15 : 2.4);
+      fly.open = 0.64 + 0.36 * Math.cos(fly.flap);
+    }
   }
 
   function moveButterflies(now) {
     if (!butterfliesRunning) { return; }
     var seconds = Math.min(0.05, Math.max(0, (now - lastFlutter) / 1000));
     lastFlutter = now;
-    var width = window.innerWidth;
-    var height = window.innerHeight;
     butterflies.forEach(function (fly) {
-      function place(part) {
-        var along = -40 + part * (width + 80);
-        return {
-          x: fly.fromLeft ? along : width - along,
-          y: height * (fly.startY + (fly.endY - fly.startY) * part + fly.wave * (Math.sin(part * 11 + fly.phase) + 0.5 * Math.sin(part * 23 + fly.phase)))
-        };
-      }
-      var resting = fly.time / fly.length >= fly.restAt && fly.rest > 0;
-      if (resting) { fly.rest -= seconds; } else { fly.time += seconds; }
-      fly.element.classList.toggle('is-resting', resting);
-      if (fly.time > fly.length) { newCrossing(fly, between(0, 4)); }
-      var part = Math.max(0, fly.time / fly.length);
-      var here = place(part);
-      var next = place(part + 0.01);
-      var heading = Math.atan2(next.y - here.y, next.x - here.x) * 180 / Math.PI + 90;
-      fly.element.style.transform = 'translate3d(' + here.x.toFixed(1) + 'px,' + here.y.toFixed(1) + 'px,0) rotate(' + heading.toFixed(1) + 'deg)';
+      moveButterfly(fly, seconds);
+      var bob = fly.state === 'rest' ? 0 : 3 * Math.sin(fly.clock * 7);
+      fly.element.style.transform = 'translate3d(' + fly.x.toFixed(1) + 'px,' + (fly.y + bob).toFixed(1) + 'px,0)';
+      fly.body.style.transform = 'rotate(' + (fly.angle + Math.PI / 2).toFixed(3) + 'rad)';
+      fly.wings.forEach(function (wing) { wing.style.transform = 'scaleX(' + fly.open.toFixed(3) + ')'; });
     });
+    if (butterflies.every(function (fly) { return fly.state === 'gone'; })) { butterfliesRunning = false; return; }
     requestAnimationFrame(moveButterflies);
   }
 

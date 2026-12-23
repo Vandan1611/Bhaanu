@@ -113,6 +113,13 @@ window.SITE_CONFIG = {
   timeBarNote: "Two ways to visit. Tap to see each.",   // under the Brunch / Dinner switch
 
 
+  /* ---------------- BUTTERFLIES (brunch only) ----------------
+     Pictures seen from above, head up, wings open, body exactly in the middle,
+     transparent PNG, about 300 px wide. One is enough, up to 4 different ones.
+     monarch.png is a stand-in. Empty list = no butterflies.             */
+  BUTTERFLIES: ["images/butterflies/monarch.png"],
+
+
   /* ---------------- 5. OUR STORY ----------------
      Two short silent clips side by side, no text under them.
      "alt" is only read aloud to blind visitors. No files = a beige frame. */

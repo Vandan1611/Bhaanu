@@ -82,13 +82,6 @@
     });
   }
 
-  // Each line of the poem fades in a little after the one before (block 6 of styles.css)
-  function fillPoem() {
-    config.poem.lines.forEach(function (line, index) {
-      byId('poem-lines').append(make('span', { class: 'poem__line fade-in', style: '--i:' + index }, line), ' ');
-    });
-  }
-
   // Only real photos count. None yet = the section and its menu link stay hidden
   function fillMemories() {
     var photos = config.MEMORIES.filter(function (memory) { return !isPlaceholder(memory.photo); });
@@ -186,7 +179,7 @@
     var layers = Array.from(sky.querySelectorAll('[data-sky]'));
     var page = {};        // where things are on the page, measured once and not on every frame
     var time = null;      // null = jump straight to the right place
-    var spot = null;      // the sun as shown: { scene, x, y, light }
+    var spot = null;      // where the sun is now: { x, y }
     var running = false;
     var last = 0;
 
@@ -246,54 +239,58 @@
       root.classList.toggle('is-night', light.night > 0.45);   // light text
     }
 
-    // One sunrise and one sunset. The sun waits behind the hills until Shiraman and comes up
-    // there, melts into the daylight, and at Vaalu it only goes down.
+    // One sun for the whole page. It comes up from the hills at Shiraman, crosses the sky
+    // in between, and goes down behind the hills at Vaalu.
     function sunAt(y) {
-      var high = page.height, r = page.radius;
-      if (y < (page.brunch.bottom + page.dinner.top) / 2 - high * 0.4) {
-        var fade = Math.min(page.brunch.top + high * 0.6, page.strip.top - page.sky * 0.6 - r - high * 0.24);
-        return {
-          scene: 'brunch', x: 0.19 * page.width,
-          y: page.sky * (0.92 - 0.3 * smooth(page.brunch.top - high * 0.5, page.brunch.top, y) - 0.04 * smooth(page.brunch.top, fade, y)),
-          light: 1 - smooth(fade - high * 0.26, fade, y)
-        };
-      }
+      var high = page.height;
+      var from = page.brunch.top, to = page.dinner.top - high * 0.04;
       var rest = Math.max(page.dinner.top, page.dinner.bottom - high);   // Vaalu fills the screen
+      var across = smooth(from, to, y);
+      if (reduceMotion.matches) { across = across < 0.5 ? 0 : 1; }       // no journey, only the two places
+      var rise = reduceMotion.matches ? 0 : 1 - smooth(from - high * 0.5, from, y);
+      var set = reduceMotion.matches ? 0 : smooth(rest + high * 0.08, rest + high * 0.42, y);
       return {
-        scene: 'dinner', x: 0.82 * page.width,
-        y: page.sky * (0.69 + 0.25 * smooth(rest + high * 0.08, rest + high * 0.42, y)),
-        light: smooth(page.dinner.top - high * 0.3, page.dinner.top - high * 0.08, y)
+        x: page.width * (0.19 + 0.63 * across),
+        y: page.sky * (0.62 + 0.07 * across - 0.4 * Math.sin(Math.PI * across) + 0.3 * rise + 0.25 * set)
       };
     }
 
-    // How much open sky the sun has: 0 = touching words or a card, 1 = at least `soft` px away
-    function beside(box, at) { return box.left > at.x + page.radius + 12 || box.right < at.x - page.radius - 12; }
-    function room(at, y, soft) {
-      var words = at.scene === 'brunch' ? page.brunchWords : page.dinnerWords;
-      var next = at.scene === 'brunch' ? page.strip.top : page.gola;
-      var above = beside(words, at) || (at.scene === 'brunch' && !reduceMotion.matches) ? 1 : limit((at.y - page.radius - 4 - (words.bottom - y)) / 24);
-      var below = at.scene === 'brunch' && beside(page.strip, at) ? 1 : limit((next - y - at.y - page.radius - 4) / soft);
-      return above * below;
+    // Open sky between the sun and a block of words, in pixels. Below 0 they touch
+    function distance(box, y) {
+      if (box.left > spot.x + page.radius + 10 || box.right < spot.x - page.radius - 10) { return 999; }
+      return Math.max(box.top - y - spot.y, spot.y - (box.bottom - y)) - page.radius;
     }
 
-    function moveSun(y, ease, fade) {
+    function moveSun(y, ease, passed) {
       var goal = sunAt(y);
-      var r = page.radius;
-      if (reduceMotion.matches) { goal.y = page.sky * (goal.scene === 'brunch' ? 0.62 : 0.69); }
-      if (reduceMotion.matches && goal.scene === 'brunch') { goal.light *= smooth(page.brunch.top - 60, page.brunch.top - 20, y); }
-      goal.light *= room(goal, y, 110);
-      if (!spot || (spot.scene !== goal.scene && spot.light < 0.02)) { spot = goal; if (ease < 1) { spot.light = 0; } }
-      if (spot.scene !== goal.scene) { spot.light -= spot.light * fade; }     // let the old one fade first
-      else { spot.y += (goal.y - spot.y) * ease; spot.light += (goal.light - spot.light) * fade; }
+      if (!spot) { spot = goal; }
+      spot.x += (goal.x - spot.x) * ease;
+      spot.y += (goal.y - spot.y) * ease;
 
-      // Last safeguard for fast scrolling: words always win
-      var light = spot.light * room(spot, y, 24);
-      if (spot.scene === 'brunch' && !reduceMotion.matches && !beside(page.brunchWords, spot)) {
-        spot.y = Math.max(spot.y, Math.min(page.sky * 0.92, page.brunchWords.bottom - y + r + 10));   // 0.92 = out of sight behind the hills
+      // The sun is never behind words: Shiraman's stay above it, and the strip and
+      // Vaalu's words step aside while it passes, then come back
+      var light = 1 - smooth(1.0, 1.12, time);
+      var calm = true;
+      if (reduceMotion.matches) {
+        var first = goal.x < page.width / 2;
+        var clear = Math.min(distance(page.brunchWords, y), distance(page.strip, y), distance(page.dinnerWords, y));
+        light = clear > 2 && y > page.brunch.top - 40 && (first || y < page.dessert.top) ? light : 0;
+      } else {
+        if (distance(page.brunchWords, y) < 10) { spot.y = Math.max(spot.y, Math.min(page.sky * 0.92, page.brunchWords.bottom - y + page.radius + 10)); }
+        [['both-seatings', page.strip], ['dinner-words', page.dinnerWords]].forEach(function (entry) {
+          var element = byId(entry[0]);
+          var ahead = entry[1].top - y > spot.y;   // still coming up from below: make way early
+          var wanted = distance(entry[1], y) > (ahead ? page.height * 0.1 : 5) ? 1 : 0;
+          var now = element.light === undefined ? wanted : element.light;
+          now += (wanted - now) * (1 - Math.exp(-passed / (wanted ? 260 : 45)));   // gone fast, back softly
+          if (Math.abs(wanted - now) < 0.004) { now = wanted; } else { calm = false; }
+          element.light = now;
+          element.style.opacity = now.toFixed(3);
+        });
       }
       show(sun, light);
       sun.style.transform = 'translate3d(' + spot.x.toFixed(1) + 'px,' + spot.y.toFixed(1) + 'px,0)';
-      return Math.abs(goal.y - spot.y) < 0.2 && Math.abs(goal.light - spot.light) < 0.003 && goal.scene === spot.scene;
+      return calm && Math.abs(goal.y - spot.y) < 0.2 && Math.abs(goal.x - spot.x) < 0.2;
     }
 
     function step(now) {
@@ -305,7 +302,7 @@
       // Glide at the same pace on every phone, also on 120 Hz screens
       time = jump ? goal : time + (goal - time) * (1 - Math.exp(-passed / 260));
       paint();
-      var settled = moveSun(y, jump ? 1 : 1 - Math.exp(-passed / 300), jump ? 1 : 1 - Math.exp(-passed / 170));
+      var settled = moveSun(y, jump ? 1 : 1 - Math.exp(-passed / 300), passed);
       running = !(settled && Math.abs(goal - time) < 0.0005);
       if (running) { requestAnimationFrame(step); }
     }
@@ -687,7 +684,6 @@
 
   /* ---------------- START ---------------- */
   fillText();
-  fillPoem();
   fillMemories();
   fillContact();
   initScroll();

@@ -1,6 +1,6 @@
 /* ==================================================================
    STYLES — mobile first. Phone styles come first; wider screens are
-   in block 10.
+   in block 9.
 
    CONTENTS
     1. Design tokens  <- change colors, fonts, spacing here
@@ -8,12 +8,11 @@
     3. Shared pieces (sky, headings, buttons, line art)
     4. Header
     5. Hero
-    6. Poem
-    7. Shiraman and Vaalu, little guests, dessert, memories
-    8. Waitlist and booking
-    9. Footer
-   10. Wider screens
-   11. Fade-in and reduced motion
+    6. Shiraman and Vaalu, little guests, dessert, memories
+    7. Waitlist and booking
+    8. Footer
+    9. Wider screens
+   10. Fade-in and reduced motion
    ================================================================== */
 
 
@@ -190,19 +189,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 @keyframes hero-in { from { opacity: 0; transform: translateY(12px); } }
 
 
-/* ---------------- 6. POEM ----------------
-   One screen of open sky, between the dawn of the hero and the Shiraman sunrise */
-.poem { display: grid; align-content: center; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + 2rem) var(--gutter) 30svh; color: #3B3A30; text-align: center; }
-.poem__lines { font-family: "Noto Serif Gujarati", var(--font-gujarati); font-size: clamp(1.75rem, 9vw, 3.1rem); line-height: 1.75; }
-.poem__line { display: block; }
-.poem__english { max-width: 25rem; margin-top: 1.75rem; font-family: "Cormorant Garamond", var(--font-serif); font-size: 1.25rem; font-style: italic; font-weight: 500; line-height: 1.45; text-wrap: balance; }
-.poem__divider { margin-top: 2.25rem; }
-.has-fade .poem .fade-in { transition-duration: 1.4s; transition-delay: calc(var(--i, 4) * .55s); }
-.has-fade .poem__english { --i: 4.4; }
-.has-fade .poem__divider { --i: 5.4; }
-
-
-/* ---------------- 7. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
+/* ---------------- 6. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
 /* Two full-height scenes. The hills and the sun are the sky behind the page; the words stay
    in the upper part, and script.js keeps the sun in the open space below or beside them */
 .scene { position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + clamp(1.75rem, 6svh, 4rem)) var(--gutter) 42svh; color: #3B3A30; text-align: center; }
@@ -306,7 +293,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .memory figcaption { margin-top: .55rem; line-height: 1.35; overflow-wrap: anywhere; }
 
 
-/* ---------------- 8. WAITLIST AND BOOKING ---------------- */
+/* ---------------- 7. WAITLIST AND BOOKING ---------------- */
 .book { padding-top: 2.5rem; background: var(--off-white); }
 .book__inner { display: grid; gap: 2.25rem; }
 .book__note { margin-top: 1rem; color: var(--ink-soft); font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
@@ -394,7 +381,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .thanks .button { margin-top: 1rem; }
 
 
-/* ---------------- 9. FOOTER ---------------- */
+/* ---------------- 8. FOOTER ---------------- */
 .site-footer { background: var(--beige); padding: clamp(3.5rem, 8vw, 5.5rem) var(--gutter) 2rem; text-align: center; }
 .site-footer__inner { display: grid; justify-items: center; gap: .35rem; }
 .site-footer p { text-wrap: balance; }
@@ -407,7 +394,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .site-footer__legal { margin-top: 1.5rem; }
 
 
-/* ---------------- 10. WIDER SCREENS ---------------- */
+/* ---------------- 9. WIDER SCREENS ---------------- */
 @media (min-width: 40rem) {
   .little__inner { grid-template-columns: auto 1fr; gap: 2rem; align-items: center; padding: 2rem 2.25rem; text-align: left; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
@@ -424,9 +411,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
   .hero .lights { top: 3.5rem; }
   .hero__khatlo { width: min(46svh, 34rem); }
 
-  .poem__line { display: inline; }
-  .poem__line:nth-child(2)::after { content: "\A"; white-space: pre; }
-  .poem__english { max-width: 34rem; }
 
   .dessert__inner { grid-template-columns: auto 20rem; justify-content: center; gap: 4rem; align-items: center; text-align: left; }
   .gola { width: 34rem; margin: 0; }
@@ -435,7 +419,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 }
 
 
-/* ---------------- 11. FADE-IN AND REDUCED MOTION ---------------- */
+/* ---------------- 10. FADE-IN AND REDUCED MOTION ---------------- */
 .has-fade .fade-in { opacity: 0; transform: translateY(14px); transition: opacity 1s ease-out, transform 1s ease-out; }
 .has-fade .fade-in.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {

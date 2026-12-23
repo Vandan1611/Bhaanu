@@ -90,11 +90,11 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The page is one day. Shiraman and Vaalu are full-height scenes over the same rolling hills: the sun comes up from the hills in the first and goes down behind them in the second. There is one sunrise and one sunset; `sunAt` in `script.js` sets where, and keeps the sun out from behind the words. Night with moon and stars follows at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
+The page is one day. Shiraman and Vaalu are full-height scenes over the same rolling hills: the sun comes up from the hills in the first and goes down behind them in the second. It is one sun for the whole page: `sunAt` in `script.js` sets its path. The strip and the Vaalu words fade for a moment while it passes, so it is never behind words. Night with moon and stars follows at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
 
 ## Good to know
 
-- **Moving parts.** Steam, string lights, clouds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 7 of `styles.css`.
+- **Moving parts.** Steam, string lights, clouds, the sun, and the dish gola (made once when Dessert scrolls into view; "Make another" replays it). Its timing is in block 6 of `styles.css`.
 - **Reduced motion.** Visitors with that setting see everything still, with the dish gola finished; only the sky color changes.
 - **Outside requests.** Google Fonts on load, Web3Forms when a request is sent, WhatsApp when that button is tapped.
 

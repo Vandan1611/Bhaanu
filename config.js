@@ -21,7 +21,7 @@
     2. Contact
     3. Upcoming dates and times
     4. Shiraman and Vaalu scenes
-    5. Poem, dessert, little guests
+    5. Dessert, little guests
     6. Memories
     7. Waitlist and booking
    ================================================================== */
@@ -97,18 +97,7 @@ window.SITE_CONFIG = {
   VAALU_IMAGE: "",
 
 
-  /* ---------------- 5. POEM, DESSERT, LITTLE GUESTS ---------------- */
-  // Four short lines. On a wide screen they sit in pairs
-  poem: {
-    lines: [
-      "સૂરજ ઊગે શિરામણ,",
-      "સૂરજ ઢળે વાળુ,",
-      "વચ્ચે વાતોનો મેળો,",
-      "ખાટલે બેઠું ઘર આખું.",
-    ],
-    english: "Shiraman at sunrise, vaalu at sunset, and in between a fair of conversations, the whole home on khatlas.",
-  },
-
+  /* ---------------- 5. DESSERT, LITTLE GUESTS ---------------- */
   littleGuests: {
     heading: "Little Guests",
     text: "Kids of all ages are welcome. A cradle, baby gear and toys are here if you need them, and kids' activities are available if you ask a day ahead.",

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-service="dinner">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,24 +13,24 @@
        ============================================================ -->
   <title>Khatlo — Pull up a khatlo. Ba's on the chulo.</title>
   <meta name="description" content="New Jersey's first Kathiawadi Gujarati supper club. A meal at our home, served on traditional woven cots, with flatbread made fresh in front of you. 8 seats, the last Saturday and Sunday of every month.">
-  <meta name="theme-color" content="#F1E4CB">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23D80A10'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23E9EEF2' stroke='%23F8D810' stroke-width='3'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236F7354'/%3E%3Cpath d='M9 26V15C9 11 12 10 16 5C20 10 23 11 23 15V26Z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 
-  <!-- Hero doors start closed, once per session. Never closed with reduced motion.
+  <!-- The window starts closed, once per session. Never closed with reduced motion.
        Kept above the stylesheets so it runs at once. -->
   <script>
     try {
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('delo-opened')) {
-        document.documentElement.classList.add('delo-closed');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('window-opened')) {
+        document.documentElement.classList.add('window-closed');
       }
-    } catch (error) { /* storage blocked: the doors are simply open */ }
+    } catch (error) { /* storage blocked: the window is simply open */ }
   </script>
 
-  <!-- FONTS: both families cover English AND Gujarati, so the two scripts match.
-       Rasa = headings, Mukta Vaani = body. Fallbacks are in styles.css. -->
+  <!-- FONTS: Marcellus = headings, Mukta Vaani = body, Rasa = Gujarati words.
+       Fallbacks are in styles.css. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta+Vaani:wght@400;500;600&family=Rasa:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mukta+Vaani:wght@400;500;600&family=Rasa:wght@400&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <script src="config.js" defer></script>
@@ -39,179 +39,24 @@
 
 <body id="top">
   <a id="skip-link" class="skip-link" href="#main">Skip to content</a>
-  <noscript><p class="notice-bar">Please turn on JavaScript to see dates and join the waitlist.</p></noscript>
+  <noscript><p class="notice-bar">Please turn on JavaScript to join the waitlist.</p></noscript>
 
-  <!-- ============================================================
-       SHARED DRAWINGS (hidden). Reused below with <use href="#...">.
-       The hero has its own files, in images/hero/
-       ============================================================ -->
-  <svg id="shared-drawings" class="visually-hidden" aria-hidden="true" focusable="false">
-    <defs>
-      <!-- Gradients and patterns -->
-      <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A87042"/><stop offset="1" stop-color="#7C4A26"/></linearGradient>
-      <linearGradient id="g-board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BD8450"/><stop offset=".5" stop-color="#A66C3B"/><stop offset="1" stop-color="#8F5930"/></linearGradient>
-      <linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFBF8"/><stop offset=".5" stop-color="#C9CCCB"/><stop offset="1" stop-color="#EDEEEB"/></linearGradient>
-      <linearGradient id="g-steel-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9FA5A6"/><stop offset=".35" stop-color="#F2F3F0"/><stop offset="1" stop-color="#8D9394"/></linearGradient>
-      <linearGradient id="g-indigo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C0670"/><stop offset=".4" stop-color="#2D22C4"/><stop offset="1" stop-color="#0E0780"/></linearGradient>
-      <linearGradient id="g-terra" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A00408"/><stop offset=".55" stop-color="#EA2A30"/><stop offset="1" stop-color="#A8060C"/></linearGradient>
-      <radialGradient id="g-glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".95"/><stop offset=".3" stop-color="#FFB547" stop-opacity=".5"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/></radialGradient>
-      <pattern id="p-weave" width="36" height="20" patternUnits="userSpaceOnUse">
-        <rect width="36" height="20" fill="#EBE1C8"/>
-        <path d="M0 10L18 0L36 10M0 20L18 10L36 20M0 15L18 5L36 15M0 5L9 0M27 0L36 5" fill="none" stroke="#C2AE84" stroke-width="1.700"/>
-      </pattern>
-      <pattern id="p-dots" width="16" height="16" patternUnits="userSpaceOnUse"><g fill="#F4F5F0"><circle cx="4" cy="4" r="1.500"/><circle cx="12" cy="12" r="1.500"/></g></pattern>
-      <pattern id="p-tiles" width="22" height="18" patternUnits="userSpaceOnUse"><rect width="22" height="18" fill="#B85A36"/><path d="M0 0V9A11 8 0 0 0 22 9V0" fill="#C56A44" stroke="#8E3F20" stroke-width="1.400"/></pattern>
-
-      <!-- Flower and leaf vine divider, redrawn from the Labh Shubh artwork -->
-      <symbol id="vine" viewBox="0 0 320 64">
-        <g stroke="#F8D810" stroke-width="1.700" stroke-linejoin="round">
-          <g id="vine-side"><path d="M184 32H300" stroke-width="2.200"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#140C98" transform="translate(192.0 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#140C98" transform="translate(192.0 33) scale(1 -1)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#F010A8" transform="translate(205.5 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#F010A8" transform="translate(205.5 33) scale(1 -1)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#F010A8" transform="translate(219.0 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#F010A8" transform="translate(219.0 33) scale(1 -1)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#207000" transform="translate(232.5 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#207000" transform="translate(232.5 33) scale(1 -1)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#207000" transform="translate(246.0 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#207000" transform="translate(246.0 33) scale(1 -1)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#18C8CC" transform="translate(259.5 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#18C8CC" transform="translate(259.5 33) scale(1 -1)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#18C8CC" transform="translate(273.0 31)"/><path d="M0 0C1 -9 6 -17 14 -19C17 -12 11 -3 0 0Z" fill="#18C8CC" transform="translate(273.0 33) scale(1 -1)"/></g>
-          <use href="#vine-side" transform="matrix(-1 0 0 1 320 0)"/>
-          <g transform="translate(160 32) scale(1.15)"><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(0)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(45)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(90)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(135)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(180)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(225)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(270)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(315)"/><circle r="5.500" fill="#fff" stroke="#207000" stroke-width="2.600"/></g><g transform="translate(304 32) scale(0.6)"><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(0)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(45)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(90)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(135)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(180)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(225)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(270)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(315)"/><circle r="5.500" fill="#fff" stroke="#207000" stroke-width="2.600"/></g><g transform="translate(16 32) scale(0.6)"><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(0)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(45)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(90)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(135)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(180)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(225)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(270)"/><path d="M0 -6C7 -10 7 -20 0 -22C-7 -20 -7 -10 0 -6Z" fill="#D80A10" transform="rotate(315)"/><circle r="5.500" fill="#fff" stroke="#207000" stroke-width="2.600"/></g>
-        </g>
-      </symbol>
-
-      <!-- Khatlo and food, used in the step and season drawings -->
-      <g id="art-khatlo">
-        <!-- back leg tops -->
-        <g fill="url(#g-wood)"><rect x="84" y="122" width="22" height="40" rx="6"/><rect x="894" y="122" width="22" height="40" rx="6"/></g>
-        <!-- woven bed -->
-        <path d="M88 150H912L956 402H44Z" fill="url(#p-weave)"/>
-        <g fill="none" stroke-width="5" stroke-linejoin="round">
-          <path d="M66 276L280 158M66 276L250 396M934 276L720 158M934 276L750 396" stroke="#140C98"/>
-          <path d="M104 276L320 158M104 276L290 396M896 276L680 158M896 276L710 396" stroke="#D80A10"/>
-          <path d="M150 276L360 158M150 276L330 396M850 276L640 158M850 276L670 396" stroke="#F010A8"/>
-          <path d="M500 168L700 276L500 390L300 276Z" stroke="#140C98"/><path d="M500 206L630 276L500 350L370 276Z" stroke="#D80A10"/>
-        </g>
-        <path d="M88 150H912L914 166H85Z" fill="#3A2412" opacity=".18"/>
-        <!-- frame -->
-        <path d="M84 138H916L918 154H82Z" fill="#A87042"/>
-        <path d="M82 146L102 150L62 404L34 404ZM918 146L898 150L938 404L966 404Z" fill="#93592F"/>
-        <rect x="34" y="394" width="932" height="26" rx="10" fill="url(#g-wood)"/>
-        <path d="M44 400H956" stroke="#C99564" stroke-width="2.500" opacity=".7"/>
-        <!-- front legs, lacquered bands -->
-        <g id="kh-leg">
-          <path d="M34 384Q34 366 50 366T66 384V424Q62 436 66 446Q72 462 62 474L58 516H42L38 474Q28 462 34 446Q38 436 34 424Z" fill="url(#g-terra)"/>
-          <path d="M34 388H66V396H34ZM35 424H65V432H35Z" fill="#F8D810"/><path d="M32 450H68V458H32ZM40 486H60V493H40Z" fill="#140C98"/><path d="M34 436H66M36 468H64" stroke="#F4F5F0" stroke-width="2.500"/>
-        </g>
-        <use href="#kh-leg" x="900"/>
-        <!-- takiya, left -->
-        <g>
-          <path d="M116 350C140 356 196 350 214 332L226 180C224 150 160 146 150 174Z" fill="#3A2412" opacity=".22"/>
-          <path d="M92 318L112 160C116 128 192 128 194 162L190 322Z" fill="url(#g-indigo)"/>
-          <path d="M92 318L112 160C116 128 192 128 194 162L190 322Z" fill="url(#p-dots)" opacity=".75"/>
-          <path d="M108 188Q150 176 194 188L193 202Q150 190 106 202ZM96 288Q142 276 191 288L190 302Q142 290 94 302Z" fill="#F8D810"/>
-          <circle cx="141" cy="320" r="49" fill="#D80A10"/><circle cx="141" cy="320" r="41" fill="none" stroke="#F8D810" stroke-width="2.500" stroke-dasharray="5 4"/>
-          <path d="M141 320V286M141 320V354M141 320H107M141 320H175M141 320L117 296M141 320L165 344M141 320L165 296M141 320L117 344" stroke="#8C0408" stroke-width="2.500" stroke-linecap="round"/>
-          <circle cx="141" cy="320" r="8" fill="#E9EEF2" stroke="#F8D810" stroke-width="3"/>
-        </g>
-        <!-- takiya, right -->
-        <g>
-          <path d="M884 350C860 356 804 350 786 332L774 180C776 150 840 146 850 174Z" fill="#3A2412" opacity=".22"/>
-          <path d="M908 318L888 160C884 128 808 128 806 162L810 322Z" fill="url(#g-terra)"/>
-          <path d="M908 318L888 160C884 128 808 128 806 162L810 322Z" fill="url(#p-dots)" opacity=".75"/>
-          <path d="M892 188Q850 176 806 188L807 202Q850 190 894 202ZM904 288Q858 276 809 288L810 302Q858 290 906 302Z" fill="#F8D810"/>
-          <circle cx="859" cy="320" r="49" fill="#140C98"/><circle cx="859" cy="320" r="41" fill="none" stroke="#F8D810" stroke-width="2.500" stroke-dasharray="5 4"/>
-          <path d="M859 320V286M859 320V354M859 320H825M859 320H893M859 320L835 296M859 320L883 344M859 320L883 296M859 320L835 344" stroke="#0A055C" stroke-width="2.500" stroke-linecap="round"/>
-          <circle cx="859" cy="320" r="8" fill="#E9EEF2" stroke="#F8D810" stroke-width="3"/>
-        </g>
-      </g>
-
-      <g id="art-board">
-        <path d="M296 146H716L734 424H282Z" fill="#3A2412" opacity=".25"/>
-        <path d="M296 132H704L716 404H284Z" fill="url(#g-board)"/>
-        <path d="M284 404H716V420Q716 424 712 424H288Q284 424 284 420Z" fill="#6E4020"/>
-        <g fill="none" stroke="#7C4A26" stroke-width="1.600" opacity=".55"><path d="M431 132L427 404M569 132L573 404" stroke-width="2.500"/><path d="M330 134C326 210 340 280 324 402M385 134C392 230 372 300 386 402M480 134C470 220 492 300 478 402M528 134C536 240 520 300 532 402M622 134C612 220 634 300 620 402M668 134C676 240 662 300 676 402"/></g>
-        <path d="M306 142H694L705 394H295Z" fill="none" stroke="#E6BE8C" stroke-width="1.800" stroke-dasharray="2 7" stroke-linecap="round"/>
-      </g>
-
-      <g id="art-thali">
-        <ellipse cx="3" cy="9" rx="95" ry="62" fill="#3A2412" opacity=".3"/>
-        <ellipse rx="94" ry="61" fill="#8D9394"/><ellipse cy="-3" rx="94" ry="60" fill="url(#g-steel)"/>
-        <ellipse cy="-1" rx="84" ry="52" fill="#A9AFAF"/><ellipse cy="2" rx="83" ry="50" fill="#D9DBD8"/>
-        <path d="M-66 -10C-56 -34 -20 -42 6 -42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-      </g>
-
-      <g id="art-rotlo">
-        <ellipse cx="2" cy="7" rx="52" ry="33" fill="#2A2018" opacity=".3"/>
-        <path d="M-51 2C-52 -18 -28 -33 0 -32C30 -32 52 -18 51 2C50 22 27 35 -1 34C-29 34 -51 22 -51 2Z" fill="#6E5F4C"/>
-        <path d="M-51 -1C-52 -20 -28 -34 0 -34C30 -34 52 -20 51 -1C50 18 27 30 -1 30C-29 30 -51 18 -51 -1Z" fill="#A39278"/>
-        <g fill="#5A4836" opacity=".75"><ellipse cx="-22" cy="-12" rx="9" ry="5"/><ellipse cx="14" cy="-18" rx="7" ry="4"/><ellipse cx="26" cy="4" rx="10" ry="5"/><ellipse cx="-6" cy="8" rx="8" ry="4"/><ellipse cx="-32" cy="8" rx="5" ry="3"/><ellipse cx="6" cy="20" rx="6" ry="3"/><circle cx="0" cy="-5" r="2"/><circle cx="36" cy="-10" r="2"/></g>
-        <path d="M-40 -8C-32 -22 -14 -28 4 -28" fill="none" stroke="#C9BBA2" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-      </g>
-
-      <g id="art-bhakri">
-        <ellipse cx="2" cy="7" rx="48" ry="31" fill="#2A2018" opacity=".28"/>
-        <ellipse cy="4" rx="47" ry="30" fill="#A8702F"/><ellipse rx="47" ry="29" fill="#E2B56C"/>
-        <g fill="#B0722E" opacity=".8"><ellipse cx="-18" cy="-10" rx="7" ry="4"/><ellipse cx="12" cy="-14" rx="6" ry="3.500"/><ellipse cx="22" cy="5" rx="8" ry="4.500"/><ellipse cx="-8" cy="9" rx="6" ry="3.500"/><ellipse cx="-29" cy="4" rx="4" ry="2.500"/></g>
-        <g fill="none" stroke="#C48A41" stroke-width="2" stroke-linecap="round"><path d="M-6 -3L2 -5M4 14L12 12M-24 14L-17 16M28 -8L33 -5"/></g>
-        <path d="M-37 -7C-30 -18 -14 -24 2 -24" fill="none" stroke="#F6DCA8" stroke-width="3" stroke-linecap="round"/>
-      </g>
-
-      <!-- small steel bowl, shared by both bowl dishes -->
-      <g id="art-katori">
-        <ellipse cx="2" cy="14" rx="26" ry="13" fill="#2A2018" opacity=".28"/>
-        <path d="M-29 -5C-28 12 -16 21 0 21S28 12 29 -5Z" fill="url(#g-steel-side)"/>
-        <ellipse cy="-5" rx="29" ry="17" fill="#F4F5F2"/><ellipse cy="-4" rx="25.500" ry="14" fill="#8D9394"/>
-      </g>
-      <g id="art-bharthu">
-        <use href="#art-katori"/>
-        <path d="M-25 -3C-22 -13 -10 -18 1 -17C14 -18 23 -11 25 -3C22 6 12 10 0 10S-22 6 -25 -3Z" fill="#7A3B22"/>
-        <path d="M-15 -6C-8 -13 2 -13 8 -9M-8 3C0 -2 10 0 15 -3" fill="none" stroke="#A55A30" stroke-width="3.500" stroke-linecap="round"/>
-        <g fill="#5F8A3A"><ellipse cx="-9" cy="-3" rx="3" ry="1.700"/><ellipse cx="4" cy="-7" rx="3" ry="1.700"/><ellipse cx="13" cy="1" rx="2.600" ry="1.500"/><ellipse cx="0" cy="4" rx="2.600" ry="1.500"/></g>
-      </g>
-      <g id="art-brunchBowl">
-        <use href="#art-katori"/>
-        <path d="M-25 -3C-22 -12 -10 -16 1 -16C14 -16 23 -10 25 -3C22 6 12 10 0 10S-22 6 -25 -3Z" fill="#C5851B"/>
-        <g fill="#EBBB4E"><rect x="-15" y="-10" width="11" height="8" rx="3"/><rect x="1" y="-13" width="11" height="8" rx="3"/><rect x="7" y="-3" width="11" height="8" rx="3"/><rect x="-8" y="0" width="11" height="7" rx="3"/></g>
-        <g fill="#5F8A3A"><ellipse cx="-2" cy="-4" rx="2.600" ry="1.500"/><ellipse cx="14" cy="-7" rx="2.600" ry="1.500"/></g>
-      </g>
-      <g id="art-chaas">
-        <ellipse cx="4" cy="18" rx="17" ry="8" fill="#2A2018" opacity=".28"/>
-        <path d="M-17 -30L-13 16Q0 24 13 16L17 -30Z" fill="url(#g-steel-side)"/>
-        <path d="M-15.500 -12Q0 -5 15.500 -12M-14 6Q0 13 14 6" fill="none" stroke="#7F8687" stroke-width="1.500"/>
-        <ellipse cy="-30" rx="17" ry="9" fill="#F4F5F2"/><ellipse cy="-29" rx="14" ry="6.800" fill="#FFFDF3"/>
-        <g fill="#5F8A3A"><ellipse cx="-4" cy="-30" rx="2.600" ry="1.300"/><ellipse cx="5" cy="-28" rx="2.200" ry="1.200"/></g><circle cx="1" cy="-32" r="1" fill="#7A3B22"/>
-      </g>
-      <g id="art-cha">
-        <ellipse cx="3" cy="15" rx="27" ry="13" fill="#2A2018" opacity=".28"/>
-        <ellipse cy="12" rx="27" ry="13" fill="#D8DCDA"/><ellipse cy="10" rx="27" ry="13" fill="#FBFBF8"/><ellipse cy="10" rx="21" ry="9.500" fill="none" stroke="#140C98" stroke-width="1.700"/>
-        <path d="M17 -12C31 -14 30 5 14 4" fill="none" stroke="#E9EBE8" stroke-width="4.500"/>
-        <path d="M-18 -16C-18 2 -12 12 0 12S18 2 18 -16Z" fill="#FBFBF8"/>
-        <path d="M-17.500 -8Q0 2 17.500 -8" fill="none" stroke="#D80A10" stroke-width="2.600" stroke-dasharray="4 3"/>
-        <ellipse cy="-16" rx="18" ry="9" fill="#EDEFEC"/><ellipse cy="-15" rx="15" ry="6.800" fill="#A9693A"/>
-        <path d="M-9 -16C-5 -19 3 -20 8 -17" fill="none" stroke="#C98D5B" stroke-width="2" stroke-linecap="round"/>
-      </g>
-      <!-- The clay stove, sitting on 0,0 -->
-      <g id="art-chulo">
-        <ellipse cy="2" rx="176" ry="16" fill="#1E1008" opacity=".35"/>
-        <path d="M-150 0C-164 -60 -158 -118 -132 -140H132C158 -118 164 -60 150 0Z" fill="#B9713F"/>
-        <path d="M-132 -140H132C142 -132 148 -120 152 -106H-152C-148 -120 -142 -132 -132 -140Z" fill="#CC8650"/>
-        <path d="M-66 0V-50C-66 -92 66 -92 66 -50V0Z" fill="#2A130A"/>
-        <path d="M-44 0C-62 -34 -34 -44 -30 -72C-14 -58 -14 -46 -8 -40C-6 -60 6 -70 4 -84C26 -66 26 -48 24 -38C32 -44 34 -52 34 -60C52 -36 52 -16 42 0Z" fill="#E2701E"/>
-        <path d="M-26 0C-36 -22 -18 -30 -16 -46C-4 -36 -2 -26 2 -22C6 -34 12 -40 12 -48C28 -30 28 -12 22 0Z" fill="#FFC14D"/>
-        <path d="M-96 14L-6 -14L2 -2L-90 28ZM92 16L10 -16L2 -4L84 30Z" fill="#6E4020"/><ellipse cx="-93" cy="21" rx="6" ry="8" fill="#C99564"/><ellipse cx="88" cy="23" rx="6" ry="8" fill="#C99564"/>
-        <g fill="none" stroke="#F4F5F0" stroke-width="3.500" stroke-linecap="round"><path d="M-78 0V-52C-78 -106 78 -106 78 -52V0" stroke-dasharray=".1 9"/><path d="M-134 -28L-120 -44L-106 -28L-120 -12ZM106 -28L120 -44L134 -28L120 -12ZM-134 -68L-120 -84L-106 -68L-120 -52ZM106 -68L120 -84L134 -68L120 -52Z" stroke-width="2.500"/></g>
-        <!-- clay griddle and rotlo -->
-        <path d="M-112 -146C-104 -128 104 -128 112 -146Z" fill="#3A2016"/><ellipse cy="-148" rx="112" ry="27" fill="#5A3322"/><ellipse cy="-150" rx="100" ry="21" fill="#3F2318"/>
-        <g transform="translate(0 -153) scale(1.55 .56)"><use href="#art-rotlo"/></g>
-      </g>
-    </defs>
-  </svg>
+  <!-- The light of the day behind the page: morning fades into evening while scrolling -->
+  <div class="sky sky--morning" aria-hidden="true"></div>
+  <div class="sky sky--evening" aria-hidden="true"></div>
 
 
   <!-- ============================================================
-       1. HEADER — name, nav, sticky "Save Me a Khatlo" button
+       1. HEADER. On phones it appears after the hero
        ============================================================ -->
   <header id="site-header" class="site-header">
     <a id="brand-link" class="brand" href="#top" data-text="name">Khatlo</a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <ul id="site-nav-list" class="site-nav__list">
-        <li><a id="nav-experience" class="site-nav__link" href="#experience">Experience</a></li>
-        <li><a id="nav-menu" class="site-nav__link" href="#menu">Menu</a></li>
-        <li><a id="nav-book" class="site-nav__link" href="#book" data-text="active.navLabel">Waitlist</a></li>
-        <li><a id="nav-story" class="site-nav__link" href="#story">Our Story</a></li>
-      </ul>
+      <a href="#experience">Experience</a>
+      <a href="#brunch" data-text="seatings.brunch.english">Brunch</a>
+      <a href="#dinner" data-text="seatings.dinner.english">Dinner</a>
+      <a href="#dessert" data-text="dessert.heading">Dessert</a>
+      <a href="#book" data-text="active.navLabel">Waitlist</a>
     </nav>
     <a id="header-book-button" class="button button--small" href="#book" data-text="active.button">Save Me a Khatlo</a>
   </header>
@@ -220,229 +65,100 @@
   <main id="main">
 
     <!-- ============================================================
-         2. HERO — "The Delo opens"
-         Each layer is its own file in images/hero/. The .png is used when
-         it is there; otherwise the .svg placeholder with the same name.
-         Doors, toran and text are timed in styles.css (block 5).
+         2. HERO. The jharokha opens onto the sunrise painting.
+         Timing is in styles.css (block 5).
          ============================================================ -->
     <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div class="hero__scene" aria-hidden="true">
-        <img class="hero__court" src="images/hero/courtyard-morning.png" onerror="this.onerror=null;this.src='images/hero/courtyard-morning.svg'" width="1600" height="1200" alt="" fetchpriority="high" draggable="false">
-        <img class="hero__court night-only" src="images/hero/courtyard-dusk.png" onerror="this.onerror=null;this.src='images/hero/courtyard-dusk.svg'" width="1600" height="1200" alt="" fetchpriority="high" draggable="false">
-        <img class="hero__khatlo" src="images/hero/khatlo.png" onerror="this.onerror=null;this.src='images/hero/khatlo.svg'" width="1440" height="648" alt="" fetchpriority="high" draggable="false">
-        <div class="hero__dusk night-only"></div>
-        <div class="hero__lantern"><span class="hero__glow"></span><img class="" src="images/hero/lantern.png" onerror="this.onerror=null;this.src='images/hero/lantern.svg'" width="180" height="400" alt="" fetchpriority="high" draggable="false"></div>
+      <div class="window" aria-hidden="true">
+        <svg class="window__clip" width="0" height="0" focusable="false"><clipPath id="arch" clipPathUnits="objectBoundingBox"><path transform="scale(0.004545 0.003333) translate(-110 -152)" d="M116 452V244A19.4 19.4 0 0 1 125.7 209.3A19.5 19.5 0 0 1 150.4 183.1A20.3 20.3 0 0 1 184.4 166.9A19.4 19.4 0 0 1 220 162A19.4 19.4 0 0 1 255.6 166.9A20.3 20.3 0 0 1 289.6 183.1A19.5 19.5 0 0 1 314.3 209.3A19.4 19.4 0 0 1 324 244V452Z"/></clipPath></svg>
+        <div class="window__opening">
+          <img id="hero-painting" class="window__painting" fetchpriority="high" src="images/sunrise.jpg" onerror="this.onerror=null;this.src='images/placeholders/sunrise.jpg'" width="1600" height="1100" alt="" draggable="false">
+          <svg class="shutter shutter--left" viewBox="0 0 110 316" preserveAspectRatio="none" focusable="false"><rect width="110" height="316" fill="#fff"/><path id="shutter-lines" class="line" d="M4 4H106V312H4ZM10 10H100V306H10ZM18 112V60C18 40 40 40 55 22C70 40 92 40 92 60V112ZM18 122H92V206H18ZM18 216H92V296H18ZM24 140Q34.3 140 34.3 128Q34.3 140 44.7 140Q34.3 140 34.3 152Q34.3 140 24 140ZM24 140L34.3 128L44.7 140L34.3 152ZM24 164Q34.3 164 34.3 152Q34.3 164 44.7 164Q34.3 164 34.3 176Q34.3 164 24 164ZM24 164L34.3 152L44.7 164L34.3 176ZM24 188Q34.3 188 34.3 176Q34.3 188 44.7 188Q34.3 188 34.3 200Q34.3 188 24 188ZM24 188L34.3 176L44.7 188L34.3 200ZM44.7 140Q55 140 55 128Q55 140 65.3 140Q55 140 55 152Q55 140 44.7 140ZM44.7 140L55 128L65.3 140L55 152ZM44.7 164Q55 164 55 152Q55 164 65.3 164Q55 164 55 176Q55 164 44.7 164ZM44.7 164L55 152L65.3 164L55 176ZM44.7 188Q55 188 55 176Q55 188 65.3 188Q55 188 55 200Q55 188 44.7 188ZM44.7 188L55 176L65.3 188L55 200ZM65.3 140Q75.7 140 75.7 128Q75.7 140 86 140Q75.7 140 75.7 152Q75.7 140 65.3 140ZM65.3 140L75.7 128L86 140L75.7 152ZM65.3 164Q75.7 164 75.7 152Q75.7 164 86 164Q75.7 164 75.7 176Q75.7 164 65.3 164ZM65.3 164L75.7 152L86 164L75.7 176ZM65.3 188Q75.7 188 75.7 176Q75.7 188 86 188Q75.7 188 75.7 200Q75.7 188 65.3 188ZM65.3 188L75.7 176L86 188L75.7 200ZM49 82a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M62.2 82Q70.3 77.3 75 82Q70.3 86.7 62.2 82M60.8 86.2Q70.1 87.2 71.2 93.8Q64.6 94.8 60.8 86.2M57.2 88.8Q64.2 95.1 61.2 101Q55.3 98 57.2 88.8M52.8 88.8Q54.7 98 48.8 101Q45.8 95.1 52.8 88.8M49.2 86.2Q45.4 94.8 38.8 93.8Q39.9 87.2 49.2 86.2M47.8 82Q39.7 86.7 35 82Q39.7 77.3 47.8 82M49.2 77.8Q39.9 76.8 38.8 70.2Q45.4 69.2 49.2 77.8M52.8 75.2Q45.8 68.9 48.8 63Q54.7 66 52.8 75.2M57.2 75.2Q55.3 66 61.2 63Q64.2 68.9 57.2 75.2M60.8 77.8Q64.6 69.2 71.2 70.2Q70.1 76.8 60.8 77.8M55 288C36 280 32 262 44 252C52 246 60 252 56 260M55 288C74 280 78 262 66 252C58 246 50 252 54 260M55 288V268M46 230C50 224 60 224 64 230M55 226V242M96 158a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M97 163C95 174 105 174 103 163"/></svg>
+          <svg class="shutter shutter--right" viewBox="0 0 110 316" preserveAspectRatio="none" focusable="false"><rect width="110" height="316" fill="#fff"/><use href="#shutter-lines" class="line" transform="matrix(-1 0 0 1 110 0)"/></svg>
+        </div>
+        <svg class="window__frame line" viewBox="0 0 440 592" focusable="false"><path d="M220 6V13M214 20C214 15 217 13 220 13S226 15 226 20S222 26 220 26S214 25 214 20ZM209 32H231M212 32C213 28 216 26 220 26S227 28 228 32M36 108C104 100 146 34 220 34S336 100 404 108M44 114C112 106 152 44 220 44S328 106 396 114M66 114C126 104 160 58 220 58S314 104 374 114M36 108L44 114H396L404 108M72.9 107.1L91.4 107.3M367.1 107.1L348.6 107.3M81.9 103.6L99.3 104.3M358.1 103.6L340.7 104.3M90.6 99.7L106.9 101M349.4 99.7L333.1 101M99.2 95.4L114.4 97.5M340.8 95.4L325.6 97.5M107.5 90.7L121.7 93.8M332.5 90.7L318.3 93.8M115.7 85.9L128.8 90M324.3 85.9L311.2 90M123.9 81L135.9 86.1M316.1 81L304.1 86.1M132 76L143 82.2M308 76L297 82.2M140.1 71.1L150.1 78.5M299.9 71.1L289.9 78.5M148.3 66.3L157.2 74.8M291.7 66.3L282.8 74.8M156.5 61.8L164.3 71.4M283.5 61.8L275.7 71.4M164.8 57.6L171.6 68.2M275.2 57.6L268.4 68.2M173.4 53.8L179.1 65.3M266.6 53.8L260.9 65.3M182.1 50.5L186.7 62.9M257.9 50.5L253.3 62.9M191.1 47.8L194.6 60.8M248.9 47.8L245.4 60.8M200.4 45.7L202.7 59.3M239.6 45.7L237.3 59.3M210 44.5L211.2 58.3M230 44.5L228.8 58.3M220 44V58M214.9 88a5.1 5.1 0 1 0 10.2 0a5.1 5.1 0 1 0 -10.2 0M226.1 88Q233 84 237 88Q233 92 226.1 88M225 91.6Q232.9 92.4 233.8 98Q228.2 98.9 225 91.6M221.9 93.8Q227.8 99.1 225.3 104.2Q220.2 101.6 221.9 93.8M218.1 93.8Q219.8 101.6 214.7 104.2Q212.2 99.1 218.1 93.8M215 91.6Q211.8 98.9 206.2 98Q207.1 92.4 215 91.6M213.9 88Q207 92 203 88Q207 84 213.9 88M215 84.4Q207.1 83.6 206.2 78Q211.8 77.1 215 84.4M218.1 82.2Q212.2 76.9 214.7 71.8Q219.8 74.4 218.1 82.2M221.9 82.2Q220.2 74.4 225.3 71.8Q227.8 76.9 221.9 82.2M225 84.4Q228.2 77.1 233.8 78Q232.9 83.6 225 84.4M244 98C258 82 274 80 274 92S294 108 312 104M274 92C267 88 265 95 270 97M288 100C288 92 298 91 304 95M196 98C182 82 166 80 166 92S146 108 128 104M166 92C173 88 175 95 170 97M152 100C152 92 142 91 136 95M47 114C47 121 50 124 52 127C54 124 57 121 57 114M61 114C61 121 64 124 66 127C68 124 71 121 71 114M75 114C75 121 78 124 80 127C82 124 85 121 85 114M89 114C89 121 92 124 94 127C96 124 99 121 99 114M103 114C103 121 106 124 108 127C110 124 113 121 113 114M117 114C117 121 120 124 122 127C124 124 127 121 127 114M131 114C131 121 134 124 136 127C138 124 141 121 141 114M145 114C145 121 148 124 150 127C152 124 155 121 155 114M159 114C159 121 162 124 164 127C166 124 169 121 169 114M173 114C173 121 176 124 178 127C180 124 183 121 183 114M187 114C187 121 190 124 192 127C194 124 197 121 197 114M201 114C201 121 204 124 206 127C208 124 211 121 211 114M215 114C215 121 218 124 220 127C222 124 225 121 225 114M229 114C229 121 232 124 234 127C236 124 239 121 239 114M243 114C243 121 246 124 248 127C250 124 253 121 253 114M257 114C257 121 260 124 262 127C264 124 267 121 267 114M271 114C271 121 274 124 276 127C278 124 281 121 281 114M285 114C285 121 288 124 290 127C292 124 295 121 295 114M299 114C299 121 302 124 304 127C306 124 309 121 309 114M313 114C313 121 316 124 318 127C320 124 323 121 323 114M327 114C327 121 330 124 332 127C334 124 337 121 337 114M341 114C341 121 344 124 346 127C348 124 351 121 351 114M355 114C355 121 358 124 360 127C362 124 365 121 365 114M369 114C369 121 372 124 374 127C376 124 379 121 379 114M383 114C383 121 386 124 388 127C390 124 393 121 393 114M66 132H374V150H66ZM69 141L77 134.5L85 141L77 147.5ZM75.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M91 141L99 134.5L107 141L99 147.5ZM97.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M113 141L121 134.5L129 141L121 147.5ZM119.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M135 141L143 134.5L151 141L143 147.5ZM141.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M157 141L165 134.5L173 141L165 147.5ZM163.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M179 141L187 134.5L195 141L187 147.5ZM185.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M201 141L209 134.5L217 141L209 147.5ZM207.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M223 141L231 134.5L239 141L231 147.5ZM229.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M245 141L253 134.5L261 141L253 147.5ZM251.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M267 141L275 134.5L283 141L275 147.5ZM273.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M289 141L297 134.5L305 141L297 147.5ZM295.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M311 141L319 134.5L327 141L319 147.5ZM317.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M333 141L341 134.5L349 141L341 147.5ZM339.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M355 141L363 134.5L371 141L363 147.5ZM361.2 141a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0 -3.6 0M372 150V158H340V150M370 158C370 170 365 172 364 176H348C347 172 342 170 342 158M362 158C362 164 359 170 356 174C353 170 350 164 350 158M367 176H345V181H367ZM365 181V410M347 181V410M359.5 190V402M352.5 190V402M367 262H345M367 268H345M367 322H345M367 328H345M356 295L349 284L356 273L363 284ZM368 410H344V415H368ZM366 415C372 428 372 434 367 440H345C340 434 340 428 346 415M361 415C362 424 359 432 356 438C353 432 350 424 351 415M373 440H339V452H373ZM308.4 172a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M316.3 172Q320.9 168.5 324 172Q320.9 175.5 316.3 172M315.1 175.1Q320.8 175.8 320.5 180.5Q315.8 180.8 315.1 175.1M312 176.3Q315.5 180.9 312 184Q308.5 180.9 312 176.3M308.9 175.1Q308.2 180.8 303.5 180.5Q303.2 175.8 308.9 175.1M307.7 172Q303.1 175.5 300 172Q303.1 168.5 307.7 172M308.9 168.9Q303.2 168.2 303.5 163.5Q308.2 163.2 308.9 168.9M312 167.7Q308.5 163.1 312 160Q315.5 163.1 312 167.7M315.1 168.9Q315.8 163.2 320.5 163.5Q320.8 168.2 315.1 168.9M317 184C324 194 327 202 328 208M302 163C290 158 278 156 268 156M68 150V158H100V150M70 158C70 170 75 172 76 176H92C93 172 98 170 98 158M78 158C78 164 81 170 84 174C87 170 90 164 90 158M73 176H95V181H73ZM75 181V410M93 181V410M80.5 190V402M87.5 190V402M73 262H95M73 268H95M73 322H95M73 328H95M84 295L91 284L84 273L77 284ZM72 410H96V415H72ZM74 415C68 428 68 434 73 440H95C100 434 100 428 94 415M79 415C78 424 81 432 84 438C87 432 90 424 89 415M67 440H101V452H67ZM124.4 172a3.6 3.6 0 1 0 7.2 0a3.6 3.6 0 1 0 -7.2 0M132.3 172Q136.9 168.5 140 172Q136.9 175.5 132.3 172M131.1 175.1Q136.8 175.8 136.5 180.5Q131.8 180.8 131.1 175.1M128 176.3Q131.5 180.9 128 184Q124.5 180.9 128 176.3M124.9 175.1Q124.2 180.8 119.5 180.5Q119.2 175.8 124.9 175.1M123.7 172Q119.1 175.5 116 172Q119.1 168.5 123.7 172M124.9 168.9Q119.2 168.2 119.5 163.5Q124.2 163.2 124.9 168.9M128 167.7Q124.5 163.1 128 160Q131.5 163.1 128 167.7M131.1 168.9Q131.8 163.2 136.5 163.5Q136.8 168.2 131.1 168.9M123 184C116 194 113 202 112 208M138 163C150 158 162 156 172 156M109 452V244A21.1 21.1 0 0 1 119.4 206.4A21 21 0 0 1 145.7 177.9A21.8 21.8 0 0 1 182 160.4A20.7 20.7 0 0 1 220 155A20.7 20.7 0 0 1 258 160.4A21.8 21.8 0 0 1 294.3 177.9A21 21 0 0 1 320.6 206.4A21.1 21.1 0 0 1 331 244V452M116 452V244A19.4 19.4 0 0 1 125.7 209.3A19.5 19.5 0 0 1 150.4 183.1A20.3 20.3 0 0 1 184.4 166.9A19.4 19.4 0 0 1 220 162A19.4 19.4 0 0 1 255.6 166.9A20.3 20.3 0 0 1 289.6 183.1A19.5 19.5 0 0 1 314.3 209.3A19.4 19.4 0 0 1 324 244V452ZM56 452H384V460H56ZM50 460H390V466H50ZM62 466V518M378 466V518M62 472H378M62 512H378M66 472V512M144 472V512M70 483.5Q78.8 483.5 78.8 475Q78.8 483.5 87.5 483.5Q78.8 483.5 78.8 492Q78.8 483.5 70 483.5ZM70 483.5L78.8 475L87.5 483.5L78.8 492ZM70 500.5Q78.8 500.5 78.8 492Q78.8 500.5 87.5 500.5Q78.8 500.5 78.8 509Q78.8 500.5 70 500.5ZM70 500.5L78.8 492L87.5 500.5L78.8 509ZM87.5 483.5Q96.2 483.5 96.2 475Q96.2 483.5 105 483.5Q96.2 483.5 96.2 492Q96.2 483.5 87.5 483.5ZM87.5 483.5L96.2 475L105 483.5L96.2 492ZM87.5 500.5Q96.2 500.5 96.2 492Q96.2 500.5 105 500.5Q96.2 500.5 96.2 509Q96.2 500.5 87.5 500.5ZM87.5 500.5L96.2 492L105 500.5L96.2 509ZM105 483.5Q113.8 483.5 113.8 475Q113.8 483.5 122.5 483.5Q113.8 483.5 113.8 492Q113.8 483.5 105 483.5ZM105 483.5L113.8 475L122.5 483.5L113.8 492ZM105 500.5Q113.8 500.5 113.8 492Q113.8 500.5 122.5 500.5Q113.8 500.5 113.8 509Q113.8 500.5 105 500.5ZM105 500.5L113.8 492L122.5 500.5L113.8 509ZM122.5 483.5Q131.2 483.5 131.2 475Q131.2 483.5 140 483.5Q131.2 483.5 131.2 492Q131.2 483.5 122.5 483.5ZM122.5 483.5L131.2 475L140 483.5L131.2 492ZM122.5 500.5Q131.2 500.5 131.2 492Q131.2 500.5 140 500.5Q131.2 500.5 131.2 509Q131.2 500.5 122.5 500.5ZM122.5 500.5L131.2 492L140 500.5L131.2 509ZM146 472V512M294 472V512M150 483.5Q158.8 483.5 158.8 475Q158.8 483.5 167.5 483.5Q158.8 483.5 158.8 492Q158.8 483.5 150 483.5ZM150 483.5L158.8 475L167.5 483.5L158.8 492ZM150 500.5Q158.8 500.5 158.8 492Q158.8 500.5 167.5 500.5Q158.8 500.5 158.8 509Q158.8 500.5 150 500.5ZM150 500.5L158.8 492L167.5 500.5L158.8 509ZM167.5 483.5Q176.2 483.5 176.2 475Q176.2 483.5 185 483.5Q176.2 483.5 176.2 492Q176.2 483.5 167.5 483.5ZM167.5 483.5L176.2 475L185 483.5L176.2 492ZM167.5 500.5Q176.2 500.5 176.2 492Q176.2 500.5 185 500.5Q176.2 500.5 176.2 509Q176.2 500.5 167.5 500.5ZM167.5 500.5L176.2 492L185 500.5L176.2 509ZM185 483.5Q193.8 483.5 193.8 475Q193.8 483.5 202.5 483.5Q193.8 483.5 193.8 492Q193.8 483.5 185 483.5ZM185 483.5L193.8 475L202.5 483.5L193.8 492ZM185 500.5Q193.8 500.5 193.8 492Q193.8 500.5 202.5 500.5Q193.8 500.5 193.8 509Q193.8 500.5 185 500.5ZM185 500.5L193.8 492L202.5 500.5L193.8 509ZM202.5 483.5Q211.2 483.5 211.2 475Q211.2 483.5 220 483.5Q211.2 483.5 211.2 492Q211.2 483.5 202.5 483.5ZM202.5 483.5L211.2 475L220 483.5L211.2 492ZM202.5 500.5Q211.2 500.5 211.2 492Q211.2 500.5 220 500.5Q211.2 500.5 211.2 509Q211.2 500.5 202.5 500.5ZM202.5 500.5L211.2 492L220 500.5L211.2 509ZM220 483.5Q228.8 483.5 228.8 475Q228.8 483.5 237.5 483.5Q228.8 483.5 228.8 492Q228.8 483.5 220 483.5ZM220 483.5L228.8 475L237.5 483.5L228.8 492ZM220 500.5Q228.8 500.5 228.8 492Q228.8 500.5 237.5 500.5Q228.8 500.5 228.8 509Q228.8 500.5 220 500.5ZM220 500.5L228.8 492L237.5 500.5L228.8 509ZM237.5 483.5Q246.2 483.5 246.2 475Q246.2 483.5 255 483.5Q246.2 483.5 246.2 492Q246.2 483.5 237.5 483.5ZM237.5 483.5L246.2 475L255 483.5L246.2 492ZM237.5 500.5Q246.2 500.5 246.2 492Q246.2 500.5 255 500.5Q246.2 500.5 246.2 509Q246.2 500.5 237.5 500.5ZM237.5 500.5L246.2 492L255 500.5L246.2 509ZM255 483.5Q263.8 483.5 263.8 475Q263.8 483.5 272.5 483.5Q263.8 483.5 263.8 492Q263.8 483.5 255 483.5ZM255 483.5L263.8 475L272.5 483.5L263.8 492ZM255 500.5Q263.8 500.5 263.8 492Q263.8 500.5 272.5 500.5Q263.8 500.5 263.8 509Q263.8 500.5 255 500.5ZM255 500.5L263.8 492L272.5 500.5L263.8 509ZM272.5 483.5Q281.2 483.5 281.2 475Q281.2 483.5 290 483.5Q281.2 483.5 281.2 492Q281.2 483.5 272.5 483.5ZM272.5 483.5L281.2 475L290 483.5L281.2 492ZM272.5 500.5Q281.2 500.5 281.2 492Q281.2 500.5 290 500.5Q281.2 500.5 281.2 509Q281.2 500.5 272.5 500.5ZM272.5 500.5L281.2 492L290 500.5L281.2 509ZM296 472V512M374 472V512M300 483.5Q308.8 483.5 308.8 475Q308.8 483.5 317.5 483.5Q308.8 483.5 308.8 492Q308.8 483.5 300 483.5ZM300 483.5L308.8 475L317.5 483.5L308.8 492ZM300 500.5Q308.8 500.5 308.8 492Q308.8 500.5 317.5 500.5Q308.8 500.5 308.8 509Q308.8 500.5 300 500.5ZM300 500.5L308.8 492L317.5 500.5L308.8 509ZM317.5 483.5Q326.2 483.5 326.2 475Q326.2 483.5 335 483.5Q326.2 483.5 326.2 492Q326.2 483.5 317.5 483.5ZM317.5 483.5L326.2 475L335 483.5L326.2 492ZM317.5 500.5Q326.2 500.5 326.2 492Q326.2 500.5 335 500.5Q326.2 500.5 326.2 509Q326.2 500.5 317.5 500.5ZM317.5 500.5L326.2 492L335 500.5L326.2 509ZM335 483.5Q343.8 483.5 343.8 475Q343.8 483.5 352.5 483.5Q343.8 483.5 343.8 492Q343.8 483.5 335 483.5ZM335 483.5L343.8 475L352.5 483.5L343.8 492ZM335 500.5Q343.8 500.5 343.8 492Q343.8 500.5 352.5 500.5Q343.8 500.5 343.8 509Q343.8 500.5 335 500.5ZM335 500.5L343.8 492L352.5 500.5L343.8 509ZM352.5 483.5Q361.2 483.5 361.2 475Q361.2 483.5 370 483.5Q361.2 483.5 361.2 492Q361.2 483.5 352.5 483.5ZM352.5 483.5L361.2 475L370 483.5L361.2 492ZM352.5 500.5Q361.2 500.5 361.2 492Q361.2 500.5 370 500.5Q361.2 500.5 361.2 509Q361.2 500.5 352.5 500.5ZM352.5 500.5L361.2 492L370 500.5L361.2 509ZM50 518H390V525H50ZM60 525L72 536H368L380 525M82 536C82 553.0 97.4 559.8 104 570C110.6 559.8 126 553.0 126 536M93 536C93 551.3 100.7 558.1 104 563.9C107.3 558.1 115 551.3 115 536M104 536V556.4M190 536C190 561.0 211 571 220 586C229 571 250 561.0 250 536M205 536C205 558.5 215.5 568.5 220 577C224.5 568.5 235 558.5 235 536M220 536V566M314 536C314 553.0 329.4 559.8 336 570C342.6 559.8 358 553.0 358 536M325 536C325 551.3 332.7 558.1 336 563.9C339.3 558.1 347 551.3 347 536M336 536V556.4M126 536C140 556 176 552 190 536M250 536C264 552 300 556 314 536"/></svg>
+        <svg class="toran" viewBox="0 0 520 72" focusable="false"><path d="M6 8Q133 60 260 8M260 8Q387 60 514 8M6 6Q133 50 260 6M260 6Q387 50 514 6"/><g transform="translate(17.5 12.5)"><path style="--d:-0s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(40.6 20.2)"><path style="--d:-0.5s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(63.7 26.3)"><path style="--d:-0.9s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(86.8 30.6)"><path style="--d:-1.4s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(109.9 33.1)"><path style="--d:-1.8s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(133 34)"><path style="--d:-2.2s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(156.1 33.1)"><path style="--d:-2.7s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(179.2 30.6)"><path style="--d:-3.1s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(202.3 26.3)"><path style="--d:-3.6s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(225.4 20.2)"><path style="--d:-4s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(248.5 12.5)"><path style="--d:-4.5s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(271.5 12.5)"><path style="--d:-0.7s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(294.6 20.2)"><path style="--d:-1.1s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(317.7 26.3)"><path style="--d:-1.6s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(340.8 30.6)"><path style="--d:-2s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(363.9 33.1)"><path style="--d:-2.5s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(387 34)"><path style="--d:-3s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(410.1 33.1)"><path style="--d:-3.4s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(433.2 30.6)"><path style="--d:-3.8s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(456.3 26.3)"><path style="--d:-4.3s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><g transform="translate(479.4 20.2)"><path style="--d:-4.8s" d="M0 0V4M-4 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-2.5 8a2.5 2.5 0 1 0 5 0M0 12V15M0 15C-5 20 -5 25 0 30C5 25 5 20 0 15"/></g><g transform="translate(502.5 12.5)"><path style="--d:-5.2s" d="M0 0V3M0 3C-8 11 -7 23 0 35C7 23 8 11 0 3ZM0 7V30M0 13L-4 10M0 13L4 10M0 19L-4.5 16M0 19L4.5 16M0 25L-3.5 22M0 25L3.5 22"/></g><circle cx="6" cy="7" r="3.2"/><circle cx="260" cy="7" r="3.2"/><circle cx="514" cy="7" r="3.2"/></svg>
       </div>
 
       <div class="hero__copy">
         <h1 id="hero-title" class="hero__title" data-text="name">Khatlo</h1>
-        <p class="hero__welcome" lang="gu">
-          <span id="hero-welcome-text" class="visually-hidden" data-text="welcome.gujarati">ભલે પધાર્યા</span>
-          <!-- "ભલે પધાર્યા" as pen strokes, in writing order -->
-          <svg id="hero-pen" class="hero__pen" viewBox="51 81 899 202" data-words="ભલે પધાર્યા" aria-hidden="true" focusable="false"><path pathLength="1" style="--at:0.000;--for:0.104" d="M95,270Q86,262 82 257Q78,253 75 249Q72,244 71 240Q69,235 67 231Q66,226 65 222Q64,217 64 213Q63,208 63 204Q63,199 64 195Q64,190 66 186Q67,181 69 177Q71,172 74 168Q78,163 83 160Q87,157 92 155Q96,154 101 154Q105,154 110 154Q114,155 118 158Q123,160 126 165Q129,169 130 174Q131,178 132 183Q132,187 132 192Q132,196 132 201Q132,205 132 210Q131,214 130 219Q128,223 128 224L128,224"/><path pathLength="1" style="--at:0.104;--for:0.028" d="M133,215Q142,214 147 214Q151,214 156 214Q160,214 165 214Q169,214 174 214Q178,214 182 214Q187,214 188 213L190,213"/><path pathLength="1" style="--at:0.132;--for:0.027" d="M190,157Q190,166 190 171Q190,175 190 180Q190,184 190 189Q190,193 190 198Q190,202 190 207Q190,211 190 212L190,213"/><path pathLength="1" style="--at:0.159;--for:0.034" d="M190,215Q190,224 190 229Q190,233 190 238Q190,242 190 247Q190,251 191 256Q191,260 194 264Q196,268 201 269Q205,271 209 270L212,270"/><path pathLength="1" style="--at:0.193;--for:0.085" d="M307,155Q298,156 294 156Q289,156 285 157Q280,157 276 158Q271,160 267 162Q262,165 258 169Q253,173 251 178Q248,182 247 187Q245,191 244 196Q243,200 243 205Q243,209 244 214Q244,218 245 223Q246,227 248 232Q250,236 253 240Q256,245 261 248Q265,252 270 254Q274,256 279 257Q283,259 288 259Q292,259 297 259Q301,259 305 258L308,257"/><path pathLength="1" style="--at:0.278;--for:0.098" d="M292,98Q301,97 306 98Q310,99 315 103Q319,106 323 111Q326,115 329 120Q332,124 335 129Q337,133 340 138Q342,142 343 147Q345,151 345 156Q346,160 346 165Q346,169 346 174Q346,178 346 183Q346,187 346 192Q346,196 346 201Q346,205 346 210Q346,214 346 219Q346,223 346 228Q346,232 346 237Q346,241 346 246Q346,250 347 255Q347,259 349 263Q351,267 356 269Q360,271 364 270L368,270"/><path pathLength="1" style="--at:0.376;--for:0.026" d="M291,208Q300,206 305 205Q309,204 314 203Q318,201 323 200Q327,199 332 198Q336,198 341 197Q345,197 345 197L345,197"/><path pathLength="1" style="--at:0.402;--for:0.066" d="M435,155Q444,156 448 158Q451,161 453 166Q454,170 455 175Q455,179 455 184Q455,188 455 193Q455,197 456 202Q456,206 458 211Q459,215 462 219Q466,224 471 226Q475,228 480 229Q484,230 489 229Q493,229 498 228Q502,227 507 226Q511,225 515 224Q520,223 520 222L521,222"/><path pathLength="1" style="--at:0.468;--for:0.032" d="M521,156Q521,165 521 170Q521,174 521 179Q521,183 521 188Q521,192 521 197Q521,201 521 206Q521,210 521 215Q521,219 521 221L521,222"/><path pathLength="1" style="--at:0.500;--for:0.029" d="M521,224Q521,233 521 238Q521,242 521 247Q521,251 522 256Q523,260 525 264Q528,268 533 269Q537,271 541 270L544,270"/><path pathLength="1" style="--at:0.529;--for:0.114" d="M609,141Q600,145 596 148Q591,150 587 154Q583,158 581 163Q579,167 579 172Q579,176 581 180Q583,185 586 189Q589,193 588 197Q586,202 583 206Q580,210 579 215Q578,219 578 224Q579,228 581 232Q584,237 589 240Q593,243 598 244Q602,245 607 246Q611,246 616 246Q620,246 625 245Q629,244 634 242Q638,241 643 238Q647,236 652 234Q656,233 659 234Q662,235 662 240Q662,244 662 249Q662,253 663 258Q664,262 667 266Q670,269 675 270Q679,271 682 270L684,270"/><path pathLength="1" style="--at:0.644;--for:0.013" d="M592,195Q601,195 606 195Q610,195 614 195L618,195"/><path pathLength="1" style="--at:0.657;--for:0.035" d="M662,157Q662,166 662 171Q662,175 662 180Q662,184 662 189Q662,193 662 198Q662,202 662 207Q662,211 662 216Q662,220 662 225Q661,229 661 230L661,230"/><path pathLength="1" style="--at:0.692;--for:0.061" d="M720,157Q720,166 720 171Q720,175 720 180Q720,184 720 189Q720,193 720 198Q720,202 720 207Q720,211 720 216Q720,220 720 225Q720,229 720 234Q720,238 720 243Q720,247 720 252Q721,256 722 260Q724,265 728 268Q732,270 737 271Q741,271 742 271L742,271"/><path pathLength="1" style="--at:0.753;--for:0.114" d="M775,154Q784,154 789 155Q793,156 797 160Q801,163 803 168Q805,172 806 177Q806,181 805 186Q804,190 800 194Q797,198 793 201Q788,203 784 204Q779,205 777 209Q775,212 776 217Q777,221 780 225Q783,230 788 233Q792,237 797 238Q801,240 806 241Q810,242 815 242Q819,241 824 241Q828,240 833 238Q837,237 842 235Q846,233 850 232Q855,231 856 233Q858,236 858 241Q858,245 858 250Q858,254 859 259Q860,263 864 266Q867,270 872 270Q876,271 878 270L880,270"/><path pathLength="1" style="--at:0.866;--for:0.034" d="M858,157Q858,166 858 171Q858,175 858 180Q858,184 858 189Q858,193 858 198Q858,202 858 207Q858,211 858 216Q858,220 858 224L857,228"/><path pathLength="1" style="--at:0.901;--for:0.099" d="M932,93Q923,93 919 95Q914,97 910 100Q906,104 904 109Q903,113 902 118Q902,122 903 127Q904,131 906 136Q909,140 911 145Q913,149 915 154Q916,158 916 163Q916,167 916 172Q916,176 916 181Q916,185 916 190Q916,194 916 199Q916,203 916 208Q916,212 916 217Q916,221 916 226Q916,230 916 235Q916,239 916 244Q916,248 916 253Q917,257 918 261Q920,266 924 268Q928,270 933 270Q937,271 938 270L938,270"/></svg>
-        </p>
         <p id="hero-tagline" class="hero__tagline" data-text="tagline">Pull up a khatlo. Ba's on the chulo.</p>
         <a id="hero-book-button" class="button hero__button" href="#book" data-text="active.button">Save Me a Khatlo</a>
       </div>
-
-      <!-- Sun | lantern: changes the light here and the menu below. Icons only. -->
-      <fieldset id="hero-switch" class="light">
-        <legend class="visually-hidden">Choose a seating</legend>
-        <input id="hero-switch-brunch" type="radio" name="hero-service" value="brunch" class="js-service"><label for="hero-switch-brunch"><span class="visually-hidden" data-text="seatings.brunch.english">Brunch</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 1.500V5M12 19V22.500M1.500 12H5M19 12H22.500M4.600 4.600L7 7M17 17L19.400 19.400M4.600 19.400L7 17M17 7L19.400 4.600" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
-        <input id="hero-switch-dinner" type="radio" name="hero-service" value="dinner" class="js-service" checked><label for="hero-switch-dinner"><span class="visually-hidden" data-text="seatings.dinner.english">Dinner</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L10.500 3H13.500L15 6ZM7.500 19H16.500L17.500 22H6.500Z" fill="currentColor"/><path d="M8.500 7H15.500L17 18H7Z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/><path d="M12 16.500C9.500 14.500 11 12.500 12 10C13 12.500 14.500 14.500 12 16.500Z" fill="currentColor"/></svg></label>
-      </fieldset>
-
-      <a id="hero-scroll" class="hero__scroll" href="#experience"><span class="visually-hidden">Scroll down</span><svg viewBox="0 0 24 14" aria-hidden="true"><path d="M3 3L12 11L21 3" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-
-      <div class="hero__doors" aria-hidden="true">
-        <div class="door door--left"><img class="" src="images/hero/door-left.png" onerror="this.onerror=null;this.src='images/hero/door-left.svg'" width="600" height="1200" alt="" fetchpriority="high" draggable="false"></div>
-        <div class="door door--right"><img class="" src="images/hero/door-right.png" onerror="this.onerror=null;this.src='images/hero/door-right.svg'" width="600" height="1200" alt="" fetchpriority="high" draggable="false"></div>
-      </div>
-      <div class="hero__toran" aria-hidden="true"><img class="" src="images/hero/toran.png" onerror="this.onerror=null;this.src='images/hero/toran.svg'" width="1600" height="176" alt="" fetchpriority="high" draggable="false"></div>
     </section>
-    <!-- Opens the doors once the hero pictures are ready, or after 3 seconds.
+    <!-- Opens the shutters once the painting is ready, or after 3 seconds.
          Kept here, not in script.js, so nothing else on the page can hold them shut. -->
     <script>
       (function (page) {
-        if (!page.classList.contains('delo-closed')) { return; }
+        if (!page.classList.contains('window-closed')) { return; }
         function open() {
-          if (!page.classList.contains('delo-closed')) { return; }
-          page.classList.remove('delo-closed');
-          page.classList.add('delo-play');
-          try { sessionStorage.setItem('delo-opened', 'yes'); } catch (error) { /* plays again next time */ }
+          if (!page.classList.contains('window-closed')) { return; }
+          page.classList.remove('window-closed');
+          page.classList.add('window-play');
+          try { sessionStorage.setItem('window-opened', 'yes'); } catch (error) { /* plays again next time */ }
         }
-        var pictures = Array.from(document.querySelectorAll('#hero img')).map(function (image) {
-          return new Promise(function (ready) {
-            if (image.complete && image.naturalWidth) { ready(); } else { image.addEventListener('load', ready); }
-          }).then(function () { return image.decode ? image.decode().catch(function () {}) : null; });
-        });
-        Promise.all(pictures).then(open);
+        var picture = document.getElementById('hero-painting');
+        function ready() { (picture.decode ? picture.decode().catch(function () {}) : Promise.resolve()).then(open); }
+        if (picture.complete && picture.naturalWidth) { ready(); } else { picture.addEventListener('load', ready); }
         setTimeout(open, 3000);
       })(document.documentElement);
     </script>
 
 
     <!-- ============================================================
-         3. HOW THE EVENING GOES — four steps
-         A drawing shows until a photo is set in config.js
+         3. EXPERIENCE
          ============================================================ -->
-    <section id="experience" class="section evening" aria-labelledby="evening-title">
-      <p id="claim" class="claim fade-in" data-text="claim"></p>
-      <div class="section__inner evening__inner">
-        <!-- The Labh Shubh hanging greets guests here (artwork in config.js) -->
-        <img id="evening-artwork" class="artwork evening__artwork js-artwork fade-in" width="800" height="1284" loading="lazy" decoding="async" alt="">
-        <div class="evening__body">
-        <div class="evening__head fade-in">
-          <p class="gu" lang="gu" data-text="evening.heading.gujarati"></p>
-          <h2 id="evening-title" class="section__title" data-text="evening.heading.english"></h2>
-        </div>
-        <ol id="evening-steps" class="moments">
-          <li id="step-1" class="moment">
-            <div id="step-1-picture" class="moment__picture"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <rect width="200" height="200" fill="#F8DFA8"/><rect y="34" width="200" height="126" fill="#F7F8F3"/><path d="M0 40V14H200V40Z" fill="url(#p-tiles)"/><rect y="38" width="200" height="6" fill="#6E4020"/>
-              <path d="M64 160V66H136V160Z" fill="#140C98"/><path d="M71 160V73H129V160Z" fill="#7C4A26"/><path d="M100 73V160" stroke="#4E2D14" stroke-width="3"/><path d="M77 82H94V112H77ZM106 82H123V112H106ZM77 120H94V150H77ZM106 120H123V150H106Z" fill="none" stroke="#A87042" stroke-width="2"/>
-              <path d="M58 60H142" stroke="#D80A10" stroke-width="6"/><path d="M62 63H76V72L69 79L62 72ZM94 63H108V72L101 79L94 72ZM126 63H140V72L133 79L126 72Z" fill="#140C98"/><path d="M78 63H92V72L85 79L78 72ZM110 63H124V72L117 79L110 72Z" fill="#F8D810"/>
-              <path d="M22 44H36V160H22ZM164 44H178V160H164Z" fill="#7C4A26"/><path d="M16 44H42L36 56H22ZM158 44H184L178 56H164Z" fill="#93592F"/>
-              <path d="M0 152H200V178H0Z" fill="#DDC297"/><path d="M0 176H200V200H0Z" fill="#C49F6B"/><path d="M0 153H200" stroke="#D80A10" stroke-width="5"/>
-              <g transform="translate(128 148) scale(1.15)"><use href="#art-chaas"/></g>
-            </svg></div>
-            <div class="moment__text"><h3 data-label="evening.steps.0.label"></h3><p data-text="evening.steps.0.text"></p></div>
-          </li>
-
-          <li id="step-2" class="moment">
-            <div id="step-2-picture" class="moment__picture"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <rect width="200" height="200" fill="#F4E3BE"/><rect y="112" width="200" height="88" fill="#D3B283"/>
-              <g transform="translate(6 42) scale(.188 .24)"><ellipse cx="500" cy="508" rx="480" ry="26" fill="#3A2412" opacity=".25"/><use href="#art-khatlo"/><use href="#art-board"/><g transform="translate(396 274)"><use href="#art-thali"/></g><g transform="translate(604 274)"><use href="#art-thali"/></g></g>
-            </svg></div>
-            <div class="moment__text"><h3 data-label="evening.steps.1.label"></h3><p data-text="evening.steps.1.text"></p></div>
-          </li>
-
-          <li id="step-3" class="moment">
-            <div id="step-3-picture" class="moment__picture"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <rect width="200" height="200" fill="url(#g-board)"/><path d="M0 62H200M0 138H200" stroke="#7C4A26" stroke-width="2" opacity=".6"/>
-              <g transform="translate(100 112) scale(.94)"><use href="#art-thali"/><g transform="translate(-20 2) scale(1.12)"><use href="#art-bhakri"/></g><g transform="translate(50 -14) scale(.9)"><use href="#art-bharthu"/></g></g>
-              <path d="M62 66C52 54 72 46 62 32M82 62C72 50 92 42 82 28M102 66C92 54 112 46 102 32" fill="none" stroke="#F4F5F0" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-            </svg></div>
-            <div class="moment__text"><h3 data-label="evening.steps.2.label"></h3><p data-text="evening.steps.2.text"></p></div>
-          </li>
-
-          <li id="step-4" class="moment">
-            <div id="step-4-picture" class="moment__picture"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-              <rect width="200" height="200" fill="#140C98"/><rect y="118" width="200" height="82" fill="url(#g-board)"/>
-              <circle cx="146" cy="46" r="17" fill="#F7E6BC"/><circle cx="153" cy="41" r="15" fill="#140C98"/>
-              <path d="M54 66C54 34 112 34 112 66" fill="none" stroke="#7C4A26" stroke-width="7"/><path d="M52 72H114L126 132H40Z" fill="url(#g-steel-side)"/><path d="M118 92L146 72L150 80L124 116Z" fill="#B4BABA"/><ellipse cx="83" cy="72" rx="31" ry="8" fill="#EDEEEB"/><circle cx="83" cy="61" r="6" fill="#7C4A26"/><ellipse cx="83" cy="132" rx="43" ry="9" fill="#9FA5A6"/>
-              <g transform="translate(140 146) scale(1.35)"><use href="#art-cha"/></g>
-              <g transform="translate(66 160) scale(1.05)"><use href="#art-katori"/><ellipse cy="-4" rx="24" ry="12" fill="#5F8A3A"/><g fill="#F4F5F0"><circle cx="-12" cy="-6" r="2.500"/><circle cx="4" cy="-10" r="2.500"/><circle cx="12" cy="-2" r="2.500"/><circle cx="-4" cy="1" r="2.500"/></g><g fill="#D8513A"><circle cx="-5" cy="-7" r="2.500"/><circle cx="6" cy="1" r="2.500"/><circle cx="15" cy="-7" r="2.500"/><circle cx="-15" cy="0" r="2.500"/></g></g>
-            </svg></div>
-            <div class="moment__text"><h3 data-label="evening.steps.3.label"></h3><p data-text="evening.steps.3.text"></p></div>
-          </li>
-        </ol>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         4. THE CHULO — feature section
-         ============================================================ -->
-    <section id="chulo" class="section chulo" aria-labelledby="chulo-title">
-      <!-- Abhrai: shelf of brass and kansa -->
-      <div class="abhrai" aria-hidden="true"><i class="glint"></i><i class="glint"></i><i class="glint"></i></div>
-      <div class="section__inner chulo__inner">
-        <div id="chulo-picture" class="chulo__picture fade-in">
-          <svg viewBox="0 0 640 480" role="img" aria-label="Drawing of a clay stove with flatbread cooking on it" focusable="false">
-            <rect width="640" height="480" fill="#EFD9AC"/><rect y="350" width="640" height="130" fill="#C99A63"/><path d="M0 350H640" stroke="#D80A10" stroke-width="8"/>
-            <g fill="none" stroke="#D3B57C" stroke-width="5"><circle cx="96" cy="120" r="44"/><circle cx="544" cy="120" r="44"/><path d="M160 120L200 84L240 120L200 156ZM400 120L440 84L480 120L440 156Z"/></g><g fill="#E9EEF2" stroke="#D3B57C" stroke-width="3"><circle cx="96" cy="120" r="16"/><circle cx="544" cy="120" r="16"/><circle cx="200" cy="120" r="11"/><circle cx="440" cy="120" r="11"/></g>
-            <circle cx="320" cy="340" r="230" fill="url(#g-glow)" opacity=".7"/>
-            <path d="M286 200C270 178 304 164 286 138M320 192C304 170 338 156 320 126M354 200C338 178 372 164 354 138" fill="none" stroke="#FCFCFA" stroke-width="7" stroke-linecap="round" opacity=".85"/>
-            <g transform="translate(320 414)"><use href="#art-chulo"/></g>
-            <!-- wooden bowl with dough -->
-            <g><ellipse cx="92" cy="436" rx="80" ry="14" fill="#3A2412" opacity=".28"/><path d="M12 398C20 442 164 442 172 398Z" fill="#7C4A26"/><ellipse cx="92" cy="398" rx="80" ry="20" fill="#A87042"/><ellipse cx="92" cy="399" rx="68" ry="14" fill="#6E4020"/><path d="M40 398C44 366 78 360 94 366C120 358 142 376 144 398C124 410 60 410 40 398Z" fill="#B3A184"/><path d="M58 386C68 374 84 374 94 380" fill="none" stroke="#D4C6AC" stroke-width="5" stroke-linecap="round"/></g>
-            <!-- stack of rotla -->
-            <g transform="translate(546 418)"><g transform="scale(.92 .6)"><use href="#art-thali"/></g><g transform="translate(0 -6) scale(1.2 .75)"><use href="#art-rotlo"/></g><g transform="translate(-3 -17) scale(1.2 .75)"><use href="#art-rotlo"/></g><g transform="translate(3 -28) scale(1.2 .75)"><use href="#art-rotlo"/></g></g>
-          </svg>
-        </div>
-        <div class="chulo__text fade-in">
-          <p class="gu" lang="gu" data-text="chulo.heading.gujarati"></p>
-          <h2 id="chulo-title" class="section__title" data-text="chulo.heading.english"></h2>
-          <p id="chulo-text" data-text="chulo.text"></p>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         5. TWO SEASONS — two cards
-         ============================================================ -->
-    <section id="seasons" class="section seasons" aria-labelledby="seasons-title">
+    <section id="experience" class="section experience" aria-labelledby="experience-title">
       <div class="section__inner">
-        <div class="fade-in">
-          <p class="gu" lang="gu" data-text="seasons.heading.gujarati"></p>
-          <h2 id="seasons-title" class="section__title" data-text="seasons.heading.english"></h2>
+        <div class="experience__head fade-in">
+          <p id="claim" class="claim" data-text="claim"></p>
+          <h2 id="experience-title" class="section__title" data-text="experience.heading"></h2>
+          <p class="section__text" data-text="experience.text"></p>
         </div>
-        <div class="seasons__cards">
-          <article id="season-khatlo" class="season fade-in">
-            <svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-              <rect width="480" height="250" fill="#DDEBEC"/><circle cx="92" cy="62" r="30" fill="#F6C75A"/>
-              <g fill="#7F9366"><circle cx="20" cy="142" r="44"/><circle cx="92" cy="154" r="38"/><circle cx="160" cy="148" r="42"/><circle cx="232" cy="156" r="38"/><circle cx="300" cy="150" r="42"/></g>
-              <path d="M384 190C390 120 380 90 392 40H410C404 90 412 120 416 190Z" fill="#7C5A3A"/><g fill="#6F8258"><circle cx="350" cy="52" r="42"/><circle cx="402" cy="26" r="50"/><circle cx="454" cy="58" r="44"/></g>
-              <path d="M0 176H480V250H0Z" fill="#A9B680"/><path d="M0 206C120 190 330 190 480 206V250H0Z" fill="#DDC297"/>
-              <g transform="translate(20 82) scale(.29)"><ellipse cx="500" cy="508" rx="490" ry="26" fill="#3A2412" opacity=".25"/><use href="#art-khatlo"/><use href="#art-board"/><g transform="translate(396 274)"><use href="#art-thali"/><g transform="translate(-20 2)"><use href="#art-rotlo"/></g></g><g transform="translate(604 274)"><use href="#art-thali"/><g transform="translate(20 2)"><use href="#art-rotlo"/></g></g></g>
-              <circle cx="396" cy="208" r="70" fill="url(#g-glow)" opacity=".7"/><g transform="translate(396 232) scale(.36)"><use href="#art-chulo"/></g>
-            </svg>
-            <div class="season__text"><h3 data-label="seasons.cards.0.label"></h3><p class="season__months" data-text="seasons.cards.0.months"></p><p data-text="seasons.cards.0.text"></p></div>
-          </article>
-          <article id="season-ghar" class="season fade-in">
-            <svg viewBox="0 0 480 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-              <rect width="480" height="250" fill="#E9B98C"/><rect y="206" width="480" height="44" fill="#8F5930"/><path d="M0 204H480" stroke="#D80A10" stroke-width="6"/>
-              <rect x="42" y="34" width="104" height="96" fill="#7C4A26"/><rect x="50" y="42" width="88" height="80" fill="#140C98"/><g fill="#F4F5F0"><circle cx="66" cy="58" r="2.500"/><circle cx="84" cy="80" r="2.500"/><circle cx="110" cy="56" r="2.500"/><circle cx="124" cy="92" r="2.500"/><circle cx="68" cy="104" r="2.500"/><circle cx="102" cy="108" r="2.500"/></g><path d="M94 42V122M50 82H138" stroke="#7C4A26" stroke-width="5"/>
-              <g fill="none" stroke="#C98F5E" stroke-width="4"><circle cx="390" cy="78" r="34"/></g><circle cx="390" cy="78" r="12" fill="#E9EEF2" stroke="#C98F5E" stroke-width="3"/>
-              <circle cx="250" cy="96" r="130" fill="url(#g-glow)"/><path d="M250 0V50" stroke="#4E2D14" stroke-width="3"/><path d="M214 84C216 58 232 50 250 50S284 58 286 84Z" fill="#D80A10"/><ellipse cx="250" cy="84" rx="36" ry="6" fill="#FFE3A0"/>
-              <!-- chairs, table, thalis -->
-              <g fill="#6E4020"><path d="M58 118H70V236H58ZM104 176H114V236H104ZM58 172H114V182H58ZM410 118H422V236H410ZM366 176H376V236H366ZM366 172H422V182H366Z"/><path d="M64 124H72V170H64ZM408 124H416V170H408Z"/></g>
-              <path d="M112 166H368L392 188H88Z" fill="#B27A48"/><path d="M88 188H392V200H88Z" fill="#7C4A26"/><path d="M106 200H120V244H106ZM360 200H374V244H360Z" fill="#6E4020"/>
-              <g transform="translate(170 174) scale(.42 .2)"><use href="#art-thali"/></g><g transform="translate(310 174) scale(.42 .2)"><use href="#art-thali"/></g><g transform="translate(168 170) scale(.5 .26)"><use href="#art-rotlo"/></g><g transform="translate(312 170) scale(.5 .26)"><use href="#art-rotlo"/></g>
-              <g transform="translate(240 166) scale(.62)"><use href="#art-cha"/></g>
-            </svg>
-            <div class="season__text"><h3 data-label="seasons.cards.1.label"></h3><p class="season__months" data-text="seasons.cards.1.months"></p><p data-text="seasons.cards.1.text"></p></div>
-          </article>
-        </div>
+        <ol id="experience-steps" class="steps fade-in"><!-- from config.js --></ol>
+      </div>
+    </section>
+
+    <!-- Line-art lotus between two sections -->
+    <svg class="divider line fade-in" viewBox="0 0 360 56" aria-hidden="true" focusable="false"><path d="M180 44C168 36 168 18 180 6C192 18 192 36 180 44M180 44C162 42 154 28 158 14C166 16 172 22 173 28M180 44C198 42 206 28 202 14C194 16 188 22 187 28M180 44C160 48 144 40 138 26C146 24 152 26 157 30M180 44C200 48 216 40 222 26C214 24 208 26 203 30M150 50H210M128 44C112 44 108 34 116 31C122 30 123 37 118 37M128 44H8M232 44C248 44 252 34 244 31C238 30 237 37 242 37M232 44H352"/><circle cx="4" cy="44" r="1.6"/><circle cx="356" cy="44" r="1.6"/></svg>
+
+
+    <!-- ============================================================
+         4. BRUNCH. Sunrise painting
+         ============================================================ -->
+    <section id="brunch" class="meal" aria-labelledby="brunch-title">
+      <div class="meal__picture fade-in"><img id="brunch-painting" loading="lazy" decoding="async" src="images/sunrise.jpg" onerror="this.onerror=null;this.src='images/placeholders/sunrise.jpg'" width="1600" height="1100" alt="" draggable="false"></div>
+      <div class="meal__text fade-in">
+        <h2 id="brunch-title" class="section__title" data-label="seatings.brunch"></h2>
+        <p id="brunch-line" class="meal__line" data-text="brunchLine"></p>
       </div>
     </section>
 
 
     <!-- ============================================================
-         6. MENU — follows the Brunch | Dinner switch
+         5. DINNER. Sunset painting under patio string lights
          ============================================================ -->
-    <section id="menu" class="section menu" aria-labelledby="menu-title">
-      <div class="menu__night night-only" aria-hidden="true"></div>
-      <div class="section__inner menu__inner">
-        <div class="menu__head fade-in">
-          <p class="gu" lang="gu" data-text="menuHeading.gujarati"></p>
-          <h2 id="menu-title" class="section__title" data-text="menuHeading.english"></h2>
-          <fieldset id="menu-switch" class="switch">
-            <legend class="visually-hidden">Choose a menu</legend>
-            <input id="menu-switch-brunch" type="radio" name="menu-service" value="brunch" class="js-service" checked><label for="menu-switch-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</span><span class="seating-en" data-text="seatings.brunch.english">Brunch</span></label>
-            <input id="menu-switch-dinner" type="radio" name="menu-service" value="dinner" class="js-service"><label for="menu-switch-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</span><span class="seating-en" data-text="seatings.dinner.english">Dinner</span></label>
-          </fieldset>
+    <section id="dinner" class="meal meal--flip" aria-labelledby="dinner-title">
+      <div class="meal__picture fade-in"><img id="dinner-painting" loading="lazy" decoding="async" src="images/sunset.jpg" onerror="this.onerror=null;this.src='images/placeholders/sunset.jpg'" width="1600" height="1100" alt="" draggable="false">
+        <svg class="lights" viewBox="0 0 800 200" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><radialGradient id="g-bulb"><stop offset="0" stop-color="#FFF4D2"/><stop offset=".35" stop-color="#FFEBB8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE6A8" stop-opacity="0"/></radialGradient></defs><path class="wire" d="M-30 34Q400 139.6 830 58M-30 84Q400 119 830 10"/><g transform="translate(9.7 43.3)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-1.2s;--t:3.5s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(75.8 57.2)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-2s;--t:3.6s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(142 68.8)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-0.3s;--t:4.2s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(208.2 78.1)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.6s;--t:5.3s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(274.3 85.3)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-3.8s;--t:3.8s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(340.5 90.2)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-2.7s;--t:3.9s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(406.6 93)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-0.9s;--t:3.5s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(472.8 93.5)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-1.1s;--t:5.6s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(538.9 91.8)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.1s;--t:5.3s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(605.1 87.9)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4s;--t:3.7s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(671.2 81.7)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-1.5s;--t:4.8s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(737.4 73.4)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-3.7s;--t:5.4s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(803.5 62.8)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.4s;--t:3.4s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(13 87.1)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-3s;--t:4.9s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(84.7 90.8)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-2.5s;--t:3.7s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(156.3 92.4)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-2.4s;--t:3.4s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(228 92)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.7s;--t:5.5s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(299.7 89.7)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-2.7s;--t:4s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(371.3 85.3)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.5s;--t:4.7s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(443 78.9)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.4s;--t:5.4s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(514.7 70.6)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-2.5s;--t:4.3s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(586.3 60.2)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-3s;--t:4.3s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(658 47.8)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-0.8s;--t:4s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(729.7 33.5)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-4.1s;--t:3.3s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g><g transform="translate(801.3 17.1)"><path d="M-2.5 0H2.5V6H-2.5Z" class="cap"/><circle cy="13" r="30" fill="url(#g-bulb)" class="glow" style="--d:-0.2s;--t:4.8s"/><path d="M0 5C6 8 7.5 12 7.5 15A7.5 7.5 0 0 1 -7.5 15C-7.5 12 -6 8 0 5Z" class="bulb"/></g></svg>
+      </div>
+      <div class="meal__text fade-in">
+        <h2 id="dinner-title" class="section__title" data-label="seatings.dinner"></h2>
+        <p id="dinner-line" class="meal__line" data-text="dinnerLine"></p>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         6. DESSERT. The green gola machine
+         ============================================================ -->
+    <section id="dessert" class="section dessert" aria-labelledby="dessert-title">
+      <div class="section__inner dessert__inner">
+        <img id="gola-machine" class="dessert__machine fade-in" src="images/gola-machine.svg" width="800" height="1080" alt="" loading="lazy" decoding="async">
+        <div class="fade-in">
+          <h2 id="dessert-title" class="section__title" data-text="dessert.heading"></h2>
+          <p id="dessert-line" class="meal__line" data-text="dessert.line"></p>
         </div>
-        <div class="menu__panels">
-          <div id="menu-brunch" class="menu__panel menu__panel--brunch" role="group" aria-labelledby="menu-brunch-title">
-            <p class="gu menu__gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</p>
-            <h3 id="menu-brunch-title" class="menu__name"><span data-text="seatings.brunch.english">Brunch</span></h3>
-            <p class="menu__price"><strong data-text="brunchMenu.price">[PRICE]</strong> per person <span class="menu__time" data-text="brunchTime">[BRUNCH_TIME]</span></p>
-            <p class="menu__intro" data-text="brunchMenu.intro"></p>
-            <div id="menu-brunch-list" class="menu__groups"><!-- from config.js --></div>
-          </div>
-          <div id="menu-dinner" class="menu__panel menu__panel--dinner" role="group" aria-labelledby="menu-dinner-title">
-            <p class="gu menu__gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</p>
-            <h3 id="menu-dinner-title" class="menu__name"><span data-text="seatings.dinner.english">Dinner</span></h3>
-            <p class="menu__price"><strong data-text="dinnerMenu.price">[PRICE]</strong> per person <span class="menu__time" data-text="dinnerTime">[DINNER_TIME]</span></p>
-            <p class="menu__intro" data-text="dinnerMenu.intro"></p>
-            <div id="menu-dinner-list" class="menu__groups"><!-- from config.js --></div>
-          </div>
-        </div>
-        <p id="menu-note" class="menu__note" data-text="menuNote"></p>
       </div>
     </section>
 
@@ -453,14 +169,14 @@
          data-mode="booking" or data-mode="waitlist" are hidden in the other mode.
          ============================================================ -->
     <section id="book" class="section book" aria-labelledby="book-title">
-      <div class="section__inner">
-        <div class="section__head fade-in">
-          <p class="gu" lang="gu" data-text="active.heading.gujarati"></p>
-          <h2 id="book-title" class="section__title" data-text="active.heading.english"></h2>
-          <p id="book-text" class="lead" data-text="active.text"></p>
+      <div class="section__inner book__inner">
+        <div class="book__head fade-in">
+          <h2 id="book-title" class="section__title" data-text="active.heading"></h2>
+          <p id="book-text" class="section__text" data-text="active.text"></p>
           <p id="book-note" class="book__note" data-text="active.note"></p>
         </div>
 
+        <div class="book__card">
         <form id="booking-form" class="booking" novalidate>
           <div class="booking__choices" data-mode="booking">
 
@@ -505,7 +221,7 @@
               <div class="preferred-options">
                 <div class="choice"><input id="prefer-brunch" type="radio" name="preferred" value="brunch"><label for="prefer-brunch"><span class="seating-gu" lang="gu" data-text="seatings.brunch.gujarati">શિરામણ</span><span class="seating-en" data-text="seatings.brunch.english">Brunch</span></label></div>
                 <div class="choice"><input id="prefer-dinner" type="radio" name="preferred" value="dinner"><label for="prefer-dinner"><span class="seating-gu" lang="gu" data-text="seatings.dinner.gujarati">વાળુ</span><span class="seating-en" data-text="seatings.dinner.english">Dinner</span></label></div>
-                <div class="choice"><input id="prefer-either" type="radio" name="preferred" value="either" checked><label for="prefer-either"><strong data-text="waitlist.eitherSeating">Either</strong></label></div>
+                <div class="choice"><input id="prefer-either" type="radio" name="preferred" value="either" checked><label for="prefer-either"><span class="seating-en" data-text="waitlist.eitherSeating">Either</span></label></div>
               </div>
             </div>
             <div class="field" data-mode="waitlist"><label for="field-party">Number of guests</label><select id="field-party" name="party" required aria-describedby="error-party"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select><p id="error-party" class="error" hidden></p></div>
@@ -530,81 +246,30 @@
 
         <!-- Shown after a request is sent -->
         <div id="booking-thanks" class="thanks" tabindex="-1" hidden>
-          <svg class="vine" aria-hidden="true"><use href="#vine"/></svg>
           <h3 id="thanks-title" data-text="active.thankYouTitle"></h3>
           <p id="thanks-summary" class="thanks__summary"></p>
           <p id="thanks-text" data-text="active.thankYouText"></p>
           <button id="book-again" class="button button--outline" type="button" data-text="active.againButton">Add someone else</button>
         </div>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         8. OUR STORY
-         ============================================================ -->
-    <section id="story" class="section story" aria-labelledby="story-title">
-    <!-- The pair of bulls leads into Our Story (artwork in config.js) -->
-      <img id="bulls-artwork" class="bulls fade-in" width="1100" height="542" loading="lazy" decoding="async" alt="">
-      <div class="section__inner story__inner">
-        <div class="story__text fade-in">
-          <p class="gu" lang="gu" data-text="storyHeading.gujarati"></p>
-          <h2 id="story-title" class="section__title" data-text="storyHeading.english"></h2>
-          <div id="story-paragraphs" class="story__paragraphs"><!-- from config.js --></div>
         </div>
-        <div id="story-photos" class="story__photos fade-in"><!-- from config.js --></div>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         9. GALLERY — swipe on phones, grid on desktop
-         ============================================================ -->
-    <section id="gallery" class="section gallery" aria-labelledby="gallery-title">
-      <div class="section__inner">
-        <div class="fade-in">
-          <p class="gu" lang="gu" data-text="galleryHeading.gujarati"></p>
-          <h2 id="gallery-title" class="section__title" data-text="galleryHeading.english"></h2>
-        </div>
-        <div id="gallery-slider" class="gallery__slider" tabindex="0" role="group" aria-label="Photos, swipe sideways for more"><!-- from config.js --></div>
-        <p class="gallery__more"><a id="gallery-instagram" data-text="galleryLink" target="_blank" rel="noopener"></a></p>
-      </div>
-    </section>
-
-
-    <!-- ============================================================
-         10. FAQ
-         ============================================================ -->
-    <section id="faq" class="section faq" aria-labelledby="faq-title">
-      <div class="section__inner faq__inner">
-        <div class="fade-in">
-          <p class="gu" lang="gu" data-text="faqHeading.gujarati"></p>
-          <h2 id="faq-title" class="section__title" data-text="faqHeading.english"></h2>
-        </div>
-        <div id="faq-list" class="faq__list"><!-- from config.js --></div>
       </div>
     </section>
   </main>
 
 
   <!-- ============================================================
-       11. FOOTER
+       8. FOOTER
        ============================================================ -->
   <footer id="site-footer" class="site-footer">
-    <div class="saw-border saw-border--top" aria-hidden="true"></div>
-    <div class="section__inner site-footer__inner">
-      <img id="footer-artwork" class="artwork site-footer__artwork js-artwork" width="800" height="1284" loading="lazy" decoding="async" alt="">
-      <div>
-        <p id="footer-name" class="site-footer__name" data-text="name">Khatlo</p>
-        <p id="footer-tagline" class="site-footer__tagline" data-text="tagline"></p>
-        <p id="footer-claim" class="site-footer__claim" data-text="claim"></p>
-        <p id="footer-welcome" class="site-footer__welcome"><span lang="gu" data-text="welcome.gujarati"></span> <span class="site-footer__english">· <span data-text="welcome.english"></span></span></p>
-        <p id="footer-address" class="site-footer__address"><span data-text="town">[TOWN], NJ</span>, <span data-text="addressNote"></span></p>
-      </div>
+    <div class="site-footer__inner">
+      <p id="footer-welcome" class="site-footer__welcome" lang="gu" data-text="welcome">ભલે પધાર્યા</p>
+      <p id="footer-name" class="site-footer__name" data-text="name">Khatlo</p>
+      <p id="footer-claim" data-text="claim"></p>
+      <p id="footer-address"><span data-text="town">[TOWN], NJ</span>, <span data-text="addressNote"></span></p>
       <ul id="footer-contact" class="contact-list">
-        <li><span>WhatsApp</span><a id="footer-whatsapp" target="_blank" rel="noopener"></a></li>
-        <li><span>Instagram</span><a id="footer-instagram" target="_blank" rel="noopener"></a></li>
-        <li><span>Email</span><a id="footer-email"></a></li>
+        <li><span>WhatsApp</span> <a id="footer-whatsapp" target="_blank" rel="noopener"></a></li>
+        <li><span>Instagram</span> <a id="footer-instagram" target="_blank" rel="noopener"></a></li>
+        <li><span>Email</span> <a id="footer-email"></a></li>
       </ul>
       <p id="footer-legal" class="site-footer__legal">&copy; <span id="footer-year">2026</span> <span data-text="name">Khatlo</span></p>
     </div>

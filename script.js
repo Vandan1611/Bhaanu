@@ -6,11 +6,10 @@
     1. Helpers
     2. Fill the page from config.js
     3. Schedule (last Saturday and last Sunday of each month)
-    4. Brunch | Dinner switch
-    5. Hero: the delo opens
-    6. Booking: dates, seating, seat map (not shown in waitlist mode)
-    7. Waitlist and booking: checks and sending
-    8. Header, fade-in, footer year
+    4. Header and the light of the day
+    5. Booking: dates, seating, seat map (not shown in waitlist mode)
+    6. Waitlist and booking: checks and sending
+    7. Fade-in, footer year
    ================================================================== */
 (function () {
   'use strict';
@@ -37,7 +36,7 @@
   /* ---------------- 1. HELPERS ---------------- */
   function byId(id) { return document.getElementById(id); }
 
-  // "experience.intro" -> config.experience.intro
+  // "experience.text" -> config.experience.text
   function lookup(path) {
     return path.split('.').reduce(function (value, key) { return value == null ? value : value[key]; }, config);
   }
@@ -50,9 +49,9 @@
       .replace(/\{(name|host|town)\}/g, function (whole, key) { return config[key]; });
   }
 
-  // { gujarati: "ઓટલો", english: "Front Porch" } -> the two words with a dot between
+  // { gujarati: "વાળુ", english: "Dinner" } -> the two words with a dot between
   function labelParts(label) {
-    return [make('span', { lang: 'gu' }, label.gujarati), ' ', make('span', {}, [make('i', { class: 'dot' }, '·'), ' ' + display(label.english)])];
+    return [make('span', { lang: 'gu' }, label.gujarati), ' ', make('span', {}, ['·', ' ' + display(label.english)])];
   }
 
   // True while a value is still a [PLACEHOLDER] or empty
@@ -77,77 +76,28 @@
       var value = lookup(element.getAttribute('data-text'));
       if (value != null) { element.textContent = display(value); }
     });
-    // data-label: a { gujarati, english } pair, shown as "ઓટલો · Front Porch"
+    // data-label: a { gujarati, english } pair, shown as "વાળુ · Dinner"
     document.querySelectorAll('[data-label]').forEach(function (element) {
       element.replaceChildren.apply(element, labelParts(lookup(element.getAttribute('data-label'))));
     });
     document.title = config.name + ' — ' + display(config.tagline);
   }
 
-  function fillMenu(listId, menu) {
-    menu.groups.forEach(function (group, index) {
-      byId(listId).append(make('section', { class: 'menu__group' + (index === 0 ? ' menu__group--live' : '') }, [
-        make('h4', { class: 'menu__group-title' }, group.title),
-        make('ul', { class: 'dishes' }, group.dishes.map(function (dish) {
-          return make('li', {}, [
-            make('h5', {}, labelParts(dish)),
-            make('p', {}, dish.line),
-            dish.options ? make('p', { class: 'dish__options' }, dish.options.join(' · ')) : null
-          ]);
-        }))
-      ]));
+  function fillSteps() {
+    config.experience.steps.forEach(function (step) {
+      byId('experience-steps').append(make('li', {}, [make('h3', {}, step.title), make('p', {}, step.text)]));
     });
   }
 
-  function makeImage(photo, width, height) {
-    return make('img', {
-      src: photo.src, alt: isPlaceholder(photo.alt) ? '' : photo.alt,
-      width: width, height: height, loading: 'lazy', decoding: 'async'
-    });
-  }
-
-  function makePhoto(photo) {
-    if (isPlaceholder(photo.src)) {
-      var empty = make('div', { class: 'photo photo--empty' });
-      empty.innerHTML = '<svg class="vine" aria-hidden="true"><use href="#vine"/></svg>';
-      empty.append(make('span', {}, photo.src || 'Photo'));
-      return empty;
-    }
-    return make('div', { class: 'photo' }, [makeImage(photo, 800, 1000)]);
-  }
-
-  function fillLists() {
-    fillMenu('menu-brunch-list', config.brunchMenu);
-    fillMenu('menu-dinner-list', config.dinnerMenu);
-    config.story.forEach(function (text) { byId('story-paragraphs').append(make('p', {}, text)); });
-    config.storyPhotos.forEach(function (photo) { byId('story-photos').append(makePhoto(photo)); });
-    config.galleryPhotos.forEach(function (photo) {
-      byId('gallery-slider').append(make('figure', { class: 'gallery__item' }, [
-        makePhoto(photo), photo.caption ? make('figcaption', {}, photo.caption) : null
-      ]));
-    });
-    config.faq.forEach(function (item) {
-      byId('faq-list').append(make('details', {}, [make('summary', {}, item.question), make('p', {}, item.answer)]));
-    });
-  }
-
-  function fillArtwork() {
-    byId('bulls-artwork').src = config.bulls.src;
-    byId('bulls-artwork').alt = config.bulls.alt;
-    document.querySelectorAll('.js-artwork').forEach(function (image, index) {
-      image.src = config.artwork.src;
-      image.alt = index === 0 ? config.artwork.alt : '';   // described once, decorative after that
-    });
-  }
-
-  // Photos for the four steps and the chulo replace their drawings
-  function fillFeaturePhotos() {
-    config.evening.steps.forEach(function (step, index) {
-      if (!isPlaceholder(step.photo)) { byId('step-' + (index + 1) + '-picture').replaceChildren(makeImage({ src: step.photo }, 600, 600)); }
-    });
-    if (!isPlaceholder(config.chulo.photo)) {
-      byId('chulo-picture').replaceChildren(makeImage({ src: config.chulo.photo, alt: config.chulo.photoAlt }, 736, 981));
-    }
+  // Descriptions and crops. The picture files themselves are named in index.html
+  function fillPaintings() {
+    var sunrise = config.paintings.sunrise;
+    var sunset = config.paintings.sunset;
+    byId('hero-painting').style.objectPosition = sunrise.windowFocus;
+    byId('brunch-painting').style.objectPosition = sunrise.focus;
+    byId('brunch-painting').alt = sunrise.alt;
+    byId('dinner-painting').style.objectPosition = sunset.focus;
+    byId('dinner-painting').alt = sunset.alt;
   }
 
   var whatsappDigits = String(config.whatsappNumber).replace(/\D/g, '');
@@ -161,7 +111,6 @@
     set('footer-whatsapp', us ? '(' + us[1] + ') ' + us[2] + '-' + us[3] : '+' + whatsappDigits, 'https://wa.me/' + whatsappDigits);
     var instagram = isPlaceholder(config.instagramHandle) ? '' : 'https://instagram.com/' + config.instagramHandle.replace(/^@/, '');
     set('footer-instagram', config.instagramHandle, instagram);
-    set('gallery-instagram', display(config.galleryLink), instagram);
     set('footer-email', config.email, isPlaceholder(config.email) ? '' : 'mailto:' + config.email);
   }
 
@@ -216,44 +165,27 @@
   var weekends = WAITLIST ? [] : upcomingWeekends();   // the waitlist shows no dates
 
 
-  /* ---------------- 4. BRUNCH | DINNER SWITCH ----------------
-     Sets data-service ("brunch" or "dinner") on <html>; styles.css does the rest. */
-  function setService(service) {
-    document.documentElement.setAttribute('data-service', service);
-    document.querySelectorAll('.js-service').forEach(function (input) { input.checked = input.value === service; });
-  }
-
-  function initSwitch() {
-    document.querySelectorAll('.js-service').forEach(function (input) {
-      input.addEventListener('change', function () { setService(input.value); });
-    });
-    setService(config.startWith === 'brunch' ? 'brunch' : 'dinner');
-  }
-
-
-  /* ---------------- 5. HERO ----------------
-     The doors are opened by the small script right after the hero in index.html. */
-  function initHero() {
-    var hero = byId('hero');
-    var header = byId('site-header');
+  /* ---------------- 4. HEADER AND THE LIGHT OF THE DAY ----------------
+     --evening goes from 0 (morning, top of the page) to 1 (from Dinner on). */
+  function initScroll() {
+    var page = document.documentElement;
     var ticking = false;
 
-    // The strokes only spell one greeting. Different words in config.js show as normal text.
-    if (config.welcome.gujarati !== byId('hero-pen').getAttribute('data-words')) {
-      byId('hero-pen').remove();
-      byId('hero-welcome-text').classList.remove('visually-hidden');
-      byId('hero-welcome-text').parentNode.classList.add('is-plain');
-    }
-
-    // Section borders use the same toran as the hero, also after a toran.png is added
-    var toran = document.querySelector('.hero__toran img');
-    function shareToran() { document.documentElement.style.setProperty('--toran', 'url("' + toran.currentSrc + '")'); }
-    if (toran.complete && toran.naturalWidth) { shareToran(); }
-    toran.addEventListener('load', shareToran);
+    // 0 at start, 1 at end
+    function between(start, end, value) { return Math.min(1, Math.max(0, (value - start) / (end - start))); }
 
     function read() {
       ticking = false;
-      header.classList.toggle('nav-tucked', hero.getBoundingClientRect().bottom < window.innerHeight * 0.6);
+      var middle = window.innerHeight / 2;
+      var heroBottom = byId('hero').getBoundingClientRect().bottom;
+      var brunch = byId('brunch-painting').getBoundingClientRect();
+      var dinner = byId('dinner-painting').getBoundingClientRect();
+      // Morning lasts through Brunch (a hint of warmth), then turns to evening by Dinner
+      var evening = middle < brunch.bottom
+        ? 0.25 * between(heroBottom, brunch.bottom, middle)
+        : 0.25 + 0.75 * between(brunch.bottom, dinner.top + dinner.height / 2, middle);
+      page.style.setProperty('--evening', evening.toFixed(3));
+      byId('site-header').classList.toggle('is-past-hero', heroBottom < window.innerHeight * 0.4);
     }
     function request() { if (!ticking) { ticking = true; requestAnimationFrame(read); } }
     window.addEventListener('scroll', request, { passive: true });
@@ -262,7 +194,7 @@
   }
 
 
-  /* ---------------- 6. BOOKING: DATES, SEATING, SEAT MAP ---------------- */
+  /* ---------------- 5. BOOKING: DATES, SEATING, SEAT MAP ---------------- */
   var KHATLAS = 4;
   var SIDES = ['left', 'right'];
   var form = byId('booking-form');
@@ -356,7 +288,7 @@
   }
 
 
-  /* ---------------- 7. WAITLIST AND BOOKING: CHECKS AND SENDING ---------------- */
+  /* ---------------- 6. WAITLIST AND BOOKING: CHECKS AND SENDING ---------------- */
   var FIELD_CHECKS = {
     name: function (value) { return value ? '' : 'Please enter your name.'; },
     phone: function (value) {
@@ -402,7 +334,7 @@
     }
     Object.keys(FIELD_CHECKS).forEach(function (name) { check(name, FIELD_CHECKS[name](valueOf(name)), byId('field-' + name)); });
 
-    setStatus(problems.length ? 'A few details are missing. Please check the notes in red.' : '', true);
+    setStatus(problems.length ? 'A few details are missing. Please check the notes above.' : '', true);
     if (problems[0]) {
       problems[0].focus({ preventScroll: true });
       (problems[0].closest('.field, .step') || problems[0]).scrollIntoView({ block: 'start' });
@@ -506,7 +438,7 @@
   }
 
 
-  /* ---------------- 8. FADE-IN, FOOTER YEAR ---------------- */
+  /* ---------------- 7. FADE-IN, FOOTER YEAR ---------------- */
   function initFadeIn() {
     if (reduceMotion.matches || !('IntersectionObserver' in window)) { return; }
     document.documentElement.classList.add('has-fade');
@@ -524,12 +456,10 @@
 
   /* ---------------- START ---------------- */
   fillText();
-  fillLists();
+  fillSteps();
+  fillPaintings();
   fillContact();
-  fillArtwork();
-  fillFeaturePhotos();
-  initSwitch();
-  initHero();
+  initScroll();
   initBooking();
   initFadeIn();
   byId('footer-year').textContent = new Date().getFullYear();

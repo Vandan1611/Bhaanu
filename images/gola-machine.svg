@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 20 400 540" width="800" height="1080">
+<defs><linearGradient id="g" x2="1" y2="0"><stop offset="0" stop-color="#2A5E3A"/><stop offset=".35" stop-color="#7DB98A"/><stop offset=".6" stop-color="#3F8552"/><stop offset="1" stop-color="#2A5E3A"/></linearGradient>
+<linearGradient id="v" x2="0" y2="1"><stop offset="0" stop-color="#5DA06F"/><stop offset="1" stop-color="#2A5E3A"/></linearGradient>
+<linearGradient id="i" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DDEBEC"/><stop offset="1" stop-color="#F6FBFB"/></linearGradient>
+<linearGradient id="m" x2="1" y2="0"><stop offset="0" stop-color="#A9ACA6"/><stop offset=".4" stop-color="#F7F7F3"/><stop offset="1" stop-color="#9DA09A"/></linearGradient></defs>
+<ellipse cx="236" cy="542" rx="164" ry="10" fill="#8B6A4E" opacity=".16"/>
+<!-- base -->
+<path d="M96 536C96 520 108 514 124 512L140 492H338L352 512C368 514 380 520 380 536Z" fill="url(#v)"/><path d="M118 526H358" stroke="#F4EFDF" stroke-width="2" opacity=".75"/>
+<!-- rear post and arm -->
+<path d="M122 496C142 440 118 380 122 300C126 220 112 176 138 140C152 121 176 116 200 118H330V148H206C176 148 164 160 160 186C154 230 166 270 162 330C160 400 176 440 190 496Z" fill="url(#g)"/>
+<path d="M140 486C154 430 134 380 138 300C141 230 130 180 150 152C160 138 176 133 200 133H322" fill="none" stroke="#F4EFDF" stroke-width="2.2" opacity=".8"/>
+<!-- screw and top gear -->
+<path d="M234 48H246V206H234Z" fill="url(#m)"/><path d="M233 60L247 55M233 70L247 65M233 80L247 75M233 90L247 85M233 158L247 153M233 168L247 163M233 178L247 173M233 188L247 183" stroke="#7E827B" stroke-width="1.6"/>
+<ellipse cx="240" cy="46" rx="15" ry="8" fill="#3F8552"/><ellipse cx="240" cy="44" rx="15" ry="7" fill="#7DB98A"/>
+<path d="M190 102H290V122C290 128 190 128 190 122Z" fill="#2A5E3A"/><path d="M196 104V122M204 104V122M212 104V122M220 104V122M228 104V122M236 104V122M244 104V122M252 104V122M260 104V122M268 104V122M276 104V122M284 104V122" stroke="#7DB98A" stroke-width="2.2"/><ellipse cx="240" cy="102" rx="50" ry="10" fill="#5DA06F"/><ellipse cx="240" cy="102" rx="14" ry="4" fill="#2A5E3A"/>
+<path d="M216 118H264V152H216Z" fill="url(#g)"/>
+<!-- axle, wheel, handle -->
+<path d="M300 126H376V140H300Z" fill="url(#m)" transform="translate(0 14)"/><path d="M286 130H318V166H286Z" fill="url(#g)"/>
+<ellipse cx="378" cy="150" rx="57" ry="101" fill="none" stroke="#2A5E3A" stroke-width="13"/><ellipse cx="372" cy="150" rx="57" ry="101" fill="none" stroke="#3F8552" stroke-width="13"/><ellipse cx="370" cy="150" rx="57" ry="101" fill="none" stroke="#7DB98A" stroke-width="2.5"/>
+<path d="M380.7 153.9Q396.6 179.9 420.3 172.8M374.3 164.5Q369.4 201.8 384.9 235M365.6 160.6Q344.8 171.9 336.6 212.2M363.3 146.1Q347.4 120.1 323.7 127.2M369.7 135.5Q374.6 98.2 359.1 65M378.4 139.4Q399.2 128.1 407.4 87.8" fill="none" stroke="#3F8552" stroke-width="8" stroke-linecap="round"/><ellipse cx="372" cy="150" rx="13" ry="20" fill="#2A5E3A"/><ellipse cx="370" cy="150" rx="8" ry="13" fill="#7DB98A"/>
+<path d="M398 226H440" stroke="#9DA09A" stroke-width="7" stroke-linecap="round"/><rect x="408" y="215" width="44" height="22" rx="10" fill="#8B6A4E"/><path d="M416 220H442" stroke="#C3A88F" stroke-width="2.5" stroke-linecap="round"/>
+<!-- holder and ice -->
+<path d="M184 206H296L290 222H190Z" fill="url(#g)"/><path d="M200 222V232M220 222V232M240 222V232M260 222V232M280 222V232" stroke="#7E827B" stroke-width="3.5"/>
+<path d="M186 230L294 228L299 322H181Z" fill="url(#i)" stroke="#C5D6D7" stroke-width="1.5"/><path d="M200 242L196 300M216 240L238 268L228 296M262 238L252 262L276 290M284 244L287 306" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M224 306L246 288M264 306L272 298" stroke="#C5D6D7" stroke-width="1.5"/>
+<!-- cutting plate -->
+<path d="M150 328H332V338C332 354 150 354 150 338Z" fill="#2A5E3A"/><ellipse cx="241" cy="328" rx="91" ry="13" fill="#5DA06F"/><ellipse cx="241" cy="327" rx="72" ry="8" fill="url(#m)"/><path d="M182 322L298 322L300 327C270 333 212 333 180 327Z" fill="#EAF3F3"/>
+<path d="M204 350H278L266 380H216Z" fill="url(#g)"/>
+<path d="M312 344C322 380 306 440 318 496H342C330 440 344 380 330 340Z" fill="url(#g)"/>
+<!-- falling ice -->
+<g fill="#E6F0F0" stroke="#C9D9DA" stroke-width=".8"><circle cx="232" cy="390" r="3"/><circle cx="246" cy="394" r="3.5"/><circle cx="240" cy="404" r="2.8"/><circle cx="252" cy="408" r="2.5"/><circle cx="228" cy="406" r="2.5"/></g>
+<!-- dish gola -->
+<path d="M178 454C182 424 212 412 241 412S300 424 304 454Z" fill="#F4FAFA" stroke="#CADADB" stroke-width="1.2"/><path d="M196 432C210 416 226 412 241 412S274 416 287 433C280 444 274 430 266 438S254 448 246 438S230 446 222 438S204 446 196 432Z" fill="#8CC79A" opacity=".85"/>
+<path d="M170 452H312C308 478 280 490 241 490S174 478 170 452Z" fill="url(#m)"/><ellipse cx="241" cy="453" rx="71" ry="7" fill="none" stroke="#fff" stroke-width="2"/>
+</svg>

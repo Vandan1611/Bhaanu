@@ -8,7 +8,7 @@
     3. Shared pieces (sky, headings, buttons, line art)
     4. Header
     5. Hero
-    6. Experience
+    6. Poem
     7. Shiraman and Vaalu, little guests, dessert, memories
     8. Waitlist and booking
     9. Footer
@@ -75,33 +75,35 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 3. SHARED PIECES ---------------- */
-.sky { --sun-x: 19; --sun-y: 70; --sun: 1; --day: 0; --evening: 0; --night: 0; --moon: 0; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
+.sky { position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; }
 .sky > * { position: absolute; }
 .sky__light { inset: 0; }
 .sky__light--morning { background: var(--morning); }
-.sky__light--day { background: var(--daylight); opacity: var(--day); }
-.sky__light--evening { background: var(--evening-light); opacity: var(--evening); }
+.sky__light--day { background: var(--daylight); }
+.sky__light--evening { background: var(--evening-light); }
 
-.sky__light--night { background: var(--night-sky); opacity: var(--night); }
-.stars { inset: 0; width: 100%; height: 100%; fill: var(--moonlight); opacity: var(--night); }
-.star { animation: twinkle 3.6s ease-in-out var(--d) infinite alternate; }
-.moon { top: 0; right: clamp(.9rem, 3vw, 6rem); width: clamp(3rem, 9vmin, 5.25rem); fill: var(--moonlight); filter: drop-shadow(0 0 1.1rem rgba(250, 240, 210, .55)); opacity: var(--moon); transform: translateY(calc(26vh - 13vh * var(--moon))); }
+.sky__light--night { background: var(--night-sky); }
 
-/* --sun-x and --sun-y are percent of the screen */
-.sun { opacity: var(--sun); top: 0; left: 0; width: 0; height: 0; transform: translate(calc(var(--sun-x) * 1vw), calc(var(--sun-y) * 1vh)); will-change: transform; }
+/* script.js fades these in and out. will-change lets the phone's graphics chip do it */
+[data-sky] { opacity: 0; visibility: hidden; will-change: opacity; }
+.stars { inset: 0; fill: var(--moonlight); }
+.stars svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.twinkle { animation: twinkle 3.2s ease-in-out infinite alternate; will-change: opacity; }
+.twinkle--2 { animation-duration: 4.3s; animation-delay: -2s; }
+.moon { top: 0; right: clamp(.9rem, 3vw, 6rem); width: clamp(3rem, 9vmin, 5.25rem); fill: var(--moonlight); filter: drop-shadow(0 0 1.1rem rgba(250, 240, 210, .55)); opacity: 0; will-change: transform, opacity; }
+
+.sun { top: 0; left: 0; width: 0; height: 0; opacity: 0; will-change: transform, opacity; }
 .sun span { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
 .sun__disc { width: clamp(5.5rem, 15vmin, 9rem); aspect-ratio: 1; background: radial-gradient(#FFFFFF 40%, #FDF1E4); }
 .sun__glow { width: clamp(26rem, 85vmin, 52rem); aspect-ratio: 1; background: radial-gradient(closest-side, rgba(249, 228, 210, .95), rgba(249, 228, 210, .4) 45%, transparent); }
-.sun__glow--evening { background: radial-gradient(closest-side, rgba(255, 238, 222, .95), rgba(248, 218, 194, .5) 45%, transparent); opacity: var(--evening); }
+.sun__glow--evening { background: radial-gradient(closest-side, rgba(255, 238, 222, .95), rgba(248, 218, 194, .5) 45%, transparent); }
 
-.cloud { opacity: calc(1 - .85 * var(--night)); width: 46rem; height: 7rem; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), transparent); animation: drift 70s ease-in-out infinite alternate; }
+.cloud { width: 46rem; height: 7rem; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), transparent); animation: drift 70s ease-in-out infinite alternate; }
 .cloud--1 { top: 20%; left: -12rem; }
 .cloud--2 { top: 42%; right: -16rem; animation-duration: 95s; animation-direction: alternate-reverse; }
 @keyframes drift { from { transform: translateX(-6vw); } to { transform: translateX(22vw); } }
 
 .hills { bottom: 0; left: 0; width: 100%; max-width: none; height: 34%; }
-.hills--evening { opacity: var(--evening); }
-.hills--night { opacity: var(--night); }
 /* Words that sit straight on the night sky. The shadow keeps stars out of the letters */
 .dessert, .memories { transition: color .35s; }
 .is-night .dessert, .is-night .memories { color: var(--moonlight); text-shadow: 0 0 .35rem #2B3348, 0 0 .35rem #2B3348, 0 0 .6rem #2B3348; }
@@ -188,20 +190,23 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 @keyframes hero-in { from { opacity: 0; transform: translateY(12px); } }
 
 
-/* ---------------- 6. EXPERIENCE ---------------- */
-.claim { margin-bottom: 1rem; color: var(--ink); font-weight: 500; line-height: 1.4; text-wrap: balance; }
-.steps { display: grid; gap: 1.75rem; margin-top: 2.75rem; }
-.steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.1rem; align-items: start; }
-.step__icon { width: 3.5rem; height: 3.5rem; }
-.steps h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; line-height: 1.25; }
-.steps p { max-width: 30rem; margin-top: .25rem; text-wrap: pretty; }
+/* ---------------- 6. POEM ----------------
+   One screen of open sky, between the dawn of the hero and the Shiraman sunrise */
+.poem { display: grid; align-content: center; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + 2rem) var(--gutter) 30svh; color: #3B3A30; text-align: center; }
+.poem__lines { font-family: "Noto Serif Gujarati", var(--font-gujarati); font-size: clamp(1.75rem, 9vw, 3.1rem); line-height: 1.75; }
+.poem__line { display: block; }
+.poem__english { max-width: 25rem; margin-top: 1.75rem; font-family: "Cormorant Garamond", var(--font-serif); font-size: 1.25rem; font-style: italic; font-weight: 500; line-height: 1.45; text-wrap: balance; }
+.poem__divider { margin-top: 2.25rem; }
+.has-fade .poem .fade-in { transition-duration: 1.4s; transition-delay: calc(var(--i, 4) * .55s); }
+.has-fade .poem__english { --i: 4.4; }
+.has-fade .poem__divider { --i: 5.4; }
 
 
 /* ---------------- 7. SHIRAMAN AND VAALU, LITTLE GUESTS, DESSERT, MEMORIES ---------------- */
 /* Two full-height scenes. The hills and the sun are the sky behind the page; the words stay
    in the upper part, and script.js keeps the sun in the open space below or beside them */
 .scene { position: relative; isolation: isolate; display: grid; align-content: start; justify-items: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--header-height) + clamp(1.75rem, 6svh, 4rem)) var(--gutter) 42svh; color: #3B3A30; text-align: center; }
-.scene--dinner { padding-top: calc(var(--header-height) + clamp(5rem, max(12svh, 17.5vw), 18rem)); }   /* room for the lights */
+.scene--dinner { padding-top: calc(var(--header-height) + clamp(4.75rem, max(10.5svh, 17.5vw), 18rem)); }   /* room for the lights */
 .scene.has-picture { background: linear-gradient(rgba(250, 243, 233, .76), rgba(250, 243, 233, .3)), var(--picture) center / cover; }   /* light veil keeps the words readable */
 .scene__words { max-width: 30rem; }
 .scene__words p { text-wrap: balance; }
@@ -210,9 +215,9 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .scene__when { margin-top: .15rem; font-size: 1rem; }
 .scene .button { margin-top: 1.25rem; }
 
-.strip { padding: 1.5rem var(--gutter); color: #3B3A30; line-height: 1.5; text-align: center; text-wrap: balance; }
+.strip { padding: clamp(9rem, 34svh, 19rem) .75rem 2.5rem; color: #3B3A30; font-size: clamp(.65rem, 3.2vw, 1.0625rem); line-height: 1.5; text-align: center; white-space: nowrap; }
 
-.little { padding: 1rem var(--gutter) 2rem; }
+.little { padding: 1rem var(--gutter) 4rem; }
 .little__inner { display: grid; gap: 1rem; justify-items: center; max-width: 46rem; margin: 0 auto; padding: 1.75rem 1.4rem; background: var(--off-white); border-radius: var(--radius); text-align: center; }
 .little__icons { display: flex; gap: 1.5rem; }
 .little__icons svg { width: 4.25rem; height: 4.25rem; }
@@ -230,6 +235,7 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .scene .lights { z-index: -1; top: calc(var(--header-height) - .75rem); }
 @keyframes twinkle { from { opacity: 1; } to { opacity: .3; } }
 
+.dessert { padding-top: clamp(9rem, 44svh, 24rem); }   /* open sky while the sun sets and night comes */
 .dessert__inner { display: grid; gap: 2.5rem; justify-items: center; text-align: center; }
 .gola { width: calc(100% + 1.5rem); max-width: 34rem; margin: 0 -.75rem; }
 .gola__stage { width: 100%; height: auto; }
@@ -418,8 +424,9 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
   .hero .lights { top: 3.5rem; }
   .hero__khatlo { width: min(46svh, 34rem); }
 
-  .steps { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-  .steps li { grid-template-columns: 1fr; gap: .75rem; align-content: start; }
+  .poem__line { display: inline; }
+  .poem__line:nth-child(2)::after { content: "\A"; white-space: pre; }
+  .poem__english { max-width: 34rem; }
 
   .dessert__inner { grid-template-columns: auto 20rem; justify-content: center; gap: 4rem; align-items: center; text-align: left; }
   .gola { width: 34rem; margin: 0; }

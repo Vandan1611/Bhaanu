@@ -36,7 +36,7 @@
   /* ---------------- 1. HELPERS ---------------- */
   function byId(id) { return document.getElementById(id); }
 
-  // "experience.text" -> config.experience.text
+  // "dessert.line" -> config.dessert.line
   function lookup(path) {
     return path.split('.').reduce(function (value, key) { return value == null ? value : value[key]; }, config);
   }
@@ -82,18 +82,10 @@
     });
   }
 
-  function drawing(id) {
-    var holder = document.createElement('div');
-    holder.innerHTML = '<svg class="art step__icon" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>';
-    return holder.firstChild;
-  }
-
-  function fillSteps() {
-    config.experience.steps.forEach(function (step) {
-      byId('experience-steps').append(make('li', {}, [
-        drawing(step.icon === 'khatlo' ? 'khatlo-small' : 'icon-' + step.icon),
-        make('div', {}, [make('h3', {}, step.title), make('p', {}, step.text)])
-      ]));
+  // Each line of the poem fades in a little after the one before (block 6 of styles.css)
+  function fillPoem() {
+    config.poem.lines.forEach(function (line, index) {
+      byId('poem-lines').append(make('span', { class: 'poem__line fade-in', style: '--i:' + index }, line), ' ');
     });
   }
 
@@ -185,25 +177,45 @@
 
   /* ---------------- 4. HEADER AND THE SKY ----------------
      time = time of day: 0 sunrise, 0.5 noon, 1 sunset, 1.2 on is
-     night. Scrolling sets it
-     and the sky glides after it. */
+     night. Scrolling sets it and the sky glides after it. */
   function initScroll() {
-    var style = byId('sky').style;
     var root = document.documentElement;
-    var time = window.scrollY < 10 ? -0.1 : null;   // the sun rises on arrival. null = jump straight there
+    var sky = byId('sky');
+    var sun = sky.querySelector('.sun');
+    var moon = sky.querySelector('.moon');
+    var layers = Array.from(sky.querySelectorAll('[data-sky]'));
+    var page = {};        // where things are on the page, measured once and not on every frame
+    var time = null;      // null = jump straight to the right place
+    var spot = null;      // the sun as shown: { scene, x, y, light }
     var running = false;
-    var disc = document.querySelector('.sun__disc');
+    var last = 0;
 
     function limit(value) { return Math.min(1, Math.max(0, value)); }
     function smooth(from, to, value) { var t = limit((value - from) / (to - from)); return t * t * (3 - 2 * t); }
 
-    // Which time belongs to the current scroll position: [page position, time]
-    function target() {
-      var y = window.scrollY;
-      function centered(id) { var box = byId(id).getBoundingClientRect(); return box.top + y + box.height / 2 - window.innerHeight / 2; }
-      // Dawn in the hero, sunrise at Brunch, sunset at Dinner, night from Dessert on
-      var stops = [[0, 0.02], [centered('brunch') - window.innerHeight * 0.35, 0.05], [centered('brunch') + window.innerHeight * 0.15, 0.11],
-        [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [centered('dessert') - window.innerHeight * 0.3, 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
+    function measure() {
+      // offsetTop ignores the small fade-in shift, so a line still fading in is measured right
+      function box(id) {
+        var element = byId(id), top = 0, left = 0;
+        for (var part = element; part; part = part.offsetParent) { top += part.offsetTop; left += part.offsetLeft; }
+        return { top: top, bottom: top + element.offsetHeight, left: left, right: left + element.offsetWidth, middle: top + element.offsetHeight / 2 };
+      }
+      page = {
+        width: window.innerWidth, height: window.innerHeight, sky: sky.clientHeight, end: root.scrollHeight,
+        radius: sky.querySelector('.sun__disc').offsetWidth / 2,
+        hero: box('hero'), brunch: box('brunch'), brunchWords: box('brunch-words'), strip: box('both-seatings'),
+        dinner: box('dinner'), dinnerWords: box('dinner-words'), dessert: box('dessert'), gola: box('gola').top
+      };
+      var half = page.height / 2, high = page.height;
+      // Dawn in the hero, sunrise at Shiraman, day, sunset at Vaalu, night from Dessert on
+      page.stops = [[0, 0.02], [page.brunch.middle - half - high * 0.35, 0.05], [page.brunch.middle - half + high * 0.15, 0.11],
+        [page.dinner.middle - half - high * 0.15, 0.94], [page.dinner.middle - half + high * 0.2, 0.97],
+        [Math.min(page.gola - high * 0.3, page.dessert.middle - half), 1.25], [page.end - high, 1.4]];
+    }
+
+    // Which time belongs to a scroll position
+    function timeAt(y) {
+      var stops = page.stops;
       for (var i = 1; i < stops.length; i++) {
         if (y <= stops[i][0] || i === stops.length - 1) {
           var before = stops[i - 1];
@@ -212,74 +224,106 @@
       }
     }
 
+    function show(element, opacity) {
+      var value = opacity.toFixed(3);
+      if (element.shown === value) { return; }
+      element.shown = value;
+      element.style.opacity = value;
+      element.style.visibility = opacity < 0.002 ? 'hidden' : 'visible';
+    }
+
     function paint() {
-      style.setProperty('--day', (smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time))).toFixed(3));
-      var night = smooth(1.02, 1.17, time);
-      style.setProperty('--night', night.toFixed(3));
-      root.classList.toggle('is-night', night > 0.45);   // light text
-      style.setProperty('--moon', smooth(1.08, 1.3, time).toFixed(3));
-      style.setProperty('--evening', smooth(0.5, 0.84, time).toFixed(3));
+      var light = {
+        day: smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time)),
+        evening: smooth(0.5, 0.84, time),
+        night: smooth(0.98, 1.22, time)
+      };
+      light.clouds = 1 - 0.85 * light.night;
+      layers.forEach(function (layer) { show(layer, light[layer.dataset.sky]); });
+      var up = smooth(1.08, 1.3, time);
+      show(moon, up);
+      moon.style.transform = 'translate3d(0,' + (page.sky * (0.26 - 0.13 * up)).toFixed(1) + 'px,0)';
+      root.classList.toggle('is-night', light.night > 0.45);   // light text
     }
 
-    /* The sun is always in open sky: under the words of a scene, above whatever comes next.
-       Shiraman: it comes up from the hills. Vaalu: it goes down behind them. */
-    function placeSun() {
-      var high = window.innerHeight;
-      var wide = window.innerWidth;
-      var radius = disc.offsetWidth / 2;
-      var gap = radius + 14;
-      function rect(id) { return byId(id).getBoundingClientRect(); }
-      function meets(box, x) { return box.left < x + gap && box.right > x - gap; }   // desktop: the sun may sit beside the words
-      var brunch = rect('brunch');
-      var dinner = rect('dinner');
-      var words, x, y, visible;
-
-      if (brunch.top > high * 0.75) {                        // hero: low behind the hills, gone before the next text
-        x = Math.min(0.13 * wide, rect('hero-book-button').left - radius - 8);
-        y = (0.76 - 0.03 * smooth(-0.1, 0.02, time)) * high;
-        visible = 1 - smooth(0.08, 0.3, window.scrollY / high);
-      } else if (dinner.top > high * 0.75) {
-        x = 0.19 * wide;
-        words = rect('brunch-words');
-        var next = rect('both-seatings');
-        y = 0.62 * high;
-        if (meets(words, x)) { y = Math.max(y, words.bottom + gap); } else { y += Math.max(0, brunch.top) * 0.6; }
-        if (meets(next, x)) { y = Math.min(y, next.top - gap); }
-        visible = smooth(0.12, 0.3, y / high) * (1 - smooth(0.4, 0.7, brunch.top / high));
-        visible *= 1 - smooth(0.6, 0.85, -brunch.top / high);
-      } else {
-        x = 0.82 * wide;
-        words = rect('dinner-words');
-        var past = Math.min(0, high - dinner.height) - dinner.top;   // scrolled beyond the resting view
-        var sunset = limit(past / (high * 0.24));
-        y = (0.66 + 0.24 * sunset) * high;
-        if (meets(words, x)) { y = Math.max(y, words.bottom + gap); }
-        visible = (1 - smooth(0.76, 0.88, y / high)) * (1 - smooth(0.25, 0.6, dinner.top / high));
-        visible *= limit((rect('little-guests').top - y - radius) / 40);   // gone before the next card
+    // One sunrise and one sunset. The sun waits behind the hills until Shiraman and comes up
+    // there, melts into the daylight, and at Vaalu it only goes down.
+    function sunAt(y) {
+      var high = page.height, r = page.radius;
+      if (y < (page.brunch.bottom + page.dinner.top) / 2 - high * 0.4) {
+        var fade = Math.min(page.brunch.top + high * 0.6, page.strip.top - page.sky * 0.6 - r - high * 0.24);
+        return {
+          scene: 'brunch', x: 0.19 * page.width,
+          y: page.sky * (0.92 - 0.3 * smooth(page.brunch.top - high * 0.5, page.brunch.top, y) - 0.04 * smooth(page.brunch.top, fade, y)),
+          light: 1 - smooth(fade - high * 0.26, fade, y)
+        };
       }
-      if (reduceMotion.matches) { visible = visible > 0.5 ? 1 : 0; }
-      style.setProperty('--sun-x', (100 * x / wide).toFixed(2));
-      style.setProperty('--sun-y', (100 * y / high).toFixed(2));
-      style.setProperty('--sun', visible.toFixed(3));
+      var rest = Math.max(page.dinner.top, page.dinner.bottom - high);   // Vaalu fills the screen
+      return {
+        scene: 'dinner', x: 0.82 * page.width,
+        y: page.sky * (0.69 + 0.25 * smooth(rest + high * 0.08, rest + high * 0.42, y)),
+        light: smooth(page.dinner.top - high * 0.3, page.dinner.top - high * 0.08, y)
+      };
     }
 
-    function step() {
-      var goal = target();
-      if (time === null || reduceMotion.matches) { time = goal; }
-      else { time += (goal - time) * (window.scrollY < 10 ? 0.018 : 0.07); }
+    // How much open sky the sun has: 0 = touching words or a card, 1 = at least `soft` px away
+    function beside(box, at) { return box.left > at.x + page.radius + 12 || box.right < at.x - page.radius - 12; }
+    function room(at, y, soft) {
+      var words = at.scene === 'brunch' ? page.brunchWords : page.dinnerWords;
+      var next = at.scene === 'brunch' ? page.strip.top : page.gola;
+      var above = beside(words, at) || (at.scene === 'brunch' && !reduceMotion.matches) ? 1 : limit((at.y - page.radius - 4 - (words.bottom - y)) / 24);
+      var below = at.scene === 'brunch' && beside(page.strip, at) ? 1 : limit((next - y - at.y - page.radius - 4) / soft);
+      return above * below;
+    }
+
+    function moveSun(y, ease, fade) {
+      var goal = sunAt(y);
+      var r = page.radius;
+      if (reduceMotion.matches) { goal.y = page.sky * (goal.scene === 'brunch' ? 0.62 : 0.69); }
+      if (reduceMotion.matches && goal.scene === 'brunch') { goal.light *= smooth(page.brunch.top - 60, page.brunch.top - 20, y); }
+      goal.light *= room(goal, y, 110);
+      if (!spot || (spot.scene !== goal.scene && spot.light < 0.02)) { spot = goal; if (ease < 1) { spot.light = 0; } }
+      if (spot.scene !== goal.scene) { spot.light -= spot.light * fade; }     // let the old one fade first
+      else { spot.y += (goal.y - spot.y) * ease; spot.light += (goal.light - spot.light) * fade; }
+
+      // Last safeguard for fast scrolling: words always win
+      var light = spot.light * room(spot, y, 24);
+      if (spot.scene === 'brunch' && !reduceMotion.matches && !beside(page.brunchWords, spot)) {
+        spot.y = Math.max(spot.y, Math.min(page.sky * 0.92, page.brunchWords.bottom - y + r + 10));   // 0.92 = out of sight behind the hills
+      }
+      show(sun, light);
+      sun.style.transform = 'translate3d(' + spot.x.toFixed(1) + 'px,' + spot.y.toFixed(1) + 'px,0)';
+      return Math.abs(goal.y - spot.y) < 0.2 && Math.abs(goal.light - spot.light) < 0.003 && goal.scene === spot.scene;
+    }
+
+    function step(now) {
+      var y = window.scrollY;
+      var goal = timeAt(y);
+      var passed = Math.min(50, Math.max(0, now - last));
+      last = now;
+      var jump = time === null || reduceMotion.matches;
+      // Glide at the same pace on every phone, also on 120 Hz screens
+      time = jump ? goal : time + (goal - time) * (1 - Math.exp(-passed / 260));
       paint();
-      placeSun();
-      running = Math.abs(goal - time) > 0.0005;
+      var settled = moveSun(y, jump ? 1 : 1 - Math.exp(-passed / 300), jump ? 1 : 1 - Math.exp(-passed / 170));
+      running = !(settled && Math.abs(goal - time) < 0.0005);
       if (running) { requestAnimationFrame(step); }
     }
 
     function request() {
-      byId('site-header').classList.toggle('is-past-hero', byId('hero').getBoundingClientRect().bottom < window.innerHeight * 0.4);
-      if (!running) { running = true; requestAnimationFrame(step); }
+      byId('site-header').classList.toggle('is-past-hero', page.hero.bottom - window.scrollY < page.height * 0.4);
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
     }
+    function refresh() { measure(); request(); }
+
+    measure();
     window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', request);
-    window.addEventListener('load', request);
+    window.addEventListener('load', refresh);
+    // The address bar of a phone changes the height while scrolling: not a reason to measure again
+    window.addEventListener('resize', function () {
+      if (window.innerWidth !== page.width || Math.abs(window.innerHeight - page.height) > 160) { refresh(); }
+    });
+    if ('ResizeObserver' in window) { new ResizeObserver(refresh).observe(document.body); }
     request();
   }
 
@@ -643,7 +687,7 @@
 
   /* ---------------- START ---------------- */
   fillText();
-  fillSteps();
+  fillPoem();
   fillMemories();
   fillContact();
   initScroll();

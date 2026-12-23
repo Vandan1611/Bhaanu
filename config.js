@@ -21,7 +21,7 @@
     2. Contact
     3. Upcoming dates and times
     4. Shiraman and Vaalu scenes
-    5. Experience, little guests, dessert
+    5. Poem, dessert, little guests
     6. Memories
     7. Waitlist and booking
    ================================================================== */
@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
   nameGujarati: "ભાણું",                // shown with the name in the footer
   taglineGujarati: "વસુધૈવ કુટુમ્બકમ્",   // hero, under the name
   tagline: "The world is one family.",  // also in <title> and description at the top of index.html
-  claim: "New Jersey's first Kathiawadi Gujarati supper club",   // in Experience and in the footer
+  claim: "A Kathiawadi Gujarati supper club in New Jersey",   // footer
   host: "Baa",
   town: "[TOWN], NJ",
   welcome: "ભલે પધાર્યા",               // Gujarati greeting in the footer
@@ -88,7 +88,7 @@ window.SITE_CONFIG = {
   scenes: {
     when: "Every other weekend, Saturday & Sunday.",
     button: "Save a Khatlo for",        // followed by Shiraman or Vaalu
-    strip: "All vegetarian · Authentic Kathiawadi · 8 seats · No rush, stay as long as the conversation goes.",   // between the two scenes
+    strip: "Four khatlas · Two guests each · All vegetarian · No rush",   // between the two scenes
   },
 
   // Own picture instead of the drawn sky, for example "images/sunrise.jpg".
@@ -97,17 +97,16 @@ window.SITE_CONFIG = {
   VAALU_IMAGE: "",
 
 
-  /* ---------------- 5. EXPERIENCE, LITTLE GUESTS, DESSERT ---------------- */
-  experience: {
-    heading: "One Day at Our Home",     // [EDIT]
-    text: "A meal the way it's shared in Kathiawad: on woven cots, with flatbread made fresh in front of you.", // [EDIT]
-    // icon: "porch", "khatlo", "stove" or "gola"
-    steps: [
-      { icon: "porch", title: "Aavo, Beso", text: "Shoes off at the porch, a warm welcome, and straight to your khatlo." },
-      { icon: "khatlo", title: "Woven Cots", text: "Four cots, two guests each, facing each other across a wooden board." }, // [EDIT]
-      { icon: "stove", title: "Fresh off the Chulo", text: "{host} rolls every rotlo by hand and serves it hot, right beside you." },
-      { icon: "gola", title: "Dish Gola", text: "Shaved fresh to end the evening." },
+  /* ---------------- 5. POEM, DESSERT, LITTLE GUESTS ---------------- */
+  // Four short lines. On a wide screen they sit in pairs
+  poem: {
+    lines: [
+      "સૂરજ ઊગે શિરામણ,",
+      "સૂરજ ઢળે વાળુ,",
+      "વચ્ચે વાતોનો મેળો,",
+      "ખાટલે બેઠું ઘર આખું.",
     ],
+    english: "Shiraman at sunrise, vaalu at sunset, and in between a fair of conversations, the whole home on khatlas.",
   },
 
   littleGuests: {

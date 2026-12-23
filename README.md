@@ -36,7 +36,7 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 
 ### Drawings
 
-All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the divider, step icon and footer) and reused. `images/favicon.svg` is the browser tab icon.
+All drawings are thin line art. The khatlo is drawn once at the top of `index.html` (`#khatlo`, and `#khatlo-small` for the divider and footer) and reused. `images/favicon.svg` is the browser tab icon.
 
 Own pictures are optional: put the file in `images/` and its path in `SHIRAMAN_IMAGE` or `VAALU_IMAGE` in `config.js`. It replaces the drawn sky; the string lights stay on top. About 1600 px wide, under 500 KB, with a calm upper half where the words go.
 
@@ -90,7 +90,7 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The page is one day. Shiraman and Vaalu are full-height scenes over the same rolling hills: the sun comes up from the hills in the first and goes down behind them in the second. `placeSun` in `script.js` keeps it in the open space, never behind the words. Night with moon and stars follows at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
+The page is one day. Shiraman and Vaalu are full-height scenes over the same rolling hills: the sun comes up from the hills in the first and goes down behind them in the second. There is one sunrise and one sunset; `sunAt` in `script.js` sets where, and keeps the sun out from behind the words. Night with moon and stars follows at Dessert. The form and footer are light again. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
 
 ## Good to know
 

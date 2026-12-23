@@ -134,7 +134,7 @@ window.SITE_CONFIG = {
   },
   // The two seatings. "brunch" and "dinner" to the LEFT of the colons are
   // labels the site uses internally. Leave those as they are.
-  // The strip shows them as "શિરામણ · Brunch 8–11 AM"; the form uses the name.
+  // The strip shows them as "શિરામણ · Brunch · 8–11 AM"; the form uses the name.
   seatings: {
     brunch: { name: "Shiraman", gujarati: "શિરામણ", english: "Brunch", time: "8–11 AM" },
     dinner: { name: "Vaalu", gujarati: "વાળુ", english: "Dinner", time: "at sunset" },

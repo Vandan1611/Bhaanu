@@ -135,10 +135,10 @@
         config.story.clipNote ? make('p', { class: 'clip__note' }, config.story.clipNote) : null
       ]));
     });
-    // "શિરામણ · Brunch 8–11 AM | વાળુ · Dinner at sunset · Every other weekend"
+    // "શિરામણ · Brunch · 8–11 AM | વાળુ · Dinner · at sunset · Every other weekend"
     function seating(key) {
       var one = config.seatings[key];
-      return make('span', { class: 'strip__seat strip__seat--' + key }, [make('span', { lang: 'gu', style: 'display:inline' }, one.gujarati), ' · ' + display(one.english) + ' ' + display(one.time)]);
+      return make('span', { class: 'strip__seat strip__seat--' + key }, [make('span', { lang: 'gu', style: 'display:inline' }, one.gujarati), ' · ' + display(one.english) + ' · ' + display(one.time)]);
     }
     function mark(sign) { return make('span', { class: 'strip__mark' }, sign); }
     byId('strip-times').append(seating('brunch'), mark('\u2002|\u2002'), seating('dinner'), mark('\u2002·\u2002'), make('span', {}, config.story.when));

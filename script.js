@@ -89,6 +89,19 @@
     });
   }
 
+  function fillMemories() {
+    var photos = config.memories.photos;
+    byId('memories').hidden = byId('nav-memories').hidden = !photos.length;
+    photos.forEach(function (memory) {
+      byId('memories-list').append(make('li', { class: 'memory' }, [make('figure', {}, [
+        isPlaceholder(memory.photo)
+          ? make('div', { class: 'memory__empty' }, memory.photo || 'Photo')
+          : make('img', { src: memory.photo, alt: isPlaceholder(memory.alt) ? '' : memory.alt, width: 800, height: 800, loading: 'lazy', decoding: 'async' }),
+        memory.caption ? make('figcaption', {}, memory.caption) : null
+      ])]));
+    });
+  }
+
   // Descriptions and crops. The picture files themselves are named in index.html
   function fillPaintings() {
     var sunrise = config.paintings.sunrise;
@@ -166,7 +179,8 @@
 
 
   /* ---------------- 4. HEADER AND THE SKY ----------------
-     time = time of day: 0 sunrise, 0.5 noon, 1 sunset. Scrolling sets it
+     time = time of day: 0 sunrise, 0.5 noon, 1 sunset, 1.2 on is
+     night. Scrolling sets it
      and the sky glides after it. */
   function initScroll() {
     var style = byId('sky').style;
@@ -181,9 +195,9 @@
     function target() {
       var y = window.scrollY;
       function centered(id) { var box = byId(id).getBoundingClientRect(); return box.top + y + box.height / 2 - window.innerHeight / 2; }
-// Dawn in the hero, sunrise at Brunch, sunset at Dinner, last light at the end
+// Dawn in the hero, sunrise at Brunch, sunset at Dinner, night from Dessert on
       var stops = [[0, 0.02], [centered('brunch') - window.innerHeight * 0.35, 0.05], [centered('brunch') + window.innerHeight * 0.15, 0.11],
-        [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [root.scrollHeight - window.innerHeight, 1.02]];
+        [centered('dinner') - window.innerHeight * 0.15, 0.94], [centered('dinner') + window.innerHeight * 0.35, 0.97], [centered('dessert') - window.innerHeight * 0.3, 1.25], [root.scrollHeight - window.innerHeight, 1.4]];
       for (var i = 1; i < stops.length; i++) {
         if (y <= stops[i][0] || i === stops.length - 1) {
           var before = stops[i - 1];
@@ -197,6 +211,10 @@
       style.setProperty('--sun-x', (12 + 74 * shown).toFixed(2));
       style.setProperty('--sun-y', (76 - 58 * Math.sin(Math.PI * shown)).toFixed(2));
       style.setProperty('--day', (smooth(0.16, 0.4, time) * (1 - smooth(0.55, 0.8, time))).toFixed(3));
+      var night = smooth(1.02, 1.17, time);
+      style.setProperty('--night', night.toFixed(3));
+      style.setProperty('--moon', smooth(1.08, 1.3, time).toFixed(3));
+      root.classList.toggle('is-night', night > 0.45);   // light text
       style.setProperty('--evening', smooth(0.5, 0.84, time).toFixed(3));
     }
 
@@ -484,6 +502,7 @@
   /* ---------------- START ---------------- */
   fillText();
   fillSteps();
+  fillMemories();
   fillPaintings();
   fillContact();
   initScroll();

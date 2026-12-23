@@ -1,6 +1,6 @@
-# Khatlo
+# Bhaanu
 
-The website for Khatlo, a Kathiawadi supper club. One page, mobile-first. Plain HTML, CSS and JavaScript: no framework, no build step.
+The website for Bhaanu, a Kathiawadi supper club. One page, mobile-first. Plain HTML, CSS and JavaScript: no framework, no build step.
 
 | Phone | Desktop |
 |---|---|
@@ -49,6 +49,10 @@ The window is tall and narrow, so it shows only a slice of the sunrise. Choose w
 
 `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to the earlier design. The page no longer uses them.
 
+### Memories
+
+Photos on a string, set in section 6 of `config.js`. Square, about 800 × 800 px, under 200 KB. Ask guests before you publish photos of them.
+
 ### Colors
 
 White, off-white, beige, olive and sagwood brown are at the top of `styles.css`, with a few darker olive shades for readable text. 
@@ -59,7 +63,7 @@ Each seating in `config.js` is a pair: `gujarati` and `english`. The site shows 
 
 ### Waitlist or booking
 
-`WAITLIST_MODE` in `config.js` (section 6) decides what visitors see:
+`WAITLIST_MODE` in `config.js` (section 7) decides what visitors see:
 
 - `true`: "Save Me a Khatlo" buttons and a waitlist form. No date picker, no seat map.
 - `false`: "Book a Khatlo" buttons and the full booking flow with dates, seatings and seat map.
@@ -91,7 +95,7 @@ The site does not track live bookings. Every request needs a reply from you.
 
 ## The sky
 
-The background of the whole page is one day: first light in the hero, sunrise at Brunch, sunset at Dinner, last light in the footer. Scrolling moves the sun. Colors are `--morning`, `--daylight` and `--evening-light` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
+The background of the whole page is one day: first light in the hero, sunrise at Brunch, sunset at Dinner, then moon and stars from Dessert to the footer. Scrolling moves the sun. Colors are `--morning`, `--daylight`, `--evening-light` and `--night-sky` at the top of `styles.css`; the timing is the `stops` list in block 4 of `script.js`.
 
 ## Good to know
 
@@ -101,7 +105,7 @@ The background of the whole page is one day: first light in the hero, sunrise at
 
 ## Before launch
 
-- [ ] Both paintings added
+- [ ] Both paintings and the memory photos added
 - [ ] No `[` placeholders or `[EDIT]` marks left in `config.js`
 - [ ] Real WhatsApp number (the current one is for testing)
 - [ ] Web3Forms key added, and one test request received

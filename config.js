@@ -22,12 +22,14 @@
     3. Seatings, dates, times
     4. Paintings
     5. Experience, brunch, dinner, dessert
-    6. Waitlist and booking
+    6. Memories
+    7. Waitlist and booking
    ================================================================== */
 window.SITE_CONFIG = {
 
   /* ---------------- 1. BRAND ---------------- */
-  name: "Khatlo",
+  name: "Bhaanu",                       // also change it in <title> at the top of index.html
+  nameGujarati: "ભાણું",                // shown with the name in the hero and footer
   tagline: "Pull up a khatlo. {host}'s on the chulo.",
   claim: "New Jersey's first Kathiawadi Gujarati supper club",   // in Experience and in the footer
   host: "Ba",
@@ -104,7 +106,24 @@ window.SITE_CONFIG = {
   },
 
 
-  /* ---------------- 6. WAITLIST AND BOOKING ----------------
+  /* ---------------- 6. MEMORIES ----------------
+     Photos on a string, between Dessert and the waitlist. Square photos,
+     about 800 x 800 px, for example photo: "images/diwali-dinner.jpg".
+     caption = one short line. alt = a few words describing the photo.
+     Add or remove a line; 4 or 8 look best. No memories left = no section. */
+  memories: {
+    navLabel: "Memories",
+    heading: "Some of the Best {name} Memories",
+    photos: [
+      { photo: "[MEMORY_1_PHOTO]", alt: "[MEMORY_1_ALT]", caption: "[MEMORY_1_CAPTION]" },
+      { photo: "[MEMORY_2_PHOTO]", alt: "[MEMORY_2_ALT]", caption: "[MEMORY_2_CAPTION]" },
+      { photo: "[MEMORY_3_PHOTO]", alt: "[MEMORY_3_ALT]", caption: "[MEMORY_3_CAPTION]" },
+      { photo: "[MEMORY_4_PHOTO]", alt: "[MEMORY_4_ALT]", caption: "[MEMORY_4_CAPTION]" },
+    ],
+  },
+
+
+  /* ---------------- 7. WAITLIST AND BOOKING ----------------
      WAITLIST_MODE: true  = visitors join a waitlist (no dates, no seat map)
      WAITLIST_MODE: false = full booking with dates, seatings and seat map
      Buttons, heading, form and messages all switch with it.          */
@@ -122,7 +141,7 @@ window.SITE_CONFIG = {
     whatsappButton: "Join on WhatsApp",
     whatsappGreeting: "Hello! Please add me to the {name} waitlist.",
     thankYouTitle: "You're on the list!",
-    thankYouText: "We'll reach out before the next Khatlo weekend.",
+    thankYouText: "We'll reach out before the next {name} weekend.",
     againButton: "Add someone else",
   },
 

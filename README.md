@@ -41,7 +41,7 @@ Put videos in `videos/` and pictures in `images/`, then write their paths in `co
 | Setting | Where it shows |
 |---|---|
 | `HERO_VIDEO`, `HERO_POSTER` | Full-screen background at the top. Without a video the picture shows |
-| `STORY_CLIPS` | Three clips in Our Story. Without a clip: a beige frame with the caption |
+| `STORY_CLIPS` | Two clips side by side in Our Story. Without a clip: a beige frame with the caption |
 | `GATHERINGS` | The swipeable row of photos or clips. Hidden while the list is empty |
 
 What works well:
@@ -118,7 +118,7 @@ The site does not track live bookings. Every request needs a reply from you.
 - [ ] No `[` placeholders or `[EDIT]` marks left in `config.js`
 - [ ] Real WhatsApp number (the current one is for testing)
 - [ ] Web3Forms key added, and one test request received
-- [ ] Hero video and three story clips added, with posters
+- [ ] Real hero video and story clips in place of the painted ones, with posters
 - [ ] Town added to `config.js`
 - [ ] Gujarati words checked by a reader
 - [ ] Tried on a real iPhone and Android phone

@@ -77,12 +77,11 @@ window.SITE_CONFIG = {
 
 
   /* ---------------- 5. OUR STORY ----------------
-     Three short silent clips, each with a caption of 2 to 4 words.
-     Empty video and poster = a beige frame with the caption.            */
+     Two short silent clips side by side, each with a caption of 2 to 4
+     words. Empty video and poster = a beige frame with the caption.     */
   STORY_CLIPS: [
-    { video: "", poster: "", caption: "{host} pats the rotlo" },   // for example video: "videos/rotlo.mp4", poster: "images/rotlo.jpg"
-    { video: "", poster: "", caption: "Cha on the boil" },
-    { video: "", poster: "", caption: "Fresh ice for gola" },
+    { video: "videos/rotlo.mp4", poster: "images/rotlo.jpg", caption: "{host} pats the rotlo" },
+    { video: "videos/gola.mp4", poster: "images/gola.jpg", caption: "Fresh ice for gola" },
   ],
   story: {
     heading: "Our Story",

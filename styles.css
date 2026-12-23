@@ -67,8 +67,8 @@ button, input, select, textarea { color: inherit; font: inherit; }
 a { color: var(--olive); text-underline-offset: .25em; text-decoration-thickness: 1px; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
-.hero, .story, .clip + .clip, .gatherings, .book { scroll-snap-align: start; }
-section[id], .clip { scroll-margin-top: calc(var(--header-height) - 1px); }
+.hero, .story, .gatherings, .book { scroll-snap-align: start; }
+section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: fixed; z-index: 50; top: .5rem; left: .5rem; padding: .6rem 1rem; background: var(--olive); color: #fff; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -157,20 +157,20 @@ section[id], .clip { scroll-margin-top: calc(var(--header-height) - 1px); }
 
 
 /* ---------------- 6. OUR STORY, PAST GATHERINGS ---------------- */
-.story { --title: 5.5rem; background: var(--off-white); }
-.story__title { display: grid; place-items: end center; height: var(--title); padding-bottom: .75rem; text-align: center; }
-/* Phones: one clip fills the screen below the header. The first one shares it with the title */
-.clip { display: grid; grid-template-rows: 1fr auto; height: var(--below-header); padding: 1rem 1rem 0; }
-.clip:first-child { height: calc(var(--below-header) - var(--title)); padding-top: 0; }
-.clip .media { border: 1px solid var(--beige); border-radius: var(--radius); }
-.clip__caption { padding: .9rem 0 1.1rem; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.3; text-align: center; }
+.story { background: var(--off-white); }
+.story__title { padding: 1.75rem 1rem 1.1rem; text-align: center; }
+/* Two upright clips side by side, also on phones. Never so wide that they outgrow the screen */
+.story__clips { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: max(21.5rem, (var(--below-header) - 17rem) * 1.125); margin: 0 auto; padding: 0 .75rem; }
+.clip { display: grid; min-width: 0; }
+.clip .media { aspect-ratio: 9 / 16; border: 1px solid var(--beige); border-radius: var(--radius); }
+.clip__caption { padding: .6rem 0 1.1rem; font-family: var(--font-serif); font-size: clamp(1.05rem, 4.6vw, 1.5rem); line-height: 1.3; text-align: center; }
 /* No clip yet: the caption sits inside the beige frame */
 .clip--empty .media, .clip--empty .clip__caption { grid-area: 1 / 1 / 3 / 2; }
-.clip--empty .media { margin-bottom: 1rem; background: #F1EBE0; border-color: #DDD2C0; }
+.clip--empty .media { margin-bottom: 1.1rem; background: #F1EBE0; border-color: #DDD2C0; }
 .clip--empty .clip__caption { z-index: 1; display: grid; gap: .75rem; place-content: center; justify-items: center; }
 .clip__mark { width: 4.6rem; height: 3.1rem; }
 
-.strip { display: grid; gap: .8rem; padding: 2rem .75rem; background: #F1EBE0; text-align: center; }
+.strip { display: grid; gap: .5rem; padding: 1.25rem .75rem; background: #F1EBE0; text-align: center; }
 .strip__times span { display: block; font-size: 1.125rem; line-height: 1.7; }
 .strip__times .strip__mark { display: none; }   /* | and · only when it is one line */
 #strip-facts { color: var(--ink-soft); font-size: clamp(.75rem, 3.5vw, 1rem); }
@@ -318,12 +318,8 @@ section[id], .clip { scroll-margin-top: calc(var(--header-height) - 1px); }
   .hero__media::after { inset: 40% 0 0; background: linear-gradient(rgba(42, 37, 25, 0), rgba(42, 37, 25, .55) 45%, rgba(42, 37, 25, .88)); }
   .hero__media::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 9rem; background: linear-gradient(rgba(30, 22, 14, .55), rgba(30, 22, 14, 0)); }   /* behind the menu */
 
-  /* The three clips side by side */
-  .story { --title: 7rem; }
-  .story__clips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: var(--content-width); margin: 0 auto; padding: 0 var(--gutter); }
-  .clip, .clip:first-child { height: min(calc(var(--below-header) - var(--title) - 1rem), 38rem); padding: 0; }
-  .clip + .clip { scroll-snap-align: none; }
-  .strip { margin-top: 1.5rem; }
+  .story__title { padding-top: 2.25rem; }
+  .story__clips { gap: 1.5rem; }
   .reel { gap: 1.5rem; padding-inline: max(var(--gutter), (100vw - var(--content-width)) / 2); scroll-snap-type: x proximity; }
   .reel__frame { width: 24rem; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
 

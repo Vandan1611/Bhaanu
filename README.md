@@ -40,15 +40,15 @@ Put videos in `videos/` and pictures in `images/`, then write their paths in `co
 
 | Setting | Where it shows |
 |---|---|
-| `HERO_VIDEO`, `HERO_POSTER` | Full-screen background at the top. Without a video the picture shows |
-| `STORY_CLIPS` | Two clips side by side in Our Story. Without a clip: a beige frame with the caption |
-| `GATHERINGS` | The swipeable row of photos or clips. Hidden while the list is empty |
+| `HERO_VIDEO`, `HERO_POSTER` | Without a video: the cut-out scene on the page colour. With a video: full screen, white words on top |
+| `STORY_CLIPS` | Two clips side by side in Our Story, no text. Without a clip: a beige frame |
+| `GATHERINGS` | The swipeable row of photos or clips after the form. Empty frames while the list is empty |
 
 What works well:
 
 - **Format:** MP4 with H.264 video. iPhone recordings are often `.mov`/HEVC, so convert them.
 - **Length and size:** 5 to 12 seconds. Hero under 4 MB, other clips under 2 MB.
-- **Shape:** upright (9:16, 1080 × 1920 or 720 × 1280). For the hero keep the subject in the middle: wide screens cut off the top and bottom.
+- **Shape:** upright (9:16, 1080 × 1920 or 720 × 1280). For the hero keep the subject in the middle: wide screens cut off the top and bottom. The two painted story clips are 540 × 612; for upright videos change `--shape` in `styles.css` to `9 / 16`.
 - **Poster:** a still from the same video as JPG, under 200 KB. It shows while the video loads and always for visitors who ask for less motion.
 
 With [ffmpeg](https://ffmpeg.org) (or use the free app HandBrake with "Fast 720p30", no audio, "Web Optimized"):
@@ -62,7 +62,7 @@ Videos have no sound, load only when they are about a screen away and pause off 
 
 Ask guests before you publish pictures of them.
 
-`hero.jpg` is the painted scene in the hero until the video is ready. `hero-placeholder.jpg` is a spare: the khatlo drawing. `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
+`hero-cutout.webp` is the painted scene without its background, `hero.jpg` the original. The two story clips are painted on the page colour (`#FAF8F4`): if that colour changes, they need to be made again. `hero-placeholder.jpg` is a spare: the khatlo drawing. `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
 
 ### Colors
 

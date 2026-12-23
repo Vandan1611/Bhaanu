@@ -112,7 +112,16 @@
     return box;
   }
 
+  // A beige frame with the khatlo drawing, where a photo or clip is still missing
+  function emptyFrame() {
+    var box = make('div', { class: 'media media--empty' });
+    box.innerHTML = '<svg class="art" viewBox="0 0 118 80" aria-hidden="true" focusable="false"><use href="#khatlo-small"/></svg>';
+    return box;
+  }
+
+  // Without a video: the cut-out picture on the light page. With one: full screen with white words on it
   function fillHero() {
+    document.body.classList.toggle('hero-is-light', isPlaceholder(config.HERO_VIDEO));
     if (!isPlaceholder(config.HERO_POSTER) && byId('hero-poster').getAttribute('src') !== config.HERO_POSTER) { byId('hero-poster').src = config.HERO_POSTER; }
     addVideo(byId('hero-media'), config.HERO_VIDEO);
   }
@@ -120,9 +129,7 @@
   function fillStory() {
     config.STORY_CLIPS.forEach(function (clip) {
       var empty = isPlaceholder(clip.video) && isPlaceholder(clip.poster);
-      var caption = make('figcaption', { class: 'clip__caption' }, [make('span', {}, clip.caption)]);
-      if (empty) { caption.insertAdjacentHTML('afterbegin', '<svg class="clip__mark art" viewBox="0 0 118 80" aria-hidden="true" focusable="false"><use href="#khatlo-small"/></svg>'); }
-      byId('story-clips').append(make('figure', { class: 'clip' + (empty ? ' clip--empty' : '') }, [media(clip.poster, clip.video), caption]));
+      byId('story-clips').append(empty ? emptyFrame() : media(clip.poster, clip.video, display(clip.alt || '')));
     });
     // "શિરામણ · Brunch 8–11 AM | વાળુ · Dinner at sunset · Every other weekend"
     function seating(key) {
@@ -133,10 +140,15 @@
     byId('strip-times').append(seating('brunch'), mark('\u2002|\u2002'), seating('dinner'), mark('\u2002·\u2002'), make('span', {}, config.story.when));
   }
 
-  // Past gatherings: photos or clips. None yet = the section and its menu link stay hidden
+  // Past gatherings: photos or clips. None yet = three empty frames
   function fillGatherings() {
     var frames = config.GATHERINGS.filter(function (frame) { return !isPlaceholder(frame.photo || frame.poster || frame.video); });
-    byId('gatherings').hidden = byId('nav-gatherings').hidden = !frames.length;
+    byId('gatherings-empty').hidden = !!frames.length;
+    if (!frames.length) {
+      byId('gatherings-reel').classList.add('reel--empty');
+      byId('gatherings-reel').removeAttribute('tabindex');   // nothing to swipe yet
+      [1, 2, 3].forEach(function () { byId('gatherings-reel').append(make('li', { class: 'reel__frame', 'aria-hidden': 'true' }, [make('figure', {}, [emptyFrame()])])); });
+    }
     frames.forEach(function (frame) {
       byId('gatherings-reel').append(make('li', { class: 'reel__frame' }, [make('figure', {}, [
         media(frame.photo || frame.poster, frame.video, frame.alt),

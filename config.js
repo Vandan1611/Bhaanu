@@ -73,15 +73,16 @@ window.SITE_CONFIG = {
      Put the files in images/ or videos/ and write the path between the
      quotes. How to prepare a video: README.md, "Videos and photos".     */
   HERO_VIDEO: "",                                // for example "videos/hero.mp4". Empty = only the picture
-  HERO_POSTER: "images/hero.jpg",    // picture shown until the video plays
+  HERO_POSTER: "images/hero-cutout.webp",        // without a video: a picture with a transparent background.
+                                                 // With a video: a still from it, for example "images/hero-poster.jpg"
 
 
   /* ---------------- 5. OUR STORY ----------------
-     Two short silent clips side by side, each with a caption of 2 to 4
-     words. Empty video and poster = a beige frame with the caption.     */
+     Two short silent clips side by side, no text under them.
+     "alt" is only read aloud to blind visitors. No files = a beige frame. */
   STORY_CLIPS: [
-    { video: "videos/rotlo.mp4", poster: "images/rotlo.jpg", caption: "{host} pats the rotlo" },
-    { video: "videos/gola.mp4", poster: "images/gola.jpg", caption: "Fresh ice for gola" },
+    { video: "videos/rotlo.mp4", poster: "images/rotlo.jpg", alt: "{host} pats a rotlo between her hands" },
+    { video: "videos/gola.mp4", poster: "images/gola.jpg", alt: "Ice is shaved for gola" },
   ],
   story: {
     heading: "Our Story",
@@ -98,8 +99,9 @@ window.SITE_CONFIG = {
 
 
   /* ---------------- 6. PAST GATHERINGS ----------------
-     A row of large frames to swipe through. Hidden while the list is
-     empty. One line each, a photo or a silent clip, for example:
+     A row of large frames to swipe through. While the list is
+     empty, three empty frames show. One line each, a photo or a silent
+     clip, for example (the caption is optional):
        { photo: "images/feb-table.jpg", alt: "Guests on a khatlo", caption: "વાળુ · Feb 2027" },
        { video: "videos/feb.mp4", poster: "images/feb.jpg", caption: "વાળુ · Feb 2027" },
      Ask guests before you publish pictures of them.                     */
@@ -108,6 +110,7 @@ window.SITE_CONFIG = {
   gatherings: {
     navLabel: "Gatherings",
     heading: "Past Gatherings",
+    empty: "Photos coming soon",       // under the empty frames
   },
 
 

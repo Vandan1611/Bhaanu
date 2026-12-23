@@ -27,7 +27,7 @@
   <script src="script.js" defer></script>
 </head>
 
-<body id="top">
+<body id="top" class="hero-is-light">
   <a id="skip-link" class="skip-link" href="#main">Skip to content</a>
   <noscript><p class="notice-bar">Please turn on JavaScript to join the waitlist.</p></noscript>
 
@@ -47,8 +47,8 @@
     <a id="brand-link" class="brand" href="#top" data-text="name">Bhaanu</a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="#story" data-text="story.heading">Our Story</a>
-      <a id="nav-gatherings" hidden href="#gatherings" data-text="gatherings.navLabel">Gatherings</a>
       <a href="#book" data-text="active.navLabel">Waitlist</a>
+      <a id="nav-gatherings" href="#gatherings" data-text="gatherings.navLabel">Gatherings</a>
     </nav>
     <a id="header-book-button" class="button button--small" href="#book" data-text="active.button">Save Me a Khatlo</a>
   </header>
@@ -57,10 +57,10 @@
   <main id="main">
 
     <!-- ============================================================
-         2. HERO. HERO_VIDEO over HERO_POSTER, both from config.js
+         2. HERO. HERO_POSTER on the page colour, or HERO_VIDEO full screen, from config.js
          ============================================================ -->
     <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div id="hero-media" class="media hero__media"><img id="hero-poster" src="images/hero.jpg" alt="" width="756" height="1344" fetchpriority="high"></div>
+      <div id="hero-media" class="media hero__media"><img id="hero-poster" src="images/hero-cutout.webp" alt="" width="756" height="772" fetchpriority="high"></div>
       <div class="hero__copy">
         <h1 id="hero-title" class="hero__title" data-text="name">Bhaanu</h1>
         <p id="hero-tagline-gujarati" class="hero__motto" lang="gu" data-text="taglineGujarati">વસુધૈવ કુટુમ્બકમ્</p>
@@ -84,16 +84,7 @@
 
 
     <!-- ============================================================
-         4. PAST GATHERINGS. Hidden until GATHERINGS in config.js has entries
-         ============================================================ -->
-    <section id="gatherings" hidden class="gatherings" aria-labelledby="gatherings-title">
-      <h2 id="gatherings-title" class="section__title" data-text="gatherings.heading">Past Gatherings</h2>
-      <ul id="gatherings-reel" class="reel" tabindex="0" aria-labelledby="gatherings-title"><!-- from config.js --></ul>
-    </section>
-
-
-    <!-- ============================================================
-         5. WAITLIST / BOOKING
+         4. WAITLIST / BOOKING
          WAITLIST_MODE in config.js decides which one shows. Parts marked
          data-mode="booking" or data-mode="waitlist" are hidden in the other mode.
          ============================================================ -->
@@ -202,6 +193,16 @@
         </div>
         </div>
       </div>
+    </section>
+
+
+    <!-- ============================================================
+         5. PAST GATHERINGS. Photos from GATHERINGS in config.js, empty frames until there are some
+         ============================================================ -->
+    <section id="gatherings" class="gatherings" aria-labelledby="gatherings-title">
+      <h2 id="gatherings-title" class="section__title" data-text="gatherings.heading">Past Gatherings</h2>
+      <ul id="gatherings-reel" class="reel" tabindex="0" aria-labelledby="gatherings-title"><!-- from config.js --></ul>
+      <p id="gatherings-empty" class="gatherings__empty" hidden data-text="gatherings.empty"></p>
     </section>
 
 

@@ -11,7 +11,7 @@
     6. Waitlist and booking: checks and sending
     7. Thank-you gola
     8. Brunch and dinner bar, hero lights, fireflies
-    9. The thali
+    9. Today's bhaanu, the menu
    ================================================================== */
 (function () {
   'use strict';
@@ -621,7 +621,6 @@
         show();
         preselectSeating();
         refreshFireflies();
-        refreshThali();
       });
     });
     show();
@@ -696,7 +695,7 @@
     place();
   }
 
-  // Fireflies in the evening, behind the words of the hero and the seating strip
+  // Fireflies in the evening, behind the words of the hero, the seating strip and the menu
   var swarms = [];
   var firefliesRunning = false;
   var lastFrame = 0;
@@ -704,7 +703,7 @@
 
   function initFireflies() {
     if (reduceMotion.matches || !('IntersectionObserver' in window)) { return; }
-    [[byId('hero'), 9], [document.querySelector('.strip'), 5]].forEach(function (pair) {
+    [[byId('hero'), 9], [document.querySelector('.strip'), 5], [byId('menu'), 8]].forEach(function (pair) {
       var flies = [];
       for (var count = 0; count < pair[1]; count++) {
         flies.push({ dot: make('i', { class: 'firefly' }), x: Math.random(), y: Math.random(), angle: Math.random() * 6.28, phase: Math.random() * 6.28, pace: 0.5 + Math.random() * 0.5 });
@@ -760,130 +759,38 @@
   }
 
 
-  /* ---------------- 9. THE THALI ----------------
-     The section is four screens tall and its stage stays in place, so three
-     screens of scrolling move the dishes. A dish that has landed stays. */
-  var KATORI = '<circle cx="50" cy="50" r="48"/><circle class="w" cx="50" cy="50" r="42"/>';
-  var GANTHIYA = 'M14 28C26 14 36 38 48 24S70 12 84 26M10 48C24 34 36 60 50 44S76 36 90 50M18 68C30 54 42 80 54 64S74 60 84 72';
-  var THALI_ART = {
-    rotlo: '<path d="M50 3C77 2 97 22 97 50C98 77 78 97 51 97C23 98 3 78 3 50C2 23 22 3 50 3Z"/><path class="w" d="M50 9C73 8 91 27 91 50C92 73 74 91 51 91M32 30q5 -5 10 0q-5 5 -10 0M61 25q4 -3 8 1M66 51q6 -5 11 1q-6 5 -11 -1M41 59q5 -4 9 1M25 63q5 -4 9 0q-4 5 -9 0M55 75q6 -4 11 0M48 42q3 -3 7 0M20 45q3 -3 6 0"/>',
-    shaak: KATORI + '<path d="M28 40q8 -11 17 -2q2 11 -8 13q-11 0 -9 -11ZM54 28q11 -4 15 7q-2 10 -13 8q-8 -6 -2 -15ZM49 57q9 -8 17 1q1 11 -9 12q-10 -2 -8 -13ZM26 62q6 -5 12 1q0 9 -8 9q-7 -2 -4 -10Z"/><path class="w" d="M46 47q4 -4 8 0M70 48q4 4 3 9M42 78q5 3 10 1M46 24q3 -3 6 -1"/>',
-    kadhi: KATORI + '<path d="M24 50C28 28 62 24 72 42C78 58 52 68 45 56C41 48 51 43 57 49"/><path class="w" d="M56 74q8 -9 18 -5q-5 10 -18 5ZM56 74L70 70M30 68q3 3 6 3M38 32h.5M64 58h.5M32 58h.5"/>',
-    gor: KATORI + '<path d="M28 50L42 33L60 38L66 56L48 68L31 62ZM42 33L48 50L66 56M48 50L31 62"/><path class="w" d="M66 26q9 5 11 15M24 68q5 8 13 11"/>',
-    chhaas: '<circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="41"/><path class="w" d="M26 48q8 -7 16 0t16 0t16 0M38 64q6 -5 12 0t12 0M44 32l5 3M56 34l4 -4M34 38h.5M66 60l4 3"/>',
-    papad: '<path d="M50 4C60 1 66 9 75 10C86 12 86 23 92 31C99 40 93 47 96 56C98 67 88 71 84 80C79 90 69 87 60 94C51 99 43 92 33 92C22 91 20 81 12 75C3 68 8 59 4 50C1 40 10 35 13 26C17 15 27 17 35 9C40 4 44 6 50 4Z"/><g class="w"><circle cx="34" cy="34" r="5"/><circle cx="62" cy="28" r="4"/><circle cx="70" cy="54" r="6"/><circle cx="44" cy="60" r="4"/><circle cx="26" cy="62" r="3"/><circle cx="58" cy="76" r="4"/><path d="M48 44h.5M50 18h.5M80 38h.5M38 78h.5M20 46h.5M58 48h.5"/></g>',
-    onion: '<circle cx="33" cy="52" r="29"/><circle cx="33" cy="52" r="20"/><circle class="w" cx="33" cy="52" r="11"/><path d="M58 88C68 78 82 56 85 30C94 36 93 50 88 62C82 76 72 88 58 88ZM85 30C84 22 88 16 95 14"/>',
-    bhakri: '<path d="M48 4C73 4 91 22 91 47C91 72 72 90 48 90C23 90 5 71 5 47C5 22 23 4 48 4ZM92 40C99 72 76 98 46 96C38 96 30 93 24 86"/><path class="w" d="M30 28l6 4M46 22l6 4M62 28l6 4M22 46l6 4M41 42l6 4M59 46l6 4M75 43l5 4M31 63l6 4M50 61l6 4M67 65l5 4M45 77l6 3"/>',
-    cha: '<circle cx="50" cy="50" r="48"/><circle class="w" cx="50" cy="50" r="41"/><circle cx="48" cy="50" r="27"/><circle cx="48" cy="50" r="23"/><path d="M74 42C89 38 91 62 74 58"/><path class="w" d="M35 46q7 -5 13 0t13 0M39 56q5 -4 9 0t9 0"/>',
-    athanu: KATORI + '<path d="M27 43q11 -11 22 -2l-7 14q-11 0 -15 -12ZM53 53q11 -9 20 0q-5 13 -16 11ZM35 66q7 -7 14 2q-5 9 -14 -2Z"/><path class="w" d="M57 32q6 -4 11 2M60 42h.5M50 74h.5M30 58h.5M66 72l3 -2"/>',
-    dahi: KATORI + '<path d="M25 52C32 36 46 62 55 46C61 36 71 42 74 52"/><path class="w" d="M32 65q14 9 30 2M42 32q8 -4 15 0M66 62l3 2M36 44l2 -3"/>',
-    snack: '<path d="' + GANTHIYA + '"/><path transform="translate(0 8)" d="' + GANTHIYA + '"/><path d="M14 28q-5 4 0 8M84 26q5 4 0 8M10 48q-5 4 0 8M90 50q5 4 0 8M18 68q-5 4 0 8M84 72q5 4 0 8"/>'
-  };
-  // Waiting places at the left (0) and right (1) screen edge, y as part of the thali's height
-  var EDGES = [[0, 1], [1, 0], [0, 0], [1, 0.3], [0, 0.3], [1, 1], [0, 0.62], [1, 0.62]];
-  var FIRST_FLIGHT = 0.03;   // part of the pinned scroll before the first dish moves
-  var LAST_LANDING = 0.86;   // and where the last one lands
-  var thaliSets = {};
-  var thaliFurthest = 0;     // furthest scroll so far: what has landed stays
-  var thaliPlace = null;     // sizes, measured again on resize
-  var captionTimer;
-
-  function lineArt(content, className) {
-    return '<svg class="art ' + className + '" viewBox="0 0 100 100" aria-hidden="true" focusable="false">' + content + '</svg>';
-  }
-
-  function buildThali(key) {
-    var items = config.THALI_ITEMS[key];
-    var bowls = items.filter(function (item) { return item.katori; }).map(function (item) {
-      return '<circle cx="' + item.x + '" cy="' + item.y + '" r="' + item.size * 0.48 + '"/><circle class="w" cx="' + item.x + '" cy="' + item.y + '" r="' + item.size * 0.42 + '"/>';
-    }).join('');
-    var set = make('div', { class: 'thali__set', role: 'img', 'aria-label': 'Thali with ' + items.map(function (item) { return display(item.name); }).join(', ') });
-    set.innerHTML = lineArt('<circle cx="50" cy="50" r="49.5"/><circle cx="50" cy="50" r="47.5"/><circle class="w" cx="50" cy="50" r="44"/>' + bowls, 'thali__base');
-    var dishes = items.map(function (item) {
-      var inner = make('div', { class: 'dish__art' });
-      if (isPlaceholder(item.image)) { inner.innerHTML = lineArt(THALI_ART[item.art] || KATORI, ''); }
-      else { inner.append(make('img', { src: item.image, alt: '', decoding: 'async' })); }
-      var element = make('div', { class: 'dish', style: 'left:' + (item.x - item.size / 2) + '%;top:' + (item.y - item.size / 2) + '%;width:' + item.size + '%' }, [inner]);
-      set.append(element);
-      return { item: item, element: element, landed: false };
-    });
-    byId('thali-plate').append(set);
-    thaliSets[key] = { element: set, dishes: dishes };
-  }
-
-  function measureThali() {
-    var plate = byId('thali-plate');
-    var section = byId('thali');
-    thaliPlace = { size: plate.offsetWidth, screen: byId('thali-stage').offsetWidth, scroll: section.offsetHeight - byId('thali-stage').offsetHeight };
-  }
-
-  function showCaption(text) {
-    var caption = byId('thali-caption');
-    if (caption.dataset.now === text) { return; }
-    caption.dataset.now = text;
-    clearTimeout(captionTimer);
-    caption.classList.remove('is-shown');
-    captionTimer = setTimeout(function () { caption.textContent = text; caption.classList.toggle('is-shown', !!text); }, 200);
-  }
-
-  function refreshThali() {
-    var key = isEvening() ? 'dinner' : 'brunch';
-    if (!thaliSets[key]) { return; }
-    Object.keys(thaliSets).forEach(function (other) {
-      thaliSets[other].element.classList.toggle('is-active', other === key);
-      if (other === key) { thaliSets[other].element.removeAttribute('aria-hidden'); } else { thaliSets[other].element.setAttribute('aria-hidden', 'true'); }
-    });
-    var dishes = thaliSets[key].dishes;
-    if (reduceMotion.matches) {   // everything at once, nothing pinned
-      dishes.forEach(function (dish) { dish.element.classList.add('is-landed'); dish.element.style.transform = ''; });
-      byId('thali-caption').textContent = dishes.map(function (dish) { return display(dish.item.caption); }).join(' ');
-      byId('thali-caption').classList.add('is-shown');
-      byId('thali').classList.add('is-ready');
-      return;
+  /* ---------------- 9. TODAY'S BHAANU, THE MENU ----------------
+     Both menus are on the card. styles.css shows the one of the current mode. */
+  function initMenu() {
+    var card = byId('menu-card');
+    var popup = byId('menu-photo');
+    function openPhoto(dish) {
+      byId('menu-photo-image').src = dish.image;
+      byId('menu-photo-name').textContent = dish.gujarati + ' · ' + display(dish.english);
+      popup.showModal();
     }
-    var progress = Math.min(1, Math.max(0, -byId('thali').getBoundingClientRect().top / thaliPlace.scroll));
-    thaliFurthest = Math.max(thaliFurthest, progress);
-    var slot = (LAST_LANDING - FIRST_FLIGHT) / dishes.length;
-    var latest = null;
-    dishes.forEach(function (dish, index) {
-      function flown(at) { return Math.min(1, Math.max(0, (at - FIRST_FLIGHT - slot * index) / slot)); }
-      if (!dish.landed && flown(thaliFurthest) >= 1) {
-        dish.landed = true;
-        dish.element.style.transform = '';
-        dish.element.classList.add('is-landed');
-      }
-      if (dish.landed) { latest = dish; return; }
-      var time = flown(progress);
-      var left = 1 - time * time * (3 - 2 * time);   // 1 = waiting at the edge, 0 = landed
-      var item = dish.item;
-      var width = item.size / 100 * thaliPlace.size;
-      var edge = EDGES[index % EDGES.length];
-      var startX = (edge[0] ? thaliPlace.screen + width * 0.1 : -width * 0.1) - (thaliPlace.screen - thaliPlace.size) / 2 - item.x / 100 * thaliPlace.size;
-      var startY = (edge[1] - item.y / 100) * thaliPlace.size;
-      var bend = 2 * left * (1 - left) * thaliPlace.size * 0.22;   // lifts the middle of the path into a curve
-      dish.element.style.transform = 'translate3d(' + (startX * left).toFixed(1) + 'px,' + (startY * left - bend).toFixed(1) + 'px,0) rotate(' + ((edge[0] ? 10 : -10) * left).toFixed(2) + 'deg)';
+    ['brunch', 'dinner'].forEach(function (key) {
+      card.append(make('ul', { class: 'menu__list menu__list--' + key }, config.MENU[key].map(function (dish, index) {
+        var words = [make('span', { class: 'menu__gu', lang: 'gu' }, dish.gujarati), make('span', { class: 'menu__en' }, dish.english)];
+        var tappable = !isPlaceholder(dish.image) && popup.showModal;
+        if (tappable) {
+          words = [make('button', { type: 'button', class: 'menu__dish' }, words)];
+          words[0].addEventListener('click', function () { openPhoto(dish); });
+        }
+        return make('li', { style: '--place: ' + index }, words);
+      })));
     });
-    showCaption(latest ? display(latest.item.caption) : '');
-    byId('thali').classList.toggle('is-ready', dishes.every(function (dish) { return dish.landed; }));
-  }
+    byId('menu-photo-close').addEventListener('click', function () { popup.close(); });
+    popup.addEventListener('click', function (event) { if (event.target === popup) { popup.close(); } });   // a tap beside the photo
 
-  function initThali() {
-    ['brunch', 'dinner'].forEach(buildThali);
-    byId('thali-plate').insertAdjacentHTML('beforeend', '<svg class="thali__steam art" viewBox="0 0 100 60" aria-hidden="true" focusable="false"><path d="M30 56C22 44 38 36 30 24S34 10 32 4"/><path d="M50 58C42 46 58 36 50 22S54 8 52 2"/><path d="M70 56C62 44 78 36 70 24S74 10 72 4"/></svg>');
-    byId('thali-book').addEventListener('click', function () {   // the form opens with the seating of this thali
-      byId(isEvening() ? 'prefer-dinner' : 'prefer-brunch').checked = true;
-      refreshSeatsLeft();
-    });
-    if (!reduceMotion.matches) {
-      byId('thali').classList.add('is-pinned');
-      measureThali();
-      var waiting = false;
-      window.addEventListener('scroll', function () {
-        if (!waiting) { waiting = true; requestAnimationFrame(function () { waiting = false; refreshThali(); }); }
-      }, { passive: true });
-      window.addEventListener('resize', function () { measureThali(); refreshThali(); });
-    }
-    refreshThali();
+    // The dishes appear one by one when the card comes into view
+    if (!('IntersectionObserver' in window)) { card.classList.add('is-written'); return; }
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (entry) { return entry.isIntersecting; })) { return; }
+      seen.disconnect();
+      card.classList.add('is-written');
+    }, { threshold: 0.2 });
+    seen.observe(card);
   }
 
 
@@ -898,7 +805,7 @@
   initBooking();
   initGola();
   initTimeSwitch();
-  initThali();
+  initMenu();
   initHeroLights();
   initFireflies();
   byId('footer-year').textContent = new Date().getFullYear();

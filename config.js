@@ -73,8 +73,7 @@ window.SITE_CONFIG = {
      Put the files in images/ or videos/ and write the path between the
      quotes. How to prepare a video: README.md, "Videos and photos".     */
   HERO_VIDEO: "",                                // for example "videos/hero.mp4". Empty = only the picture
-  HERO_POSTER: "images/hero-cutout.webp",        // without a video: a picture with a transparent background.
-                                                 // With a video: a still from it, for example "images/hero-poster.jpg"
+  HERO_POSTER: "images/hero.jpg",    // picture shown until the video plays
 
 
   /* ---------------- 5. OUR STORY ----------------

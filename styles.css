@@ -154,21 +154,14 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 .hero__motto { margin-top: .4rem; font-family: var(--font-gujarati); font-size: clamp(1.7rem, 7vw, 2.4rem); line-height: 1.3; }
 .hero__tagline { margin-top: .3rem; font-size: 1.125rem; line-height: 1.45; text-wrap: balance; }
 .hero__button { margin-top: clamp(.8rem, 2svh, 1.5rem); }
-/* Without a video: words on the page colour, the cut-out scene below them */
-.hero-is-light .hero { grid-template-rows: auto minmax(0, 1fr); gap: 1.25rem; height: var(--screen); min-height: 30rem; padding: clamp(1.25rem, 5svh, 3.5rem) 0 .75rem; background: var(--off-white); color: var(--ink); }
-.hero-is-light .hero__copy { padding: 0 var(--gutter); }
-.hero-is-light .hero__media { position: relative; z-index: auto; inset: auto; order: 1; align-self: stretch; }
-.hero-is-light .hero__media img { object-fit: contain; object-position: 50% 50%; }
-.hero-is-light .hero__media::before, .hero-is-light .hero__media::after { content: none; }
 
 
 /* ---------------- 6. OUR STORY, PAST GATHERINGS ---------------- */
 .story { background: var(--off-white); }
 .story__title { padding: 1.75rem 1rem 1.1rem; text-align: center; }
-/* Two clips side by side, also on phones. They have the page colour as background, so no frame.
-   For upright videos change the shape to 9 / 16 */
-.story__clips { --shape: 540 / 612; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; max-width: max(24rem, (var(--below-header) - 17rem) * 1.7); margin: 0 auto; padding: 0 .5rem 1.5rem; }
-.story__clips .media { aspect-ratio: var(--shape); background: none; }
+/* Two clips side by side, also on phones. Never so wide that they outgrow the screen */
+.story__clips { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: max(21.5rem, (var(--below-header) - 17rem) * 1.125); margin: 0 auto; padding: 0 .75rem 1.5rem; }
+.story__clips .media { aspect-ratio: 9 / 16; border: 1px solid var(--beige); border-radius: var(--radius); }
 .media.media--empty { display: grid; place-items: center; background: #F1EBE0; }
 .media--empty .art { width: 4.6rem; height: 3.1rem; }
 
@@ -327,9 +320,6 @@ section[id] { scroll-margin-top: calc(var(--header-height) - 1px); }
 
   .story__title { padding-top: 2.25rem; }
   .story__clips { gap: 1.5rem; }
-  .hero-is-light .hero { grid-template: minmax(0, 1fr) / 5fr 7fr; gap: 2rem; align-items: center; padding: 5rem max(var(--gutter), (100vw - 80rem) / 2) 2rem; }
-  .hero-is-light .hero__copy { padding: 0; }
-  .hero-is-light .site-header:not(.is-past-hero) .site-nav a { color: var(--ink); }
   .reel { gap: 1.5rem; padding-inline: max(var(--gutter), (100vw - var(--content-width)) / 2); scroll-snap-type: x proximity; }
   .reel__frame { width: 24rem; scroll-snap-align: start; scroll-margin-left: var(--gutter); }
 

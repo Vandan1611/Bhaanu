@@ -119,9 +119,7 @@
     return box;
   }
 
-  // Without a video: the cut-out picture on the light page. With one: full screen with white words on it
   function fillHero() {
-    document.body.classList.toggle('hero-is-light', isPlaceholder(config.HERO_VIDEO));
     if (!isPlaceholder(config.HERO_POSTER) && byId('hero-poster').getAttribute('src') !== config.HERO_POSTER) { byId('hero-poster').src = config.HERO_POSTER; }
     addVideo(byId('hero-media'), config.HERO_VIDEO);
   }

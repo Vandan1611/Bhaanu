@@ -59,8 +59,8 @@
 }
 
 
-/* Dinner: lavender. The Dinner side of the switch */
-:root[data-time="evening"] { --tint: #ECE6F4; --accent: #9C8BC0; --accent-text: #5E4F86; --button: #7D6BAA; --button-hover: #6C5B98; --button-text: #FFFFFF; --footer: #5E4F86; }
+/* Dinner: terracotta. The Dinner side of the switch */
+:root[data-time="evening"] { --tint: #F8E4DB; --accent: #CF8A74; --accent-text: #963F2B; --button: #B5533C; --button-hover: #9F4631; --button-text: #FFFFFF; --footer: #7A3325; }
 
 /* Registered as colors so they can fade. Older browsers switch at once */
 @property --tint { syntax: "<color>"; inherits: true; initial-value: #FCE9C4; }

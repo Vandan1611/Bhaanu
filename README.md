@@ -67,7 +67,7 @@ Ask guests before you publish pictures of them.
 
 ### Colors
 
-Ivory, kansa gold, emerald (brunch) and velvet red (dinner) are at the top of `styles.css`. `--mode` is the color that changes with the switch. The beads, mirrors and motifs are small drawings in the same place; `script.js` section 10 hangs them up.
+White, off-white, beige, olive and sagwood brown are at the top of `styles.css`, with a few darker olive shades for readable text. 
 
 ### Rename the seatings
 

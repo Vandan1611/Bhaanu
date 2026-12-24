@@ -12,7 +12,6 @@
     7. Thank-you gola
     8. Brunch and dinner bar, hero lights, fireflies, butterflies
     9. Today's bhaanu, the menu
-   10. Mirrors, beads, toran, stitches
    ================================================================== */
 (function () {
   'use strict';
@@ -1070,147 +1069,6 @@
   }
 
 
-  /* ---------------- 10. MIRRORS, BEADS, TORAN, STITCHES ----------------
-     Decoration only. The drawings are at the top of styles.css. */
-  var hangings = [];      // rows of beads
-  var glints = [];        // lights behind the mirrors
-  var toran = null;
-  var clothFrame = 0;
-  var clothRunning = false;
-  var lean = 0;           // how far the beads lean now, in degrees
-  var leanSpeed = 0;
-  var leans = [];         // the last moments, newest first: each strand follows a little later
-  var lastCloth = 0;
-  var lastScroll = 0;
-  var clothTick = 0;
-  var frameTime = 1 / 60;
-
-  function decoration(tag, name, content) { return make(tag, { class: name, 'aria-hidden': 'true' }, content); }
-
-  function mirrors(name) {
-    var light = make('i');
-    glints.push({ light: light, visible: false });
-    return decoration('div', 'mirrors' + (name ? ' ' + name : ''), [make('div', { class: 'mirrors__glint' }, [light])]);
-  }
-
-  // edge: how far down each strand starts, for a place between 0 and 1. Only the toran has one
-  function latkan(name, edge) {
-    var box = decoration('div', 'latkan' + (name ? ' latkan--' + name : ''));
-    hangings.push({ box: box, name: name || '', edge: edge, strands: [], visible: false });
-    return box;
-  }
-
-  function fillStrands() {
-    hangings.forEach(function (row) {
-      var step = window.innerWidth > 900 && !row.name ? 30 : 10;
-      var count = Math.floor(row.box.clientWidth / step);
-      if (count === row.strands.length && !row.edge) { return; }
-      while (row.strands.length < count) { var strand = make('i'); row.box.append(strand); row.strands.push(strand); }
-      while (row.strands.length > count) { row.strands.pop().remove(); }
-      if (row.edge) { row.strands.forEach(function (strand, index) { strand.style.marginTop = (row.edge((index + 0.5) / count) * row.box.clientHeight - 2).toFixed(1) + 'px'; }); }
-    });
-  }
-
-  // Four soft points along the lower edge
-  var POINTS = 4;
-  function toranEdge(place) { var toPoint = 1 - Math.abs((place * POINTS) % 1 - 0.5) * 2; return 0.7 + 0.29 * Math.pow(toPoint, 2.1); }
-  function makeToran() {
-    var edge = '';
-    for (var point = 0; point < POINTS; point++) { edge += (point ? '' : 'M0 70') + 'c20 2 40 14 50 29c10 -15 30 -27 50 -29'; }
-    var box = decoration('div', 'toran');
-    box.innerHTML = '<svg viewBox="0 0 400 100" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="toran-sheen" x2="1" y2=".4"><stop stop-color="#000" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".55" stop-color="#000" stop-opacity=".08"/><stop offset=".78" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient></defs>' +
-      '<path class="toran__cloth" d="' + edge + 'V0H0Z"/><path fill="url(#toran-sheen)" d="' + edge + 'V0H0Z"/><path class="toran__stitch" transform="translate(0 -5)" d="' + edge + '"/></svg>';
-    box.append(mirrors(), latkan('deep', toranEdge));
-    return box;
-  }
-
-  function initCloth() {
-    toran = makeToran();
-    byId('hero').prepend(toran);
-    byId('hero').insertBefore(byId('hero-media'), toran);
-    byId('site-header').append(latkan());
-    document.querySelectorAll('.mirror-band').forEach(function (band) { band.append(make('div', { class: 'mirror-band__cloth' }, [mirrors()]), latkan()); });
-    ['hero-book-button', 'send-request'].forEach(function (id) {
-      var button = byId(id);
-      var holder = make('div', { class: 'with-latkan' });
-      button.replaceWith(holder);
-      holder.append(button, latkan('short'));
-    });
-    byId('menu-card').append(decoration('div', 'meena'), mirrors(), mirrors('mirrors--bottom'), latkan());
-    byId('site-footer').prepend(decoration('div', 'meena'), decoration('div', 'site-footer__edge', [mirrors(), latkan()]));
-
-    // Stitches under the headings
-    var headings = Array.from(document.querySelectorAll('.section__title')).concat(document.querySelector('.menu__english'));
-    headings.forEach(function (heading) { heading.append(decoration('span', 'stitch')); });
-    fillStrands();
-    window.addEventListener('resize', fillStrands);
-    if (!('IntersectionObserver' in window)) { headings.forEach(function (heading) { heading.classList.add('is-stitched'); }); return; }
-    var drawn = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { if (entry.isIntersecting) { drawn.unobserve(entry.target); entry.target.classList.add('is-stitched'); } });
-    }, { threshold: 0.6 });
-    headings.forEach(function (heading) { drawn.observe(heading); });
-
-    if (reduceMotion.matches) { return; }
-    // Only what is on the screen moves
-    var onView = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        hangings.concat(glints).forEach(function (piece) { if ((piece.box || piece.light.parentElement) === entry.target) { piece.visible = entry.isIntersecting; } });
-      });
-      refreshCloth();
-    });
-    hangings.forEach(function (row) { onView.observe(row.box); });
-    glints.forEach(function (glint) { onView.observe(glint.light.parentElement); });
-    document.addEventListener('visibilitychange', refreshCloth);
-    lastScroll = window.scrollY;
-    leanSpeed = 45;   // the toran sways when the page opens
-  }
-
-  function refreshCloth() {
-    var run = !document.hidden && hangings.concat(glints).some(function (piece) { return piece.visible; });
-    if (run && !clothRunning) { lastCloth = performance.now(); lastScroll = window.scrollY; cancelAnimationFrame(clothFrame); clothFrame = requestAnimationFrame(moveCloth); }
-    clothRunning = run;
-  }
-
-  function moveCloth(now) {
-    if (!clothRunning) { return; }
-    clothFrame = requestAnimationFrame(moveCloth);
-    var seconds = Math.min(0.04, Math.max(0.004, (now - lastCloth) / 1000));
-    lastCloth = now;
-    frameTime += (seconds - frameTime) * 0.1;
-    var scrolled = window.scrollY - lastScroll;
-    lastScroll = window.scrollY;
-
-    // A spring: scrolling pushes the beads, then they swing back
-    var push = Math.max(-9, Math.min(9, scrolled / seconds * 0.005));
-    leanSpeed += ((push - lean) * 75 - leanSpeed * 6) * seconds;
-    lean += leanSpeed * seconds;
-    leans.unshift(lean);
-    if (leans.length > 90) { leans.pop(); }
-
-    clothTick++;
-    var still = !scrolled && Math.abs(lean) < 0.05 && Math.abs(leanSpeed) < 0.3;
-    if (still && clothTick % 3) { return; }   // only the breeze: fewer steps are enough
-    var breeze = now / 1000;
-    var pastHero = byId('site-header').classList.contains('is-past-hero');
-    hangings.forEach(function (row) {
-      if (!row.visible || (row.box.parentElement === byId('site-header') && !pastHero)) { return; }
-      row.strands.forEach(function (strand, index) {
-        var late = Math.min(leans.length - 1, Math.round(index * 0.012 / frameTime));
-        strand.style.transform = 'skewX(' + (leans[late] + 1.3 * Math.sin(breeze * 1.2 - index * 0.35)).toFixed(2) + 'deg)';
-      });
-    });
-    if (toran && hangings[0].visible) { toran.style.transform = 'skewX(' + (lean * 0.4 + 0.5 * Math.sin(breeze * 0.8)).toFixed(2) + 'deg)'; }
-
-    // The light crosses the mirrors from left to right while they pass the screen
-    glints.forEach(function (glint) {
-      if (!glint.visible || (!scrolled && glint.placed)) { return; }
-      glint.placed = true;
-      var way = 1 - glint.light.parentElement.getBoundingClientRect().top / window.innerHeight;
-      glint.light.style.transform = 'translateX(' + (way * 520 - 130).toFixed(1) + '%)';
-    });
-  }
-
-
   /* ---------------- START ---------------- */
   fillText();
   fillHero();
@@ -1226,6 +1084,5 @@
   initHeroLights();
   initFireflies();
   initButterflies();
-  initCloth();
   byId('footer-year').textContent = new Date().getFullYear();
 })();

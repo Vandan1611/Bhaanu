@@ -76,14 +76,6 @@ window.SITE_CONFIG = {
   HERO_POSTER: "images/hero.jpg",    // picture shown until the video plays
 
 
-  // Lights that glow in the hero: in evening mode, and one by one while scrolling.
-  // Position in % of the whole picture or video: x from the left, y from the top.
-  HERO_LIGHT_SPOTS: [
-    { x: 8.5, y: 14.5 }, { x: 22, y: 19.5 }, { x: 32.7, y: 22.3 }, { x: 43.1, y: 24.7 }, { x: 53.4, y: 26.3 },
-    { x: 63.6, y: 27.4 }, { x: 72.2, y: 27.8 }, { x: 79.6, y: 27.7 }, { x: 86.5, y: 27.1 }, { x: 98.1, y: 27.7 },
-  ],
-
-
   /* ---------------- TODAY'S BHAANU, THE MENU ----------------
      One line per dish. image = "" is fine. With a photo, for example
      "images/rotlo-top.jpg", tapping the dish shows it.                 */
@@ -94,6 +86,7 @@ window.SITE_CONFIG = {
       { gujarati: "ખીચડી કઢી", english: "Khichdi & kadhi", image: "" },
       { gujarati: "છાશ", english: "Chhaas", image: "" },
       { gujarati: "ડુંગળી મરચાં & પાપડ", english: "Onion & chilli & papad", image: "" },
+      { gujarati: "કુંભણિયા ભજીયા", english: "Kumbhaniya bhajiya", image: "" },
       { gujarati: "ફરસાણ", english: "Farsan", image: "" },
       { gujarati: "મીઠાઈ", english: "Mithai", image: "" },
     ],
@@ -107,28 +100,23 @@ window.SITE_CONFIG = {
   },
   menu: {
     title: "ભાણું",
-    english: "What we serve",
+    english: "What we serve",           // small line above the title
     note: "Menu changes with the season.",
   },
   timeBarNote: "Two ways to visit. Tap to see each.",   // under the Brunch / Dinner switch
 
 
-  /* ---------------- BUTTERFLIES (brunch only) ----------------
-     One transparent PNG with the wing positions side by side, all the same
-     size, head to the left, with the soft shadow already in the picture. frames = how many positions. image: "" = none.  */
-  BUTTERFLIES: { image: "images/butterflies/butterfly-frames.png", frames: 8 },
-
-
   /* ---------------- 5. OUR STORY ----------------
-     Two short silent clips side by side, no text under them.
-     "alt" is only read aloud to blind visitors. No files = a beige frame. */
+     Two short silent clips side by side, a small caption below.
+     "alt" is only read aloud to blind visitors. No files = an empty frame. */
   STORY_CLIPS: [
     { video: "videos/rotlo.mp4", poster: "images/rotlo.jpg", alt: "{host} pats a rotlo between her hands" },
     { video: "videos/gola.mp4", poster: "images/gola.jpg", alt: "Ice is shaved for gola" },
   ],
   story: {
-    heading: "Our Story",
-    clipNote: "Real video coming soon",   // written on both clips. "" = no text
+    label: "Our Story",                 // small gold line above the heading. Every section has one
+    heading: "A Kathiawadi Gujarati supper club in New Jersey",
+    clipNote: "Real video coming soon",   // under both clips. "" = no text
     when: "Every other weekend",        // last part of the strip under the clips
     facts: "Four khatlas · Two guests each · All vegetarian · No rush",
   },
@@ -151,7 +139,7 @@ window.SITE_CONFIG = {
   GATHERINGS: [
   ],
   gatherings: {
-    navLabel: "Gatherings",
+    label: "Every other weekend",
     heading: "Past Gatherings",
     empty: "Photos coming soon",       // under the empty frames
   },
@@ -176,9 +164,9 @@ window.SITE_CONFIG = {
 
   // Used while WAITLIST_MODE is true
   waitlist: {
-    navLabel: "Waitlist",
-    button: "Save Me a Khatlo",         // header and hero buttons
-    buttonShort: "Save a Khatlo",       // header button on phones
+    label: "Waitlist",
+    button: "Save Me a Khatlo",         // hero button
+    buttonShort: "Save a Khatlo",       // header link
     heading: "Save Me a Khatlo",
     text: "8 seats per seating. Tell us when, and we'll reach out with details and pricing.",
     eitherSeating: "Either",            // third choice under "Seating"
@@ -195,7 +183,7 @@ window.SITE_CONFIG = {
 
   // Used while WAITLIST_MODE is false
   booking: {
-    navLabel: "Book",
+    label: "Book",
     button: "Book a Khatlo",
     buttonShort: "Book a Khatlo",
     heading: "Book a Khatlo",
@@ -217,7 +205,7 @@ window.SITE_CONFIG = {
 
   /* ---------------- 8. QUESTIONS (below the form) ----------------
      One block per question. Add, remove or reorder them freely.     */
-  faq: { heading: "Good to Know" },
+  faq: { label: "Questions", heading: "Good to Know" },
   FAQ: [
     { question: "Can I bring kids?",
       answer: "Kids of all ages are welcome. A cradle, baby gear and toys are here if you need them, and kids' activities are available if you ask a day ahead." },

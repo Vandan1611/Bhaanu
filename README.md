@@ -28,7 +28,7 @@ One exception: the `<title>` and `<meta name="description">` at the top of `inde
 | File | What it is |
 |---|---|
 | `config.js` | All text, contact details, pictures, form wording, sold-out seatings |
-| `index.html` | Page structure and the line art |
+| `index.html` | Page structure |
 | `styles.css` | Look. Colors, fonts and spacing are at the top, in block 1 |
 | `script.js` | Videos, waitlist, booking |
 | `google-sheet/bookings.gs` | Script for the Google Sheet that keeps the bookings |
@@ -42,7 +42,7 @@ Put videos in `videos/` and pictures in `images/`, then write their paths in `co
 | Setting | Where it shows |
 |---|---|
 | `HERO_VIDEO`, `HERO_POSTER` | Full-screen background at the top. Without a video the picture shows |
-| `STORY_CLIPS` | Two clips side by side in Our Story, no text. Without a clip: a beige frame |
+| `STORY_CLIPS` | Two clips side by side in Our Story, with a small caption below. Without a clip: an empty frame |
 | `GATHERINGS` | The swipeable row of photos or clips after the form. Empty frames while the list is empty |
 
 What works well:
@@ -63,11 +63,11 @@ Videos have no sound, load only when they are about a screen away and pause off 
 
 Ask guests before you publish pictures of them.
 
-`hero.jpg` is the painted scene in the hero until the video is ready. `hero-placeholder.jpg` is a spare: the khatlo drawing. `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
+`hero.jpg` is the painted scene in the hero until the video is ready. `hero-placeholder.jpg` is a spare: the khatlo drawing. `butterflies/`, `labh-shubh.webp`, `bulls.webp`, `bandhani.webp` and `chulo.jpg` belong to earlier designs; the page does not use them.
 
 ### Colors
 
-White, off-white, beige, olive and sagwood brown are at the top of `styles.css`, with a few darker olive shades for readable text. 
+Ivory, white, near-black and one accent, kansa gold, are at the top of `styles.css`.
 
 ### Rename the seatings
 
@@ -128,7 +128,6 @@ With `WAITLIST_MODE: false` the form does not use the sheet. It sends an email t
 
 ## Good to know
 
-- **Scrolling** settles on each section on phones (`scroll-snap` in `styles.css`). It is a gentle pull, not a lock.
 - **Reduced motion.** Visitors with that setting see posters only; videos are not downloaded.
 - **Outside requests.** Google Fonts on load, the Google Sheet for seats left and requests, WhatsApp when that button is tapped.
 
